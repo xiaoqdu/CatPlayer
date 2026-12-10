@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "猫猫播放器 · 加入歌单",
+  "version": "1.3.1",
+  "description": "在 B 站 / YouTube / 网易云等页面点一下，就把当前视频或音乐加入桌面猫猫播放器。支持 Chrome 与 Edge。",
+  "permissions": ["activeTab", "tabs", "cookies"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://*.bilibili.com/*",
+    "https://b23.tv/*",
+    "https://*.youtube.com/*",
+    "https://youtu.be/*",
+    "https://*.douyin.com/*",
+    "https://*.iesdouyin.com/*",
+    "https://music.163.com/*",
+    "https://*.qq.com/*",
+    "https://*.kuaishou.com/*",
+    "https://*.xiaohongshu.com/*",
+    "https://*.weibo.com/*",
+    "https://*.ixigua.com/*",
+    "https://*.vimeo.com/*",
+    "https://*.soundcloud.com/*",
+    "https://*.twitch.tv/*",
+    "https://music.apple.com/*",
+    "https://*.kuwo.cn/*",
+    "https://*.migu.com/*",
+    "https://*.iqiyi.com/*",
+    "https://*.youku.com/*"
+  ],
+  "action": {
+    "default_title": "加入猫猫歌单（Alt+Shift+A 免弹窗直接加）",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "add-current-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "把当前页面加入猫猫歌单（不弹窗）"
+    }
+  }
+}

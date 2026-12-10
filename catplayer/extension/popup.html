@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; padding: 14px 16px 16px; background: #FFF3E0; color: #7B3F1C;
+         font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+  .head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .head img { width: 24px; height: 24px; }
+  h1 { font-size: 14px; margin: 0; }
+  .dot { margin-left: auto; font-size: 11px; color: #8A4A22; }
+  .dot::before { content: "●"; margin-right: 4px; color: #bbb; }
+  .dot.on::before { color: #4CAF50; }
+  .site { font-size: 11px; color: #A9764C; margin-bottom: 2px; }
+  .title { font-size: 12px; color: #6B3415; word-break: break-all; line-height: 1.45;
+           max-height: 42px; overflow: hidden; margin-bottom: 10px; }
+  .kind { margin-bottom: 10px; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px;
+          border-radius: 8px; background: #EFD3A8; color: #7B3F1C; margin-right: 6px; }
+  .chip.ok { background: #CDEBC8; color: #2E6B33; }
+  .chip.no { background: #F6C9C4; color: #95261C; }
+  .chip.wait { background: #EFD3A8; color: #A9764C; }
+  #hint { font-size: 11px; color: #8A4A22; line-height: 1.45; }
+  button { width: 100%; padding: 9px 0; border: none; border-radius: 10px; cursor: pointer;
+           background: #F6A759; color: #4a2410; font-size: 13px; font-weight: 600; }
+  button:hover { background: #F2C14E; }
+  button:disabled { background: #EFD3A8; color: #A9764C; cursor: default; }
+  #msg { margin-top: 9px; font-size: 12px; min-height: 15px; color: #4CAF50; }
+  .err { color: #c0392b; }
+  .tip { margin-top: 10px; font-size: 11px; color: #A9764C; line-height: 1.5;
+         border-top: 1px dashed #EFD3A8; padding-top: 8px; }
+  kbd { background: #FFF7EA; border: 1px solid #EFD3A8; border-radius: 4px; padding: 0 4px;
+        font-family: inherit; font-size: 10px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon32.png" alt="">
+    <h1>猫猫播放器</h1>
+    <span class="dot" id="status">未连接</span>
+  </div>
+  <div class="site" id="site"></div>
+  <div class="title" id="title">读取当前页面…</div>
+  <div class="kind"><span class="chip wait" id="chip">判断中…</span><span id="hint">正在识别链接类型</span></div>
+  <button id="add">加入歌单</button>
+  <div id="msg"></div>
+  <div class="tip">想更快：按 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>，不弹窗直接加入歌单。</div>
+  <script src="popup.js"></script>
+</body>
+</html>

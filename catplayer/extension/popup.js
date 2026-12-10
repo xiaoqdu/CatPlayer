@@ -1,0 +1,186 @@
+// 弹窗：显示当前页面信息 + 一键加入猫猫歌单（Chrome / Edge 通用）
+const API = 'http://127.0.0.1:8765';
+const SITES = [
+  [/bilibili\.com/i, '哔哩哔哩'],
+  [/youtube\.com|youtu\.be/i, 'YouTube'],
+  [/music\.163\.com/i, '网易云音乐'],
+  [/y\.qq\.com/i, 'QQ 音乐'],
+  [/douyin\.com/i, '抖音'],
+  [/kuaishou\.com/i, '快手'],
+  [/ixigua\.com/i, '西瓜视频'],
+  [/music\.apple\.com/i, 'Apple Music'],
+  [/vimeo\.com/i, 'Vimeo'],
+  [/weibo\.com/i, '微博'],
+  [/xiaohongshu\.com/i, '小红书']
+];
+
+let current = null;
+let inList = false;
+let kindInfo = null;   // 后端 /classify 的结论
+
+// 本地先粗判一次（没连上猫时也能给个提示）
+function quickKind(u) {
+  const low = (u || '').toLowerCase();
+  if (!/^https?:/.test(low)) return { label: '不是网页链接', addable: false, hint: '只能在视频/音乐网页上用这个插件' };
+  if (low.includes('/live/') || low.includes('live.bilibili')) return { label: '直播页', addable: false, hint: '直播流没法按首播放' };
+  if (low.includes('modal_id=') || low.includes('/video/') || low.includes('watch?v=') || low.includes('/note/'))
+    return { label: '单条视频/音频', addable: true, hint: '可以加，猫会先试着解析' };
+  if (low.includes('/search') || low.includes('/results')) return { label: '搜索/发现页', addable: false, hint: '这是列表页，不是某一条内容' };
+  if (low.includes('/user/') || low.includes('/@') || low.includes('/space/')) return { label: '用户主页', addable: false, hint: '主页里有很多条，请点开具体某一集再加' };
+  if (low.includes('/playlist') || low.includes('list=')) return { label: '播放列表/合集', addable: true, hint: '会把第一条加进来' };
+  return { label: '待判定', addable: true, hint: '猫会先解析一次再决定' };
+}
+
+function showKind(info, state) {
+  const chip = document.getElementById('chip');
+  const hint = document.getElementById('hint');
+  chip.textContent = info.label || '未知类型';
+  chip.className = 'chip ' + (state || (info.addable ? 'ok' : 'no'));
+  hint.textContent = info.hint || '';
+  kindInfo = info;
+  const btn = document.getElementById('add');
+  if (!info.addable && !inList) {
+    btn.disabled = true;
+    btn.textContent = '这个页面加不了';
+  } else if (info.addable && !inList) {
+    btn.disabled = false;
+    btn.textContent = '加入歌单';
+  }
+}
+
+// 去掉站内追踪参数（spm_id_from、vd_source、si 之类），yt-dlp 解析更稳
+const JUNK_PARAMS = ['spm_id_from', 'vd_source', 'from', 'seid', 'share_source', 'share_medium',
+  'share_plat', 'share_session_id', 'share_tag', 'share_times', 'bbid', 'ts', 'timestamp',
+  'unique_k', 'spm', 'msource', 'pkg_id', 'si', 'feature', 'utm_source', 'utm_medium',
+  'utm_campaign', 'wxfid', 'trackid', 'share_token', 'is_story_h5', 'app_id',
+  'spm_id_from_last', 'share_from'];
+
+function cleanUrl(u) {
+  try {
+    const x = new URL(u);
+    JUNK_PARAMS.forEach(k => x.searchParams.delete(k));
+    return x.toString();
+  } catch (e) {
+    return u;
+  }
+}
+
+function siteOf(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    for (const [re, name] of SITES) if (re.test(url)) return name;
+    return host;
+  } catch (e) {
+    return '';
+  }
+}
+
+function msg(text, isErr) {
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.className = isErr ? 'err' : '';
+}
+
+// 抓当前页的登录态：cookie（含 HttpOnly）、referer、UA。只发给本机猫，存进歌单供以后播放用。
+async function gatherCtx(tab) {
+  const ctx = { referer: tab.url, ua: navigator.userAgent, cookies: [] };
+  try {
+    const host = new URL(tab.url).hostname;
+    const seen = new Set();
+    const push = (arr) => {
+      for (const c of (arr || [])) {
+        const k = c.name + '|' + c.domain + '|' + c.path;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        ctx.cookies.push({
+          name: c.name, value: c.value, domain: c.domain, path: c.path,
+          expires: c.expirationDate ? Math.round(c.expirationDate) : 0,
+          secure: !!c.secure, httpOnly: !!c.httpOnly
+        });
+      }
+    };
+    push(await chrome.cookies.getAll({ url: tab.url }));
+    try { push(await chrome.cookies.getAll({ domain: host })); } catch (e) {}
+  } catch (e) {
+    /* 没给站点权限就只发 referer，猫照样能试着解析 */
+  }
+  return ctx;
+}
+
+async function init() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  current = tab;
+  tab.url = cleanUrl(tab.url || '');
+  const title = tab.title || tab.url || '';
+  document.getElementById('title').textContent = title;
+  document.getElementById('site').textContent = siteOf(tab.url || '');
+  showKind(quickKind(tab.url || ''), 'wait');     // 先给个本地判断，别让弹窗空着
+  try {
+    const r = await fetch(`${API}/list`, { cache: 'no-store' });
+    const list = await r.json();
+    document.getElementById('status').textContent = '已连接';
+    document.getElementById('status').classList.add('on');
+    inList = list.some(x => x.url === tab.url);
+    if (inList) {
+      const btn = document.getElementById('add');
+      btn.disabled = true;
+      btn.textContent = '已在歌单里';
+      msg('可以直接在猫那里点开听');
+    }
+  } catch (e) {
+    msg('猫猫没启动，或本地端口 8765 没通', true);
+    return;
+  }
+  // 猫在线：拿它的权威判断（站点名 / 类型 / 能不能加）
+  try {
+    const r = await fetch(`${API}/classify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: tab.url })
+    });
+    const info = await r.json();
+    if (info && info.label) {
+      if (info.site) document.getElementById('site').textContent = info.site;
+      const merged = Object.assign(quickKind(tab.url || ''), info);
+      showKind(merged, inList ? 'wait' : (info.addable ? 'ok' : 'no'));
+      if (inList) { document.getElementById('add').textContent = '已在歌单里'; document.getElementById('add').disabled = true; }
+      msg(info.addable ? '' : '这个页面加不了：' + info.hint, !info.addable);
+    }
+  } catch (e) {
+    /* 拿不到就用本地粗判，按钮照旧能点 */
+  }
+}
+
+document.getElementById('add').addEventListener('click', async (ev) => {
+  if (!current || inList) return;
+  const btn = ev.currentTarget;
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '检测能不能播放…';
+  msg('正在试解析这个链接，可能要几秒（会带上当前登录态）');
+  try {
+    const ctx = await gatherCtx(current);
+    const r = await fetch(`${API}/add`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: current.url, title: current.title || current.url, ctx })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.ok !== false) {
+      const n = (ctx.cookies || []).length;
+      msg(n ? `已加入歌单，连同 ${n} 条登录 cookie 一起存好了` : '已加入歌单，猫那边会提示一下');
+      btn.textContent = '已在歌单里';
+      inList = true;
+    } else {
+      btn.disabled = false;
+      btn.textContent = old;
+      msg('播不了，没加进歌单：' + (data.error || '取不到播放流'), true);
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = old;
+    msg('猫猫没启动，或本地端口 8765 没通', true);
+  }
+});
+
+init();

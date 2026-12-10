@@ -1,0 +1,35 @@
+# ---- 依赖与大体积二进制（用脚本重新拉取 / 打包，不进仓库）----
+.pylibs/
+yt-dlp/
+build/
+dist/
+downloads/
+packaging/payload.zip
+packaging/initial/
+*.exe
+
+# ---- 个人数据与登录态（绝对不能提交）----
+catplayer/cookies/
+catplayer/playlist.json
+catplayer/playlist.bak.json
+catplayer/history.json
+catplayer/settings.json
+catplayer/_frame.png
+catplayer/preview/
+catplayer/启动猫头播放器.bat
+*.log
+*.err
+
+# ---- Python / 编辑器 ----
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+packaging/.python_path
+v25_*.png
+v26_*.png
+_pl.png
+_*.png
+catplayer/_t_*.py
