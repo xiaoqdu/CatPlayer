@@ -96,10 +96,27 @@ def open_folder(path):
 
 
 def detect(br):
-    """读浏览器的扩展配置，看这个插件是不是已经加载并启用了。"""
+    """读浏览器的扩展配置，看这个插件是不是已经加载并启用了。
+
+    这里有个坑值得记下来：用户从扩展页「加载已解压的扩展程序」装进来的插件，
+    记录落在 **Secure Preferences** 的 extensions.settings 里，而且这一条
+    **不带 manifest 字段、也没有 state 字段**（只有 location=8、path、
+    service_worker_registration_info.version）。早期版本靠 manifest.name 去认，
+    所以永远认不出来——「检测一下」对真实安装 100% 失效。
+    现在改成三路认亲：path 等于本程序的扩展目录 / manifest 名字带提示 / 版本记录存在。
+    """
     name, exe, url, udd = br
+    want = os.path.normcase(os.path.normpath(target_dir()))
     found = []
-    for prof in ('Default', 'Profile 1', 'Profile 2'):
+    seen = set()
+    profs = ['Default']
+    try:
+        for d in os.listdir(udd):
+            if d.startswith('Profile'):
+                profs.append(d)
+    except Exception:
+        pass
+    for prof in profs:
         for fn in ('Preferences', 'Secure Preferences'):
             p = os.path.join(udd, prof, fn)
             if not os.path.isfile(p):
@@ -111,9 +128,26 @@ def detect(br):
                 continue
             settings = ((d.get('extensions') or {}).get('settings') or {})
             for eid, info in settings.items():
-                nm = str((info.get('manifest') or {}).get('name') or '')
-                if EXT_NAME_HINT in nm:
-                    found.append((eid, nm, int(info.get('state', 0))))
+                if eid in seen:
+                    continue
+                mf = (info.get('manifest') or {})
+                nm = str(mf.get('name') or '')
+                ep = str(info.get('path') or '')
+                ver = str(((info.get('service_worker_registration_info') or {}).get('version'))
+                          or mf.get('version') or '')
+                same_dir = bool(ep) and os.path.normcase(os.path.normpath(ep)) == want
+                if not (same_dir or EXT_NAME_HINT in nm
+                        or ('CatPlayer' in ep and 'Extension' in ep)):
+                    continue
+                # 没有 state 字段时，用 disable_reasons 判断是否被停用
+                reasons = info.get('disable_reasons')
+                if isinstance(info.get('state'), int):
+                    enabled = int(info['state']) == 1
+                else:
+                    enabled = not (reasons if isinstance(reasons, list) else [])
+                seen.add(eid)
+                found.append((eid, nm or ver or '猫猫播放器插件', 1 if enabled else 0,
+                              ep, ver))
     return found
 
 
@@ -204,7 +238,9 @@ def run_gui():
         for br in brs:
             hits = detect(br)
             if hits:
-                got.append(f'{br[0]}：已装（{len(hits)} 条匹配，state={hits[0][2]}）')
+                eid, nm, en, path, ver = hits[0]
+                state_txt = '已启用' if en else '被停用了（在扩展页点一下开关）'
+                got.append(f'{br[0]}：已装 · {state_txt} · 版本 {ver or "未知"} · ID {eid[:8]}…')
         if got:
             box.setPlainText('检测结果：\n' + '\n'.join(got) +
                              '\n\n插件已在浏览器里启用。打开任意视频页，点右上角猫头图标或按 Alt+Shift+A 试试。')
@@ -212,7 +248,8 @@ def run_gui():
             box.setPlainText('还没检测到插件。\n\n常见原因：\n'
                              '· 开发者模式没打开\n'
                              '· 选目录时选错了一层（要选到含 manifest.json 的那一层）\n'
-                             '· 装完没刷新扩展页（点扩展页的刷新箭头）\n\n'
+                             '· 装完没刷新扩展页（点扩展页的刷新箭头）\n'
+                             '· 装完没重启浏览器（加载解压扩展要重启才会写进配置）\n\n'
                              '插件不是必须的：猫猫播放器本身右键「手动输入链接」也能加，插件只是省事。')
 
     def do_install():

@@ -92,8 +92,16 @@ pythonw catplayer\main.py --playlist      # 直接开歌单窗
 pythonw catplayer\main.py --play-all     # 启动即顺序播放（排查连播）
 pythonw catplayer\main.py --probe-log    # 打开播放探测日志
 pythonw catplayer\main.py --skin cinema  # 指定外观：cat/boombox/tv/radio/cinema/board/handheld/studio/phone
+pythonw catplayer\main.py --settings     # 启动即打开设置窗
+pythonw catplayer\main.py --quit-after 15  # 15 秒后走托盘「退出」的同一条路径（验证退出行为用）
 pythonw catplayer\main.py --version
 ```
+
+## 开机自启
+
+设置窗勾「开机自动启动」，或托盘右键勾同一项。写的是当前用户的 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\CatPlayer`，命令带 `--boot`，开机后直接进托盘，不弹窗、不抢焦点。不需要管理员权限，卸载脚本会一并清掉这一项。
+
+界面上的勾选状态以注册表为准：如果你在任务管理器的「启动」页手动禁用了它，程序下次启动会把勾去掉，不会出现"显示开着其实没生效"。
 
 ## 打包
 
@@ -103,7 +111,7 @@ pwsh -File packaging\build.ps1
 
 六步：生成图标 → PyInstaller 打包主程序（onedir）→ 塞入 mpv / 插件 → 压 `payload.zip` → 出 `CatPlayerSetup.exe` → 出 `CatPlayerExtensionSetup.exe`。产物在 `dist\installer\`。
 
-安装器是用 PySide6 自己写的（这台机器没有 Inno Setup / NSIS）：解压、建快捷方式、写 `HKCU` 卸载项、卸载走 `uninstall.vbs`。
+安装器是用 PySide6 自己写的（这台机器没有 Inno Setup / NSIS）：解压、建快捷方式、写 `HKCU` 卸载项、卸载走 `uninstall.vbs`。卸载会删程序目录、桌面与开始菜单快捷方式、卸载注册表项，以及开机自启项。
 
 ## 技术栈
 

@@ -23,7 +23,7 @@ CREATE_NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 APP_EXE = 'CatPlayer.exe'
 APP_NAME = 'CatPlayer'
 DISPLAY = '猫头播放器'
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 REG_UNINST = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\CatPlayer'
 
 ARGS = list(sys.argv[1:])
@@ -94,15 +94,19 @@ def shortcut_paths():
 
 UNINSTALL_VBS = r'''On Error Resume Next
 ' 猫头播放器卸载脚本：由 wscript 跑，全程无控制台窗口
+' 注意：下面这一大段是 Python 原始字符串，反斜杠只能写单个。
+' 早先写成两个反斜杠时，reg.exe 收到 HKCU\\Software\\...，认不出来直接失败，
+' 而 On Error Resume Next 把错误吞掉了，于是卸载完卸载项和自启项都还留着。
 Set sh = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 sh.Run "cmd /c taskkill /F /IM CatPlayer.exe", 0, True
 WScript.Sleep 1500
 desk = sh.SpecialFolders("Desktop")
-If fso.FileExists(desk & "\\猫头播放器.lnk") Then fso.DeleteFile desk & "\\猫头播放器.lnk", True
-sm = sh.SpecialFolders("StartMenu") & "\\Programs\\猫头播放器.lnk"
+If fso.FileExists(desk & "\猫头播放器.lnk") Then fso.DeleteFile desk & "\猫头播放器.lnk", True
+sm = sh.SpecialFolders("StartMenu") & "\Programs\猫头播放器.lnk"
 If fso.FileExists(sm) Then fso.DeleteFile sm, True
-sh.Run "reg delete ""HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CatPlayer"" /f", 0, True
+sh.Run "reg delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\CatPlayer"" /f", 0, True
+sh.Run "reg delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v CatPlayer /f", 0, True
 dir = fso.GetParentFolderName(WScript.ScriptFullName)
 sh.Run "cmd /c rmdir /S /Q """ & dir & """", 0, False
 '''

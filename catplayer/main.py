@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-__version__ = '1.1.0'
+__version__ = '1.1.1'
 APP_NAME = 'CatPlayer'
 
 FROZEN = bool(getattr(sys, 'frozen', False))
@@ -2625,7 +2625,8 @@ class HttpBridge(threading.Thread):
 
 SETTINGS_PATH = os.path.join(DATA, 'settings.json')
 DEFAULT_SETTINGS = {'scale': 0.35, 'autocrop': True, 'startup_hidden': False,
-                    'corner': True, 'skin': 'cat', 'auto_skin': True}
+                    'corner': True, 'skin': 'cat', 'auto_skin': True,
+                    'autostart': False}
 SCALE_CHOICES = [(0.30, '30%（迷你）'), (0.35, '35%（默认，小猫咪）'), (0.40, '40%'),
                  (0.50, '50%'), (0.60, '60%'),
                  (0.75, '75%'), (1.00, '100%（原始大小）'), (1.25, '125%')]
@@ -2650,6 +2651,8 @@ def load_settings():
     s['corner'] = bool(s.get('corner', True))
     if s.get('skin') not in SKIN_ORDER:
         s['skin'] = 'cat'
+    # 开机自启以注册表为准：手工删过启动项，界面就不该还显示勾着
+    s['autostart'] = autostart_enabled()
     return s
 
 
@@ -2659,6 +2662,50 @@ def save_settings(d):
             json.dump(d, f, ensure_ascii=False, indent=2)
     except Exception as e:
         print('设置保存失败', e)
+
+
+# ---------------- 开机自启（HKCU\...\Run） ----------------
+RUN_KEY = r'Software\Microsoft\Windows\CurrentVersion\Run'
+RUN_NAME = 'CatPlayer'
+
+
+def launch_command():
+    """自启时执行的命令行：打包版直接跑 exe，源码版用 pythonw 跑脚本。"""
+    if getattr(sys, 'frozen', False):
+        return '"%s" --boot' % sys.executable
+    pyw = os.path.join(os.path.dirname(sys.executable), 'pythonw.exe')
+    if not os.path.isfile(pyw):
+        pyw = sys.executable
+    return '"%s" "%s" --boot' % (pyw, os.path.abspath(__file__))
+
+
+def autostart_enabled():
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            v, _ = winreg.QueryValueEx(k, RUN_NAME)
+            return bool(str(v).strip())
+    except Exception:
+        return False
+
+
+def set_autostart(on):
+    """写/删注册表启动项，返回 (是否成功, 失败原因)。"""
+    import winreg
+    try:
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            if on:
+                winreg.SetValueEx(k, RUN_NAME, 0, winreg.REG_SZ, launch_command())
+            else:
+                try:
+                    winreg.DeleteValue(k, RUN_NAME)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    pass
+        return True, ''
+    except Exception as e:
+        return False, str(e)
 
 
 def make_tray_icon():
@@ -2692,12 +2739,12 @@ class SettingsDialog(QDialog):
     def __init__(self, parent, settings):
         super().__init__(parent, Qt.FramelessWindowHint | Qt.Dialog | Qt.WindowStaysOnTopHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.setFixedSize(380, 300)
+        self.setFixedSize(380, 344)
         self.setWindowTitle('设置')
         self.settings = dict(settings)
 
         self.panel = QWidget(self)
-        self.panel.setGeometry(0, 0, 380, 300)
+        self.panel.setGeometry(0, 0, 380, 344)
         self.panel.setStyleSheet(f'''
             QWidget {{ background: {BOARD.name()}; border-radius: 18px; }}
             QLabel {{ color: {TEXT.name()}; font-family: "Microsoft YaHei UI"; font-size: 13px;
@@ -2751,6 +2798,10 @@ class SettingsDialog(QDialog):
         self.hidden_chk.setChecked(bool(self.settings.get('startup_hidden', False)))
         lay.addWidget(self.hidden_chk)
 
+        self.autostart_chk = QCheckBox('开机自动启动（启动后躲在托盘，不弹窗）')
+        self.autostart_chk.setChecked(bool(self.settings.get('autostart', False)))
+        lay.addWidget(self.autostart_chk)
+
         lay.addStretch(1)
         btns = QHBoxLayout()
         cancel = QPushButton('取消')
@@ -2768,6 +2819,7 @@ class SettingsDialog(QDialog):
         d['corner'] = self.corner_chk.isChecked()
         d['autocrop'] = self.crop_chk.isChecked()
         d['startup_hidden'] = self.hidden_chk.isChecked()
+        d['autostart'] = self.autostart_chk.isChecked()
         return d
 
     def paintEvent(self, ev):
@@ -3035,6 +3087,19 @@ class CatPlayer(QWidget):
         save_settings(self.settings)
         self.flash('自动选外观：' + ('开' if on else '关'))
 
+    def toggle_autostart(self, checked=None):
+        """托盘里的开关：写注册表 Run 项，成功后同步设置文件。"""
+        want = (not self.settings.get('autostart', False)) if checked is None else bool(checked)
+        ok, err = set_autostart(want)
+        if not ok:
+            log('开机自启写入失败: ' + err)
+            self.flash('自启没设上 · 可能被安全软件拦了', 60)
+            return
+        self.settings['autostart'] = want
+        save_settings(self.settings)
+        plog(kind='pstep', text='开机自启：' + ('已开启' if want else '已关闭'))
+        self.flash('开机自启：' + ('开' if want else '关'))
+
     def auto_pick_skin(self, info, title=''):
         """按链接类型自动选外观：手动指定 > 规则打分 > 兜底。"""
         item = self.playlist.get(self.cur_url or '')
@@ -3194,6 +3259,7 @@ class CatPlayer(QWidget):
         dlg = SettingsDialog(None, self.settings)
         dlg.setWindowFlag(Qt.WindowStaysOnTopHint, True)
         dlg.move(self.x() + (self.width() - dlg.width()) // 2, self.y() + 40)
+        log('打开设置窗 %s' % dlg.geometry())
         self.enter_modal()
         try:
             dlg.show()
@@ -3212,7 +3278,14 @@ class CatPlayer(QWidget):
             save_settings(self.settings)
             if self.settings['corner']:
                 self.snap_corner()
-            self.flash('设置已保存')
+            ok, err = set_autostart(bool(d.get('autostart')))
+            if ok:
+                self.settings['autostart'] = bool(d.get('autostart'))
+                save_settings(self.settings)
+                self.flash('设置已保存')
+            else:
+                log('开机自启写入失败: ' + err)
+                self.flash('自启没设上 · 可能被安全软件拦了', 60)
 
     # ---- 歌单 ----
     def drain_inbox(self):
@@ -3880,6 +3953,10 @@ def main():
     auto_act.setChecked(bool(w.settings.get('auto_skin', True)))
     auto_act.triggered.connect(w.toggle_auto_skin)
     tmenu.addAction('播放探测日志…', w.open_probe_log)
+    start_act = tmenu.addAction('开机自动启动')
+    start_act.setCheckable(True)
+    start_act.setChecked(bool(w.settings.get('autostart', False)))
+    start_act.triggered.connect(w.toggle_autostart)
     tmenu.addAction('设置…', w.open_settings)
     tmenu.addSeparator()
     tmenu.addAction('退出', w.quit)
@@ -3889,7 +3966,7 @@ def main():
     tray.show()
     w.set_tray(tray)
 
-    if w.settings.get('startup_hidden'):
+    if w.settings.get('startup_hidden') or '--boot' in sys.argv:
         w.hide_to_tray()
     else:
         w.show()
@@ -3911,6 +3988,13 @@ def main():
         QTimer.singleShot(1200, w.toggle_probe_from_playlist)
     if '--play-all' in sys.argv:          # 调试/自动化：启动即从头顺序播放整个歌单
         QTimer.singleShot(1500, w.play_all)
+    for i, a in enumerate(sys.argv):      # 调试：--quit-after 6 秒后走「托盘退出」的同一条路径
+        if a == '--quit-after' and i + 1 < len(sys.argv):
+            try:
+                secs = max(1, int(sys.argv[i + 1]))
+            except ValueError:
+                secs = 5
+            QTimer.singleShot(secs * 1000, w.quit)
     sys.exit(app.exec())
 
 
