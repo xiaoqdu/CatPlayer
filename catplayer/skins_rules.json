@@ -1,0 +1,155 @@
+{
+  "default": "cat",
+  "rules": [
+    {
+      "skin": "radio",
+      "w": 10,
+      "category": [
+        "Podcasts"
+      ],
+      "tag": [
+        "播客",
+        "电台",
+        "有声书",
+        "相声",
+        "评书",
+        "访谈节目"
+      ]
+    },
+    {
+      "skin": "boombox",
+      "w": 10,
+      "site": [
+        "music.163.com",
+        "y.qq.com",
+        "kuwo.cn",
+        "kugou.com",
+        "migu.cn"
+      ],
+      "category": [
+        "Music"
+      ],
+      "tag": [
+        "音乐",
+        "歌曲",
+        "MV",
+        "翻唱",
+        "纯音乐",
+        "演奏",
+        "音乐现场"
+      ],
+      "title": [
+        "音乐",
+        "歌曲",
+        "歌单",
+        "听歌",
+        "BGM",
+        "伴奏",
+        "翻唱",
+        "演唱会",
+        "合唱"
+      ]
+    },
+    {
+      "skin": "tv",
+      "w": 10,
+      "site": [
+        "news.cctv.com",
+        "finance.sina.com.cn"
+      ],
+      "category": [
+        "News & Politics"
+      ],
+      "tag": [
+        "新闻",
+        "时事",
+        "财经",
+        "发布会",
+        "访谈"
+      ],
+      "title": [
+        "新闻联播",
+        "焦点访谈",
+        "发布会",
+        "记者会"
+      ]
+    },
+    {
+      "skin": "studio",
+      "w": 8,
+      "site": [
+        "live.douyin.com",
+        "live.kuaishou.com",
+        "live.yy.com"
+      ],
+      "tag": [
+        "直播",
+        "带货",
+        "连麦",
+        "直播带货"
+      ]
+    },
+    {
+      "skin": "cinema",
+      "w": 9,
+      "category": [
+        "Film & Animation",
+        "Movies",
+        "Shows"
+      ],
+      "tag": [
+        "电影",
+        "剧集",
+        "番剧",
+        "纪录片",
+        "预告",
+        "花絮"
+      ]
+    },
+    {
+      "skin": "board",
+      "w": 9,
+      "category": [
+        "Education",
+        "Science & Technology",
+        "Howto & Style"
+      ],
+      "tag": [
+        "教程",
+        "课程",
+        "讲座",
+        "科普",
+        "教学",
+        "编程",
+        "考研"
+      ]
+    },
+    {
+      "skin": "handheld",
+      "w": 9,
+      "category": [
+        "Gaming"
+      ],
+      "tag": [
+        "游戏",
+        "实况",
+        "攻略",
+        "电竞",
+        "开箱"
+      ]
+    },
+    {
+      "skin": "phone",
+      "w": 6,
+      "tag": [
+        "Vlog",
+        "美食",
+        "萌宠",
+        "搞笑",
+        "旅行",
+        "穿搭",
+        "日常"
+      ]
+    }
+  ]
+}

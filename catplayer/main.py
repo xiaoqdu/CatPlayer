@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-__version__ = '1.0.0'
+__version__ = '1.1.0'
 APP_NAME = 'CatPlayer'
 
 FROZEN = bool(getattr(sys, 'frozen', False))
@@ -46,12 +46,17 @@ try:
     sys.stderr.reconfigure(line_buffering=True)
 except Exception:
     pass
-from PySide6.QtCore import (QEvent, QObject, QPointF, QRect, QRectF, QSize, Qt, QTimer,  # noqa: E402
+
+# 可切换外观：收录机 / 电视机 / 猫本体（cat 的绘制仍留在这个文件里）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import skins  # noqa: E402
+from skins import SKIN_LABELS, SKIN_ORDER, judge_skin, load_rules, make_skin  # noqa: E402
+from PySide6.QtCore import (QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer,  # noqa: E402
                             QThread, Signal)
-from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QPainter, QPainterPath,  # noqa: E402
-                           QPen, QPixmap, QPolygonF)
+from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient,  # noqa: E402
+                           QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
 from PySide6.QtWidgets import (QApplication, QCheckBox, QDialog, QInputDialog, QLabel,  # noqa: E402
-                               QListWidget, QListWidgetItem, QMenu, QPushButton,
+                               QListWidget, QListWidgetItem, QMenu, QPushButton, QToolTip,
                                QStyledItemDelegate, QStyle, QStyleOptionViewItem,
                                QSystemTrayIcon, QVBoxLayout, QWidget, QHBoxLayout)
 
@@ -98,6 +103,15 @@ BOARD_DK = QColor('#E7BC85')
 GOLD = QColor('#F2C14E')
 GOLD_DK = QColor('#C99A2E')
 TEXT = QColor('#7B3F1C')
+
+# 鼠标停在铃铛上时的说明文字
+BELL_TIPS = {
+    'hide': '隐藏猫猫（收进托盘）',
+    'mute': '静音 / 取消静音',
+    'bell': '打开歌单',
+    'lips': '合上嘴 / 张开嘴',
+    'settings': '打开设置',
+}
 
 
 def rounded_triangle(p1, p2, p3, r=9.0):
@@ -172,26 +186,26 @@ def geometry(w, h):
     g['mouth'] = QRectF(cx - mw / 2, head_cy + h * 0.020, mw, mh)
     g['mouth_radius'] = 14
 
-    teeth = []
-    n = 5
-    gap = 4.0
-    tw = (mw * 0.94 - gap * (n - 1)) / n
-    x0 = cx - (mw * 0.94) / 2
-    ty = g['mouth'].bottom() - 8
-    for i in range(n):
-        teeth.append(QRectF(x0 + i * (tw + gap), ty, tw, 31))
-    g['teeth'] = teeth
     # 耳朵转动的支点（耳根）
     g['ear_base_l'] = QPointF(cx - w * 0.315, head_cy - head_ry * 0.46)
     g['ear_base_r'] = QPointF(cx + w * 0.315, head_cy - head_ry * 0.46)
 
-    # 铃铛（牙齿下面）
-    g['bell'] = QRectF(cx - w * 0.028, g['mouth'].bottom() + 34, w * 0.056, w * 0.056)
-    # 铃铛左右两颗小圆钮：左边静音开关，右边合嘴开关
-    btn = 30.0
-    by = g['bell'].center().y() - btn / 2
-    g['mute'] = QRectF(cx - 64 - btn / 2, by, btn, btn)
-    g['lips'] = QRectF(cx + 64 - btn / 2, by, btn, btn)
+    # 项圈绳：五只铃铛串在同一根绳上（正中是歌单，往两边依次排开）
+    A = w * 0.270
+    ny0 = g['mouth'].bottom() + 12
+    ny1 = g['mouth'].bottom() + 32
+    g['neck_l'] = QPointF(cx - A, ny0)
+    g['neck_r'] = QPointF(cx + A, ny0)
+    g['neck_ctrl'] = QPointF(cx, ny1)
+    # 五只铃铛一样大：中心 + 左右各两只
+    bw_ = w * 0.072
+    rr_ = bw_ * 0.34
+    step_ = w * 0.115
+    for key, k in (('hide', -2), ('mute', -1), ('bell', 0), ('lips', 1), ('settings', 2)):
+        bx_ = cx + k * step_
+        t_ = (bx_ - (cx - A)) / (2 * A)             # 弧线上这一点的高度
+        ry_ = ny0 + 2 * t_ * (1 - t_) * (ny1 - ny0)
+        g[key] = QRectF(bx_ - bw_ / 2, ry_ + rr_ * 0.42, bw_, bw_)
     # 皇冠（坐在头顶）
     cy0 = head_cy - head_ry * 1.24
     crown = QPolygonF([
@@ -508,17 +522,23 @@ class MouthArea(QWidget):
         p.restore()
 
 
+# 提示气泡尖角的高度（像素）
+TAIL = 9
+
+
 class CatSkin(QWidget):
     drag_to = Signal(object)      # 拖动：新的全局坐标
     dbl = Signal()
     ctx = Signal(object)          # 右键：全局坐标
     wheel = Signal(int)
-    tooth = Signal(int)           # 点击了第几颗牙
-    bell = Signal()               # 点击铃铛：打开歌单
-    mute_toggled = Signal()       # 左小钮：静音开关
-    lips_toggled = Signal()       # 右小钮：合上 / 张开嘴
+    bell = Signal()               # 点击正中那只：打开歌单
+    mute_toggled = Signal()       # 静音开关
+    lips_toggled = Signal()       # 合上 / 张开嘴
+    hide_clicked = Signal()       # 隐藏猫猫（收进托盘）
+    settings_clicked = Signal()   # 打开设置
+    skin_changed = Signal(str)    # 换肤：外层要跟着挪 mpv 画面区
 
-    def __init__(self, size, scale=1.0):
+    def __init__(self, size, scale=1.0, skin_key='cat'):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
@@ -527,7 +547,10 @@ class CatSkin(QWidget):
         self.s = float(scale)
         self.resize(max(1, round(W * self.s)), max(1, round(H * self.s)))
         self.hover = 1.0
-        self.g = geometry(W, H)
+        # 外观：cat 走下面这一整套猫的绘制，其余皮肤交给 skins.py 的渲染器
+        self.skin_key = 'cat'
+        self.renderer = make_skin('cat', geometry)
+        self.g = self.renderer.geometry(W, H)
         self.shadow = self._make_shadow()
 
         self.text = '平安喜乐'
@@ -543,7 +566,7 @@ class CatSkin(QWidget):
         self.ear_phase = 0.0
         self.ear_angle = 0.0
         self.playing = False
-        self.hot_tooth = -1
+        self.has_media = False     # 有曲子载入过（区别于待机黑嘴）
         self.bell_hover = False
         self.flash_text = ''
         self.flash_frames = 0
@@ -551,6 +574,9 @@ class CatSkin(QWidget):
         self.mouth_shut = False
         self.loading = False
         self.hot_btn = ''
+        self.tip_key = ''         # 当前鼠标停在哪个铃铛上（用来换提示气泡）
+        self.tip_text = ''
+        self.tip_anchor = QRectF()
         self.anim_phase = 0.0
         self.bell_anim = 0        # 剩余帧数
         self.bell_frames = 0      # 动画总帧数
@@ -576,51 +602,132 @@ class CatSkin(QWidget):
                 self._blink_wait = 60 + int(abs(math.sin(self.ear_phase * 1.7)) * 110)
         self.update()
 
-    def draw_round_button(self, p, r, kind, active):
-        """铃铛两侧的小圆钮：active 时填充金色，表示当前处于“已静音/已闭嘴”。"""
+    def draw_mini_bell(self, p, r, kind, active):
+        """项圈上的功能铃铛：尺寸和造型跟中间那只一模一样，球面上带一个小符号。
+        active（已静音 / 已合嘴）时整个镀金，一眼能看出当前状态。"""
         hot = (self.hot_btn == kind)
-        p.setPen(QPen(LINE, 2.2))
+        bw, bh = r.width(), r.height()
+        cx = r.center().x()
+
+        if hot:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(242, 193, 78, 90))
+            p.drawEllipse(r.adjusted(-5, -5, 5, 5))
+
+        # 挂环（和主铃铛同样的比例，穿在项圈绳上）
+        rr = bh * 0.34
+        ring = QRectF(cx - rr / 2, r.top() - rr * 0.92, rr, rr)
+        p.setPen(QPen(GOLD_DK if active else QColor('#A9793F'), 2.0))
+        p.setBrush(QColor('#FFD873') if active else QColor('#FFF6E7'))
+        p.drawEllipse(ring)
+
+        # 球身
+        ball = QRectF(r.left(), r.top(), bw, bh)
         if active:
-            p.setBrush(QColor('#F2C14E') if not hot else QColor('#FFD66E'))
+            grad = QLinearGradient(ball.topLeft(), ball.bottomRight())
+            grad.setColorAt(0.0, QColor('#FFE8A6'))
+            grad.setColorAt(0.42, GOLD)
+            grad.setColorAt(1.0, QColor('#CF9A2A'))
+            p.setBrush(grad)
+            p.setPen(QPen(GOLD_DK, 2.2))
         else:
-            p.setBrush(QColor('#FFF3E0') if not hot else QColor('#FFE9A8'))
-        p.drawEllipse(r)
-        c = r.center()
-        s = r.width() * 0.24
-        col = QColor('#7B3F1C')
+            p.setBrush(QColor('#FFF6E7') if not hot else QColor('#FFE9C6'))
+            p.setPen(QPen(QColor('#B08A55'), 2.2))
+        p.drawEllipse(ball)
+
+        # 球面高光（激活时才有金属感，未激活保持素净）
+        if active:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(255, 255, 255, 165))
+            p.drawEllipse(QRectF(ball.left() + bw * 0.20, ball.top() + bh * 0.14,
+                                 bw * 0.26, bh * 0.18))
+
+        # 横缝 + 底下的小铃舌：不管激活与否都画，保证一眼就是铃铛而不是圆饼
+        seam_col = QColor('#B8862A') if active else QColor('#C79A62')
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(seam_col, 1.8, Qt.SolidLine, Qt.RoundCap))
+        seam2 = QPainterPath()
+        seam2.moveTo(r.left() + bw * 0.14, ball.top() + bh * 0.70)
+        seam2.quadTo(r.center().x(), ball.top() + bh * 0.82, r.right() - bw * 0.14,
+                     ball.top() + bh * 0.70)
+        p.drawPath(seam2)
+        p.setPen(QPen(seam_col, 1.6))
+        p.setBrush(QColor('#E8B94B') if active else QColor('#FFF6E7'))
+        p.drawEllipse(QRectF(r.center().x() - bw * 0.09, ball.bottom() - bh * 0.08,
+                             bw * 0.18, bh * 0.18))
+
+        # 球面上的功能符号（略微偏上，避开下面的横缝）
+        c = QPointF(ball.center().x(), ball.center().y() - bh * 0.10)
+        s = bw * 0.20
+        ink = QColor('#7B3F1C')
         p.save()
-        p.setPen(QPen(col, 1.9, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-        p.setBrush(col)
+        p.setPen(QPen(ink, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.setBrush(Qt.NoBrush)
         if kind == 'mute':
-            # 小喇叭
-            body = QPolygonF([QPointF(c.x() - s * 1.5, c.y() - s * 0.5),
-                              QPointF(c.x() - s * 0.6, c.y() - s * 0.5),
-                              QPointF(c.x() + s * 0.35, c.y() - s * 1.35),
-                              QPointF(c.x() + s * 0.35, c.y() + s * 1.35),
-                              QPointF(c.x() - s * 0.6, c.y() + s * 0.5),
-                              QPointF(c.x() - s * 1.5, c.y() + s * 0.5)])
-            p.drawPolygon(body)
             if active:
-                p.setPen(QPen(QColor('#A8351A'), 2.1, Qt.SolidLine, Qt.RoundCap))
-                p.drawLine(QPointF(c.x() + s * 0.9, c.y() - s * 1.2),
-                           QPointF(c.x() + s * 2.0, c.y() + s * 1.2))
+                # 已静音：一道斜杠
+                p.drawLine(QPointF(c.x() - s * 1.1, c.y() + s * 1.1),
+                           QPointF(c.x() + s * 1.1, c.y() - s * 1.1))
             else:
-                p.setBrush(Qt.NoBrush)
-                p.drawArc(QRectF(c.x() + s * 0.1, c.y() - s * 0.95, s * 1.5, s * 1.9),
+                # 有声音：一道小音波弧
+                p.drawArc(QRectF(c.x() - s * 0.6, c.y() - s * 1.2, s * 1.4, s * 2.4),
                           -60 * 16, 120 * 16)
-        else:
-            # 闭合的嘴（一道带小弧的唇线）
-            p.setBrush(Qt.NoBrush)
-            path = QPainterPath()
-            path.moveTo(c.x() - s * 1.35, c.y() + s * 0.15)
-            path.quadTo(c.x(), c.y() + s * 1.25, c.x() + s * 1.35, c.y() + s * 0.15)
-            p.drawPath(path)
+        elif kind == 'lips':
             if active:
-                # 已合嘴：上方压一道横线，表示再点一次就张开
-                p.setPen(QPen(QColor('#A8351A'), 1.9, Qt.SolidLine, Qt.RoundCap))
-                p.drawLine(QPointF(c.x() - s * 1.0, c.y() - s * 1.45),
-                           QPointF(c.x() + s * 1.0, c.y() - s * 1.45))
+                # 已合嘴：平直的一道唇线
+                p.drawLine(QPointF(c.x() - s * 0.95, c.y()), QPointF(c.x() + s * 0.95, c.y()))
+            else:
+                # 张着嘴：一道下弯的唇线
+                path = QPainterPath()
+                path.moveTo(c.x() - s * 0.95, c.y() - s * 0.3)
+                path.quadTo(c.x(), c.y() + s * 1.0, c.x() + s * 0.95, c.y() - s * 0.3)
+                p.drawPath(path)
+        elif kind == 'hide':
+            # 收进托盘：一个向下的箭头
+            p.drawLine(QPointF(c.x(), c.y() - s * 1.25), QPointF(c.x(), c.y() + s * 0.55))
+            p.drawLine(QPointF(c.x() - s * 0.62, c.y() - s * 0.12),
+                       QPointF(c.x(), c.y() + s * 0.55))
+            p.drawLine(QPointF(c.x() + s * 0.62, c.y() - s * 0.12),
+                       QPointF(c.x(), c.y() + s * 0.55))
+        else:
+            # 设置：两根滑杆，各带一个圆点旋钮
+            for dy, dx in ((-s * 0.62, -s * 0.35), (s * 0.62, s * 0.35)):
+                p.drawLine(QPointF(c.x() - s * 1.05, c.y() + dy),
+                           QPointF(c.x() + s * 1.05, c.y() + dy))
+                p.setBrush(ink)
+                p.drawEllipse(QPointF(c.x() + dx, c.y() + dy), s * 0.42, s * 0.42)
+                p.setBrush(Qt.NoBrush)
         p.restore()
+
+    def draw_tip(self, p):
+        """铃铛说明气泡：画在皮肤最上层，压住猫身和牌子，位置自动收在猫身轮廓内。"""
+        f = QFont(self.font)
+        f.setBold(False)
+        f.setPointSize(17)
+        p.setFont(f)
+        fm = p.fontMetrics()
+        tw = fm.horizontalAdvance(self.tip_text)
+        pad_x, pad_y = 16, 9
+        wd = tw + pad_x * 2
+        ht = fm.height() + pad_y * 2
+        anchor = self.tip_anchor if not self.tip_anchor.isNull() else self.g['bell']
+        bx = anchor.center().x() - wd / 2
+        # 夹在猫身范围内，避免气泡伸出轮廓被窗口遮罩裁掉
+        bx = max(W * 0.10, min(W * 0.90 - wd, bx))
+        by = anchor.bottom() + 14
+        rect = QRectF(bx, by, wd, ht)
+        ax = max(rect.left() + 16, min(rect.right() - 16, anchor.center().x()))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(255, 247, 234, 246))
+        p.drawRoundedRect(rect, ht / 2, ht / 2)
+        p.drawPolygon(QPolygonF([QPointF(ax - 8, rect.top() + 2),
+                                 QPointF(ax + 8, rect.top() + 2),
+                                 QPointF(ax, rect.top() - TAIL + 2)]))
+        p.setPen(QPen(BOARD_DK, 1.8))
+        p.setBrush(Qt.NoBrush)
+        p.drawRoundedRect(rect.adjusted(1, 1, -1, -1), ht / 2, ht / 2)
+        p.setPen(QColor('#7B3F1C'))
+        p.drawText(rect, Qt.AlignCenter, self.tip_text)
 
     def ring_bell(self):
         self.bell_frames = 26
@@ -636,58 +743,40 @@ class CatSkin(QWidget):
         scale = 1.0 + 0.16 * math.sin(progress * math.pi)
         return angle, scale
 
+    def bell_hit(self):
+        """铃铛的点击区：铃身 + 上面那个挂环，整个算一块。"""
+        b = self.g['bell']
+        return QRectF(b.left() - 9, b.top() - b.height() * 0.55,
+                      b.width() + 18, b.height() * 1.55)
+
     def set_playing(self, playing):
         self.playing = playing
         self.update()
 
-    # 每颗牙齿一个功能
-    def tooth_at(self, posf):
-        if self.mouth_shut:
-            return -1
-        for i, r in enumerate(self.g['teeth']):
-            if r.adjusted(-2, -4, 2, 6).contains(posf):
-                return i
-        return -1
-
-    def draw_tooth_icon(self, p, r, idx, color):
-        p.save()
-        p.setPen(QPen(color, 2.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-        p.setBrush(color)
-        c = r.center()
-        s = r.height() * 0.26
-        if idx == 0:      # 重播：圆弧 + 箭头
-            p.setBrush(Qt.NoBrush)
-            arc = QRectF(c.x() - s, c.y() - s, 2 * s, 2 * s)
-            p.drawArc(arc, 40 * 16, 280 * 16)
-            p.setBrush(color)
-            p.setPen(Qt.NoPen)
-            p.drawPolygon(QPolygonF([QPointF(c.x() + s * 0.45, c.y() - s * 1.35),
-                                     QPointF(c.x() + s * 1.30, c.y() - s * 0.75),
-                                     QPointF(c.x() + s * 0.30, c.y() - s * 0.55)]))
-        elif idx == 1:    # 播放 / 暂停
-            if self.playing:
-                p.setPen(Qt.NoPen)
-                p.drawRoundedRect(QRectF(c.x() - s * 0.85, c.y() - s, s * 0.6, 2 * s), 1.5, 1.5)
-                p.drawRoundedRect(QRectF(c.x() + s * 0.25, c.y() - s, s * 0.6, 2 * s), 1.5, 1.5)
-            else:
-                p.setPen(Qt.NoPen)
-                p.drawPolygon(QPolygonF([QPointF(c.x() - s * 0.8, c.y() - s),
-                                         QPointF(c.x() + s * 1.0, c.y()),
-                                         QPointF(c.x() - s * 0.8, c.y() + s)]))
-        elif idx == 2:    # 停止
-            p.setPen(Qt.NoPen)
-            p.drawRoundedRect(QRectF(c.x() - s * 0.85, c.y() - s * 0.85, s * 1.7, s * 1.7), 2.5, 2.5)
-        elif idx == 3:    # 音量 +
-            p.drawLine(QPointF(c.x() - s, c.y()), QPointF(c.x() + s, c.y()))
-            p.drawLine(QPointF(c.x(), c.y() - s), QPointF(c.x(), c.y() + s))
-        elif idx == 4:    # 音量 −
-            p.drawLine(QPointF(c.x() - s, c.y()), QPointF(c.x() + s, c.y()))
-        p.restore()
+    def set_media(self, on):
+        """是否有曲子载入：待机时嘴是黑洞口，不该出暂停标。"""
+        self.has_media = bool(on)
+        self.update()
 
     # 只有猫身体本身接收鼠标，其余空区仍然穿透给桌面
     def _apply_mask(self):
         pm = self.grab()
         self.setMask(pm.mask())
+
+    # ---- 换肤 ----
+    def set_skin(self, key):
+        """切换外观：只换渲染器和几何，窗口、缩放、交互全都不动。"""
+        key = (key or 'cat').lower()
+        key = skins.norm_skin(key)      # 还没实现的皮肤 → 退回猫
+        self.skin_key = key
+        self.renderer = make_skin(key, geometry)
+        self.g = self.renderer.geometry(W, H)
+        self.hot_btn = ''
+        self.tip_key = ''
+        self.tip_text = ''
+        self.update()
+        QTimer.singleShot(30, self._apply_mask)
+        self.skin_changed.emit(key)
 
     def set_scale(self, s):
         s = min(1.5, max(0.3, float(s)))
@@ -705,46 +794,55 @@ class CatSkin(QWidget):
 
     def mousePressEvent(self, ev):
         pos = self.bpos(ev.position())
-        if ev.button() == Qt.LeftButton and self.g['bell'].adjusted(-8, -8, 8, 8).contains(pos):
+        if ev.button() == Qt.LeftButton and self.bell_hit().contains(pos):
             self.ring_bell()
             self.bell.emit()
             return
         if ev.button() == Qt.LeftButton:
-            for key, sig in (('mute', self.mute_toggled), ('lips', self.lips_toggled)):
+            for key, sig in (('hide', self.hide_clicked), ('mute', self.mute_toggled),
+                             ('lips', self.lips_toggled), ('settings', self.settings_clicked)):
                 if self.g[key].adjusted(-6, -6, 6, 6).contains(pos):
+                    self.tip_text = ''
+                    self.tip_key = ''
+                    self.update()
+                    QTimer.singleShot(0, self._apply_mask)
                     sig.emit()
                     return
-        idx = self.tooth_at(pos)
-        if ev.button() == Qt.LeftButton and idx >= 0:
-            self.tooth.emit(idx)
-            return
-        if ev.button() == Qt.LeftButton:
             self._drag = ev.globalPosition().toPoint() - self.pos()
         elif ev.button() == Qt.RightButton:
             self.ctx.emit(ev.globalPosition().toPoint())
 
     def mouseMoveEvent(self, ev):
         if self._drag is not None:
+            if self.tip_text:
+                self.tip_text = ''
+                self.tip_key = ''
+                QTimer.singleShot(0, self._apply_mask)
             self.drag_to.emit(ev.globalPosition().toPoint() - self._drag)
             return
         pos = self.bpos(ev.position())
-        hot = self.tooth_at(pos)
-        if hot != self.hot_tooth:
-            self.hot_tooth = hot
-            self.update()
         btn = ''
-        for key in ('mute', 'lips'):
+        for key in ('hide', 'mute', 'lips', 'settings'):
             if self.g[key].adjusted(-6, -6, 6, 6).contains(pos):
                 btn = key
                 break
         if btn != self.hot_btn:
             self.hot_btn = btn
             self.update()
-        over_bell = self.g['bell'].adjusted(-8, -8, 8, 8).contains(pos)
+        # 鼠标停在哪只铃铛上，就在它下面画一条说明（同一窗口内最上层，遮不住）
+        key = btn or ('bell' if self.bell_hit().contains(pos) else '')
+        if key != self.tip_key:
+            self.tip_key = key
+            self.tip_text = BELL_TIPS.get(key, '')
+            self.tip_anchor = QRectF(self.g.get(key) or self.g['bell'])
+            self.update()
+            # 气泡可能伸出猫身轮廓，重算一次窗口遮罩，免得被裁掉半截
+            QTimer.singleShot(0, self._apply_mask)
+        over_bell = self.bell_hit().contains(pos)
         if over_bell != self.bell_hover:
             self.bell_hover = over_bell
             self.update()
-        want_hand = bool(over_bell or hot >= 0 or btn)
+        want_hand = bool(over_bell or btn)
         if want_hand and self.cursor().shape() != Qt.PointingHandCursor:
             self.setCursor(Qt.PointingHandCursor)
         elif not want_hand and self.cursor().shape() != Qt.ArrowCursor:
@@ -752,6 +850,15 @@ class CatSkin(QWidget):
 
     def mouseReleaseEvent(self, ev):
         self._drag = None
+
+    def leaveEvent(self, ev):
+        """鼠标离开猫身：收起说明气泡和高亮。"""
+        if self.tip_text or self.hot_btn:
+            self.tip_text = ''
+            self.tip_key = ''
+            self.hot_btn = ''
+            self.update()
+            QTimer.singleShot(0, self._apply_mask)
 
     def mouseDoubleClickEvent(self, ev):
         self.dbl.emit()
@@ -880,6 +987,21 @@ class CatSkin(QWidget):
         return QPixmap.fromImage(sh)
 
     def paintEvent(self, ev):
+        # 经典猫（老绘制）只在 --skin legacycat 时用，默认外观走下面的渲染器
+        if self.skin_key == 'legacycat':
+            self._paint_legacy_cat()
+            return
+        # 其余外观（含抽象猫）：整套由 skins.py 的渲染器画，交互仍在当前窗口
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing, True)
+        p.setRenderHint(QPainter.SmoothPixmapTransform)
+        p.scale(self.s, self.s)
+        self.renderer.draw(p, self)
+        if self.tip_text:
+            self.draw_tip(p)
+        p.end()
+
+    def _paint_legacy_cat(self):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
@@ -966,7 +1088,14 @@ class CatSkin(QWidget):
             p.drawLine(QPointF(n.x() - 40, y), QPointF(n.x() - 118, y - 16 + i * 10))
             p.drawLine(QPointF(n.x() + 40, y), QPointF(n.x() + 118, y - 16 + i * 10))
 
-        # 铃铛（点击打开歌单，带摆动/回弹动效）
+        # 项圈绳：把三只铃铛串在一块
+        neck = QPainterPath(g['neck_l'])
+        neck.quadTo(g['neck_ctrl'], g['neck_r'])
+        p.setPen(QPen(QColor('#A45B26'), 4.0, Qt.SolidLine, Qt.RoundCap))
+        p.setBrush(Qt.NoBrush)
+        p.drawPath(neck)
+
+        # 铃铛（点击打开歌单）：挂环 + 颈绳 + 球身 + 中间横缝 + 底下铃舌
         bell = g['bell']
         angle, scale = self.bell_transform()
         p.save()
@@ -975,24 +1104,75 @@ class CatSkin(QWidget):
         p.rotate(angle)
         p.scale(scale, scale)
         p.translate(-pivot)
+
+        bx, by_ = bell.center().x(), bell.center().y()
+        bw, bh = bell.width(), bell.height()
         if self.bell_hover or self.bell_anim > 0:
             p.setPen(Qt.NoPen)
-            p.setBrush(QColor(242, 193, 78, 90))
-            p.drawEllipse(bell.adjusted(-6, -6, 6, 6))
-        p.setPen(QPen(GOLD_DK, 2.4))
-        p.setBrush(GOLD if not self.bell_hover else QColor('#FFD66E'))
+            p.setBrush(QColor(242, 193, 78, 80))
+            p.drawEllipse(bell.adjusted(-7, -7, 7, 7))
+
+        # 顶部挂环（空心小圆环，穿在项圈绳上）
+        rr = bh * 0.34
+        ring = QRectF(bx - rr / 2, bell.top() - rr * 0.92, rr, rr)
+        ring_path = QPainterPath()
+        ring_path.addEllipse(ring)
+        ring_path.addEllipse(ring.adjusted(rr * 0.34, rr * 0.34, -rr * 0.34, -rr * 0.34))
+        ring_path.setFillRule(Qt.OddEvenFill)
+        p.setPen(QPen(GOLD_DK, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.setBrush(QColor('#FFD873') if not self.bell_hover else QColor('#FFE79B'))
+        p.drawPath(ring_path)
+
+        # 球身：左上亮、右下暗，做出金属感
+        grad = QLinearGradient(bell.topLeft(), bell.bottomRight())
+        grad.setColorAt(0.0, QColor('#FFE8A6'))
+        grad.setColorAt(0.42, GOLD)
+        grad.setColorAt(1.0, QColor('#CF9A2A'))
+        p.setPen(QPen(GOLD_DK, 2.6))
+        p.setBrush(grad)
         p.drawEllipse(bell)
-        p.setPen(QPen(GOLD_DK, 1.6))
-        p.drawLine(QPointF(bell.center().x(), bell.top() + 2),
-                   QPointF(bell.center().x(), bell.bottom() - 2))
-        p.setBrush(GOLD_DK)
+
+        # 中间那道横缝（招财猫铃铛最标志性的一笔）：微微下弯 + 两端圆钉
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor('#B8862A'), 3.0, Qt.SolidLine, Qt.RoundCap))
+        seam = QPainterPath()
+        seam.moveTo(bx - bw * 0.40, by_ + bh * 0.00)
+        seam.quadTo(bx, by_ + bh * 0.17, bx + bw * 0.40, by_ + bh * 0.00)
+        p.drawPath(seam)
         p.setPen(Qt.NoPen)
-        p.drawEllipse(QRectF(bell.center().x() - 3.4, bell.bottom() - 6.5, 6.8, 6.8))
+        p.setBrush(QColor('#B8862A'))
+        p.drawEllipse(QPointF(bx - bw * 0.40, by_ + bh * 0.00), bw * 0.062, bw * 0.062)
+        p.drawEllipse(QPointF(bx + bw * 0.40, by_ + bh * 0.00), bw * 0.062, bw * 0.062)
+
+        # 竖分线：缝心里往下引一道，铃铛的下半就像一个独立的小盖子
+        p.setPen(QPen(QColor('#B8862A'), 2.2, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(bx, by_ + bh * 0.12), QPointF(bx, bell.bottom() - bh * 0.06))
+
+        # 顺时针方向的弧光：一道细亮边，让球身更像黄铜
+        p.setPen(QPen(QColor(255, 255, 255, 120), 2.2, Qt.SolidLine, Qt.RoundCap))
+        p.setBrush(Qt.NoBrush)
+        arc = QRectF(bell.left() + bw * 0.16, bell.top() + bh * 0.16, bw * 0.68, bh * 0.68)
+        p.drawArc(arc, 110 * 16, 60 * 16)
+
+        # 左上高光
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(255, 255, 255, 175))
+        p.drawEllipse(QRectF(bx - bw * 0.30, by_ - bh * 0.36, bw * 0.26, bh * 0.18))
+
+        # 铃舌：从球底探出来的一颗小圆珠，带描边，看得出来是"能响"的
+        p.setPen(QPen(GOLD_DK, 1.8))
+        p.setBrush(QColor('#E8B94B'))
+        p.drawEllipse(QRectF(bx - bw * 0.11, bell.bottom() - bh * 0.10,
+                             bw * 0.22, bh * 0.22))
         p.restore()
 
-        # 铃铛两侧的小圆钮：左＝静音，右＝合嘴
-        self.draw_round_button(p, g['mute'], 'mute', self.muted)
-        self.draw_round_button(p, g['lips'], 'lips', self.mouth_shut)
+        # 项圈上其余四只铃铛：左二＝隐藏、左一＝静音，右一＝合嘴、右二＝设置
+        self.draw_mini_bell(p, g['hide'], 'hide', False)
+        self.draw_mini_bell(p, g['mute'], 'mute', self.muted)
+        self.draw_mini_bell(p, g['lips'], 'lips', self.mouth_shut)
+        self.draw_mini_bell(p, g['settings'], 'settings', False)
+
+        # 悬停铃铛的说明气泡在整只猫画完之后统一绘制（见 draw_tip）
 
         # 皇冠
         crown_pen = QPen(GOLD_DK, 2.4)
@@ -1020,7 +1200,6 @@ class CatSkin(QWidget):
         if self.mouth_shut:
             mr = g['mouth']
             p.save()
-            p.setClipPath(mouth_path)
             p.setPen(QPen(LINE, 5, Qt.SolidLine, Qt.RoundCap))
             path = QPainterPath()
             path.moveTo(mr.center().x() - mr.width() * 0.26, mr.center().y())
@@ -1029,6 +1208,17 @@ class CatSkin(QWidget):
             p.drawPath(path)
             p.restore()
 
+        # 暂停时嘴中央叠一个半透明暂停标（牙齿按钮去掉后，这是唯一的状态提示）
+        if (not self.mouth_shut) and self.has_media and self.mouth_mode == 'video' and not self.playing:
+            mr = g['mouth']
+            cx, cy = mr.center().x(), mr.center().y()
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(0, 0, 0, 96))
+            p.drawEllipse(QRectF(cx - 27, cy - 27, 54, 54))
+            p.setBrush(QColor(255, 255, 255, 228))
+            p.drawRoundedRect(QRectF(cx - 11, cy - 15, 8, 30), 3, 3)
+            p.drawRoundedRect(QRectF(cx + 3, cy - 15, 8, 30), 3, 3)
+
         # 舌头只在没有画面时出现，避免糊在视频上
         if self.mouth_mode != 'video' and not self.mouth_shut:
             p.save()
@@ -1036,22 +1226,10 @@ class CatSkin(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(TONGUE)
             mr = g['mouth']
-            p.drawEllipse(QRectF(mr.center().x() - mr.width() * 0.15,
-                                 mr.bottom() - mr.height() * 0.14,
-                                 mr.width() * 0.30, mr.height() * 0.30))
+            p.drawChord(QRectF(mr.center().x() - mr.width() * 0.18,
+                               mr.bottom() - mr.height() * 0.22,
+                               mr.width() * 0.36, mr.height() * 0.22), 180 * 16, 180 * 16)
             p.restore()
-
-        # 一排大牙：每颗牙是一个按钮（合上嘴时连同按钮一起收起来）
-        if not self.mouth_shut:
-            for i, r in enumerate(g['teeth']):
-                hot = (i == self.hot_tooth)
-                p.setPen(QPen(LINE, 2.2))
-                p.setBrush(QColor('#FFFDF7') if not hot else QColor('#FFE9A8'))
-                rr = r.adjusted(0, 0, 0, 0)
-                path = QPainterPath()
-                path.addRoundedRect(rr, 7, 7)
-                p.drawPath(path)
-                self.draw_tooth_icon(p, r, i, LINE if not hot else QColor('#7B3F1C'))
 
         # 双臂：先粗描边色再盖毛色，得到带描边的圆头手臂
         for a, b in (g['arm_l'], g['arm_r']):
@@ -1129,6 +1307,10 @@ class CatSkin(QWidget):
                 p.drawRoundedRect(pill, 16, 16)
                 p.setPen(QColor(255, 243, 224, alpha))
                 p.drawText(pill.adjusted(14, 4, -14, -4), Qt.AlignCenter | Qt.TextWordWrap, txt)
+
+        # 铃铛说明气泡：最后画，确保压在猫身、爪子和牌子之上
+        if self.tip_text:
+            self.draw_tip(p)
 
 
 import threading
@@ -2443,10 +2625,13 @@ class HttpBridge(threading.Thread):
 
 SETTINGS_PATH = os.path.join(DATA, 'settings.json')
 DEFAULT_SETTINGS = {'scale': 0.35, 'autocrop': True, 'startup_hidden': False,
-                    'corner': True}
+                    'corner': True, 'skin': 'cat', 'auto_skin': True}
 SCALE_CHOICES = [(0.30, '30%（迷你）'), (0.35, '35%（默认，小猫咪）'), (0.40, '40%'),
                  (0.50, '50%'), (0.60, '60%'),
                  (0.75, '75%'), (1.00, '100%（原始大小）'), (1.25, '125%')]
+
+# 自动选外观的规则表（外置，改完重启生效）
+SKIN_RULES_PATH = os.path.join(DATA, 'skins_rules.json')
 
 
 def load_settings():
@@ -2463,6 +2648,8 @@ def load_settings():
     except Exception:
         s['scale'] = 0.35
     s['corner'] = bool(s.get('corner', True))
+    if s.get('skin') not in SKIN_ORDER:
+        s['skin'] = 'cat'
     return s
 
 
@@ -2735,6 +2922,7 @@ class CatPlayer(QWidget):
         self.setWindowTitle('猫头播放器')
 
         self.settings = load_settings()
+        self.skin_rules = load_rules(SKIN_RULES_PATH)
         self.scale = float(self.settings['scale'])
         self.resize(max(1, round(W * self.scale)), max(1, round(H * self.scale)))
 
@@ -2749,12 +2937,16 @@ class CatPlayer(QWidget):
         self.skin.move(self.pos())
         self.skin.drag_to.connect(self.on_drag)
         self.skin.dbl.connect(self.toggle_playlist)
-        self.skin.ctx.connect(self.context_menu)
         self.skin.wheel.connect(self.on_wheel)
-        self.skin.tooth.connect(self.on_tooth)
         self.skin.bell.connect(self.toggle_playlist)
         self.skin.mute_toggled.connect(self.toggle_mute)
         self.skin.lips_toggled.connect(self.toggle_mouth)
+        self.skin.hide_clicked.connect(self.hide_to_tray)
+        self.skin.settings_clicked.connect(self.open_settings)
+        self.skin.skin_changed.connect(self.on_skin_changed)
+        want_skin = self.settings.get('skin', 'cat')
+        if want_skin != 'cat':
+            self.skin.set_skin(want_skin)
         self.skin.show()
 
         # 歌单 + 本地接收端（浏览器插件往这里塞链接）
@@ -2784,6 +2976,7 @@ class CatPlayer(QWidget):
         self.probe_win = None    # 链接探测日志窗（按需创建）
         self.queue_on = False    # 顺序播放模式
         self._pipe_seq = 1       # mpv IPC 管道名每次起播都换一个，避免复用旧管道
+        self._cur_pipe = ''      # 当前这条管道名（断连重连时要用）
         self._gen = 0            # 解析代次：只有最新一次的解析结果才算数
         self._threads = []       # 未结束的解析线程（防止 Qt 提前析构导致整进程挂掉）
         self._mpv_t0 = None      # 本次 mpv 启动时刻（用来判断"起了但放不出来"）
@@ -2825,6 +3018,51 @@ class CatPlayer(QWidget):
         """皮肤层和嘴部窗口永远跟主窗口同位置，缩放/拖动后都要对齐。"""
         self.skin.move(self.pos())
         self.mouth.setGeometry(self._scaled_mouth())
+
+    def choose_skin(self, key):
+        """手动换肤（托盘菜单 / 命令行）：当前这条记成"手动指定"，自动判定不再覆盖它。"""
+        self.skin.set_skin(key)
+        it = self.playlist.get(self.cur_url or '')
+        if it is not None:
+            it['skin'] = self.skin.skin_key
+            it['skin_manual'] = True
+            self.playlist.save()
+        self.flash('外观：' + SKIN_LABELS.get(key, key))
+
+    def toggle_auto_skin(self, checked=None):
+        on = (not self.settings.get('auto_skin', True)) if checked is None else bool(checked)
+        self.settings['auto_skin'] = on
+        save_settings(self.settings)
+        self.flash('自动选外观：' + ('开' if on else '关'))
+
+    def auto_pick_skin(self, info, title=''):
+        """按链接类型自动选外观：手动指定 > 规则打分 > 兜底。"""
+        item = self.playlist.get(self.cur_url or '')
+        if item is not None and item.get('skin_manual'):
+            key = skins.norm_skin(item.get('skin'))
+            hit = '手动指定'
+        elif not self.settings.get('auto_skin', True):
+            key, hit = 'cat', '自动选外观已关闭'
+        else:
+            key, hit = judge_skin(self.cur_url or '', info, title, self.skin_rules)
+        if item is not None and not item.get('skin_manual'):
+            if item.get('skin') != key:
+                item['skin'] = key
+                self.playlist.save()
+        if key != self.skin.skin_key:
+            self.skin.set_skin(key)
+        plog(kind='pstep', text=f'外观自动选择：{SKIN_LABELS.get(key, key)}（{hit}）')
+        return key
+
+    def on_skin_changed(self, key):
+        """换肤后把 mpv 的画面区挪到新皮肤报的屏幕位置（mpv 不用重启）。"""
+        self.settings['skin'] = key
+        save_settings(self.settings)
+        self.base_mouth = QRectF(self.skin.g['mouth'])
+        self.mouth.setGeometry(self._scaled_mouth())
+        if self.isVisible() and not getattr(self, 'mouth_shut', False):
+            self.mouth.show()
+        print('换肤:', key)
 
     def apply_scale(self, scale):
         scale = min(1.5, max(0.3, float(scale)))
@@ -3041,47 +3279,24 @@ class CatPlayer(QWidget):
         if self.ipc:
             self.ipc.cmd(['add', 'volume', 2 if delta > 0 else -2])
 
-    def on_tooth(self, idx):
-        """牙齿按钮：0 重播 / 1 播放暂停 / 2 停止 / 3 音量+ / 4 音量-"""
+    def toggle_pause(self):
+        """播放 / 暂停（右键菜单和托盘用）。IPC 那条管道断了就顺手重连一次。"""
         if not self.ipc or not getattr(self.ipc, 'alive', False):
-            # mpv 进程还在（只是 IPC 那条管道断了）：先重连，别让暂停牙变成"打开歌单"
             if self.mpv is not None and self.mpv.poll() is None:
                 try:
-                    self.ipc = Ipc(r'\\.\pipe\catplayer_%d' % os.getpid())
+                    self.ipc = Ipc(self._cur_pipe or (r'\\.\pipe\catplayer_%d' % os.getpid()))
                     self.flash('已连上播放器')
                 except Exception:
                     self.flash('播放控制断开，先点停止再重播')
                 return
-            if idx == 1:
-                # 没有在播时按下播放：打开歌单挑一首，不再弹输入框
-                self.toggle_playlist()
-                self.flash('从插件加链接')
+            self.flash('还没在播放')
             return
-        if idx == 0:
-            self.ipc.cmd(['seek', 0, 'absolute'])
-            self.ipc.cmd(['set', 'pause', 'no'])
-            self.ipc.paused = False
-            self.skin.set_playing(True)
-            self.flash('重播')
-        elif idx == 1:
-            # 用缓存值取反，并立刻乐观更新，避免 0.2s 内的连点互相抵消
-            target = not self.ipc.paused
-            self.ipc.cmd(['set', 'pause', 'yes' if target else 'no'])
-            self.ipc.paused = target
-            self.skin.set_playing(not target)
-            self.flash('暂停' if target else '播放')
-        elif idx == 2:
-            self.stop()
-        elif idx == 3:
-            vol = min(150, int(getattr(self.ipc, 'volume', 100)) + 5)
-            self.ipc.cmd(['set', 'volume', vol])
-            self.ipc.volume = vol
-            self.flash('音量 %d' % vol)
-        elif idx == 4:
-            vol = max(0, int(getattr(self.ipc, 'volume', 100)) - 5)
-            self.ipc.cmd(['set', 'volume', vol])
-            self.ipc.volume = vol
-            self.flash('音量 %d' % vol)
+        # 用缓存值取反并立刻更新界面，避免 0.2 秒内连点互相抵消
+        target = not self.ipc.paused
+        self.ipc.cmd(['set', 'pause', 'yes' if target else 'no'])
+        self.ipc.paused = target
+        self.skin.set_playing(not target)
+        self.flash('暂停' if target else '播放')
 
     def toggle_mute(self):
         """静音开关：mpv 的 mute 属性，跟音量互不影响。"""
@@ -3208,8 +3423,6 @@ class CatPlayer(QWidget):
     def mousePressEvent(self, ev):
         if ev.button() == Qt.LeftButton:
             self._drag = ev.globalPosition().toPoint() - self.frameGeometry().topLeft()
-        elif ev.button() == Qt.RightButton:
-            self.context_menu(ev.globalPosition().toPoint())
 
     def mouseMoveEvent(self, ev):
         if self._drag is not None:
@@ -3224,36 +3437,6 @@ class CatPlayer(QWidget):
     def wheelEvent(self, ev):
         if self.ipc:
             self.send_ipc(['add', 'volume', 2 if ev.angleDelta().y() > 0 else -2])
-
-    def context_menu(self, pos):
-        menu = QMenu(self)
-        menu.setWindowFlag(Qt.WindowStaysOnTopHint, True)
-        menu.addAction('手动输入链接…', self.ask_url)
-        menu.addAction('播放 / 暂停', lambda: self.send_ipc(['cycle', 'pause']))
-        menu.addAction('停止', self.stop)
-        menu.addAction('顺序播放整个歌单', self.play_all)
-        menu.addAction('下一首', self.next_song)
-        menu.addAction('静音 / 取消静音', self.toggle_mute)
-        menu.addAction('合上嘴 / 张开嘴', self.toggle_mouth)
-        menu.addSeparator()
-        act = menu.addAction('自动裁剪黑边')
-        act.setCheckable(True)
-        act.setChecked(self.autocrop_on)
-        act.triggered.connect(self.toggle_autocrop)
-        menu.addSeparator()
-        menu.addAction('设置牌子文字…', self.ask_text)
-        menu.addAction('牌子文字跟随标题', self.follow_title)
-        menu.addSeparator()
-        menu.addAction('设置…', self.open_settings)
-        menu.addAction('回到右下角', self.snap_corner)
-        menu.addAction('播放探测日志…', self.open_probe_log)
-        menu.addAction('隐藏到托盘', self.hide_to_tray)
-        menu.addAction('退出', self.quit)
-        self.enter_modal()
-        try:
-            menu.exec(pos)
-        finally:
-            self.exit_modal()
 
     def ask_url(self):
         # 对话框居中于屏幕，父窗口传 None；弹窗期间藏掉 mpv 画面并停掉置顶强化，
@@ -3452,6 +3635,9 @@ class CatPlayer(QWidget):
         else:
             self.skin.set_text(self._last_title)
 
+        # 按内容类型自动换外观（必须在起 mpv 之前，画面区位置才对得上）
+        self.auto_pick_skin(info, title)
+
         headers = {}
         for f in parts:
             headers.update(f.get('http_headers') or {})
@@ -3463,6 +3649,7 @@ class CatPlayer(QWidget):
 
         ipc = r'\\.\pipe\catplayer_%d_%d' % (os.getpid(), self._pipe_seq)
         self._pipe_seq = self._pipe_seq + 1
+        self._cur_pipe = ipc
         common = [MPV, '--no-osc', '--no-input-default-bindings', '--no-border',
                   '--really-quiet', f'--input-ipc-server={ipc}',
                   '--panscan=1.0', '--keepaspect=no',   # 铺满嘴洞，不留信箱黑边
@@ -3495,9 +3682,10 @@ class CatPlayer(QWidget):
         self._mpv_t0 = time.time()
         self._load_t0 = None
         self.ipc = Ipc(ipc)
-        # 起播就把状态转成"正在播放"：否则暂停牙一直画成 ▶，点下去反而变成暂停
+        # 起播就把状态转成"正在播放"：否则暂停标一直画出来，点下去反而变成暂停
         self.ipc.paused = False
         self.skin.set_playing(True)
+        self.skin.set_media(True)
         self.mouth.set_paused(False)
         hdr = [k for k in ('Cookie', 'Referer', 'User-Agent') if headers.get(k)]
         plog(kind='pstep', text=f'取流用的方案：{info.get("_cat_label") or "未知"}')
@@ -3608,6 +3796,7 @@ class CatPlayer(QWidget):
         self.cues = []
         self.skin.set_cues([])
         self.skin.set_playing(False)
+        self.skin.set_media(False)
         self.mouth.set_mode('idle')
         self.skin.set_mouth_mode('idle')
 
@@ -3679,6 +3868,17 @@ def main():
     tray.setToolTip('猫头播放器')
     tmenu = QMenu()
     tmenu.addAction('显示 / 隐藏猫', w.toggle_visible)
+    skin_menu = tmenu.addMenu('外观')
+    for key in SKIN_ORDER:
+        act = skin_menu.addAction(SKIN_LABELS[key])
+        act.setCheckable(True)
+        act.setChecked(w.settings.get('skin', 'cat') == key)
+        act.triggered.connect(lambda _c=False, k=key: w.choose_skin(k))
+    skin_menu.addSeparator()
+    auto_act = skin_menu.addAction('按内容类型自动选')
+    auto_act.setCheckable(True)
+    auto_act.setChecked(bool(w.settings.get('auto_skin', True)))
+    auto_act.triggered.connect(w.toggle_auto_skin)
     tmenu.addAction('播放探测日志…', w.open_probe_log)
     tmenu.addAction('设置…', w.open_settings)
     tmenu.addSeparator()
@@ -3702,6 +3902,9 @@ def main():
         QTimer.singleShot(800, w.open_settings)
     if '--probe-log' in sys.argv:
         QTimer.singleShot(600, w.open_probe_log)
+    for i, a in enumerate(sys.argv):      # 调试：--skin boombox / tv / cat
+        if a == '--skin' and i + 1 < len(sys.argv):
+            QTimer.singleShot(100, lambda k=sys.argv[i + 1]: w.choose_skin(k))
     if '--playlist' in sys.argv:
         QTimer.singleShot(900, w.toggle_playlist)
     if '--dock-log' in sys.argv:          # 调试：歌单 + 贴底日志一起打开
