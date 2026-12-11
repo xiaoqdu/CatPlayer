@@ -23,7 +23,7 @@ CREATE_NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 APP_EXE = 'CatPlayer.exe'
 APP_NAME = 'CatPlayer'
 DISPLAY = '猫头播放器'
-VERSION = '1.1.1'
+VERSION = '1.2.1'
 REG_UNINST = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\CatPlayer'
 
 ARGS = list(sys.argv[1:])

@@ -36,3 +36,5 @@ catplayer/_t_*.py
 
 # 构建日志
 build_log.txt
+
+catplayer/ding.wav

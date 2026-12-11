@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-__version__ = '1.1.1'
+__version__ = '1.2.1'
 APP_NAME = 'CatPlayer'
 
 FROZEN = bool(getattr(sys, 'frozen', False))
@@ -53,8 +53,8 @@ import skins  # noqa: E402
 from skins import SKIN_LABELS, SKIN_ORDER, judge_skin, load_rules, make_skin  # noqa: E402
 from PySide6.QtCore import (QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer,  # noqa: E402
                             QThread, Signal)
-from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient,  # noqa: E402
-                           QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
+from PySide6.QtGui import (QColor, QCursor, QFont, QFontMetrics, QImage,  # noqa: E402
+                           QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
 from PySide6.QtWidgets import (QApplication, QCheckBox, QDialog, QInputDialog, QLabel,  # noqa: E402
                                QListWidget, QListWidgetItem, QMenu, QPushButton, QToolTip,
                                QStyledItemDelegate, QStyle, QStyleOptionViewItem,
@@ -75,6 +75,126 @@ def find_mpv():
 MPV = find_mpv()
 W = 560
 H = 780
+
+# ---------------------------------------------------------------- 界面音效
+# 鼠标划到铃铛上"叮"一声。不塞二进制资源：第一次运行时用正弦+泛音合成一个短促的
+# 衰减音，落盘到数据目录，之后一直复用（打包也不用额外带文件）。
+DING_PATH = os.path.join(DATA, 'ding.wav')
+
+
+def ensure_ding(path=None):
+    """生成叮声（2200Hz 基音 + 双泛音，指数衰减 0.32s），已存在就跳过。"""
+    path = path or DING_PATH
+    try:
+        if os.path.isfile(path) and os.path.getsize(path) > 2000:
+            return path
+        import struct
+        import wave
+        rate = 44100
+        n = int(rate * 0.32)
+        frames = bytearray()
+        for i in range(n):
+            t = i / rate
+            env = math.exp(-t * 11.0)
+            v = (math.sin(2 * math.pi * 2200 * t) * 0.62
+                 + math.sin(2 * math.pi * 3300 * t) * 0.24
+                 + math.sin(2 * math.pi * 4400 * t) * 0.14)
+            # 起音 4ms 淡入，避免"咔"的爆音
+            if t < 0.004:
+                env *= t / 0.004
+            s = int(max(-1.0, min(1.0, v * env)) * 0.28 * 32767)
+            frames += struct.pack('<hh', s, s)
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(bytes(frames))
+        return path
+    except Exception:
+        return None
+
+
+_last_ding = [0.0]
+
+
+def play_ding():
+    """异步播一声；0.09s 内重复触发只响一次，快速划过一排铃铛也不会变成机关枪。"""
+    now = time.time()
+    if now - _last_ding[0] < 0.09:
+        return
+    _last_ding[0] = now
+    try:
+        import winsound
+        p = ensure_ding()
+        if p:
+            winsound.PlaySound(p, winsound.SND_FILENAME | winsound.SND_ASYNC
+                               | winsound.SND_NODEFAULT)
+    except Exception:
+        pass
+
+
+def _touching(a, b, gap=8, tol=6):
+    """两个窗口是不是"贴在一起"：边相邻（间隔约 gap）或边对齐，且另一轴上确实有重叠。"""
+    v_overlap = a.top() < b.bottom() - 6 and b.top() < a.bottom() - 6
+    h_overlap = a.left() < b.right() - 6 and b.left() < a.right() - 6
+    if v_overlap:
+        if abs(a.left() - (b.right() + gap)) <= tol or abs(a.right() - (b.left() - gap)) <= tol:
+            return True
+        if abs(a.left() - b.left()) <= tol or abs(a.right() - b.right()) <= tol:
+            return True
+    if h_overlap:
+        if abs(a.top() - (b.bottom() + gap)) <= tol or abs(a.bottom() - (b.top() - gap)) <= tol:
+            return True
+        if abs(a.top() - b.top()) <= tol or abs(a.bottom() - b.bottom()) <= tol:
+            return True
+    return False
+
+
+def _snap_move(rect, targets, gap=8, th=16):
+    """磁吸：把 rect 贴到 targets 里最近的边或对齐线（只挪位置，不改大小）。
+
+    两条规矩，避免"乱吸"：左右贴要求纵向有重叠、上下贴要求横向有重叠；
+    两个轴各自独立取最近的一档，位移都在 th 之内才吸，超过就自由拖动。
+    """
+    x0, y0, w, h = rect.x(), rect.y(), rect.width(), rect.height()
+    best_x = best_y = None          # (距离, 目标坐标)
+    for t in targets:
+        if t is None or t.isNull():
+            continue
+        v_overlap = min(rect.bottom(), t.bottom()) - max(rect.top(), t.top()) > 24
+        h_overlap = min(rect.right(), t.right()) - max(rect.left(), t.left()) > 24
+        # 挨着（马上要贴上）也算"在同一个方向"，这样贴边时能顺带把另一头对齐
+        v_near = v_overlap or max(rect.top() - t.bottom(), t.top() - rect.bottom()) <= th + gap
+        h_near = h_overlap or max(rect.left() - t.right(), t.left() - rect.right()) <= th + gap
+        if v_near:
+            for cand in (t.right() + gap,               # 贴在它右边
+                         t.left() - gap - w,            # 贴在它左边
+                         t.left(),                      # 左边对齐
+                         t.right() - w):                # 右边对齐
+                d = abs(cand - x0)
+                if d <= th and (best_x is None or d < best_x[0]):
+                    best_x = (d, cand)
+        if h_near:
+            for cand in (t.bottom() + gap,              # 贴在它下边
+                         t.top() - gap - h,             # 贴在它上边
+                         t.top(),                       # 顶边对齐
+                         t.bottom() - h):               # 底边对齐
+                d = abs(cand - y0)
+                if d <= th and (best_y is None or d < best_y[0]):
+                    best_y = (d, cand)
+    x = best_x[1] if best_x else x0
+    y = best_y[1] if best_y else y0
+    return QRect(x, y, w, h)
+
+# 拖动中吸一下的阈值；松手时给一个更宽的范围（手一松就被吸过去）
+SNAP_DRAG_TH = 14
+SNAP_DROP_TH = 46
+
+# 实时电平：给 astats 打 label，用 IPC 读 af-metadata/<label>，reset=1 让它按帧刷新统计，
+# 这样既有"当前这一段"的音量，不用自己攒缓冲。实测 dB 范围约 -50（安静）~ -6（鼓点）。
+LEVEL_LABEL = 'cpstats'
+AF_LEVEL = '--af=@%s:lavfi=[astats=metadata=1:reset=1]' % LEVEL_LABEL
+LEVEL_PROP = 'af-metadata/' + LEVEL_LABEL
 
 LOG_PATH = os.path.join(DATA, 'app.log')
 
@@ -537,6 +657,9 @@ class CatSkin(QWidget):
     hide_clicked = Signal()       # 隐藏猫猫（收进托盘）
     settings_clicked = Signal()   # 打开设置
     skin_changed = Signal(str)    # 换肤：外层要跟着挪 mpv 画面区
+    crown_clicked = Signal()      # 点皇冠：外层弹出皮肤浮层
+    crown_hover = Signal(bool)    # 鼠标停在皇冠上/离开
+    dropped = Signal()            # 松手：外层做一次"磁吸落地"
 
     def __init__(self, size, scale=1.0, skin_key='cat'):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
@@ -578,6 +701,11 @@ class CatSkin(QWidget):
         self.tip_text = ''
         self.tip_anchor = QRectF()
         self.anim_phase = 0.0
+        self.ipc = None           # 外层把 mpv 通道塞进来，电平/暂停状态都从这里读
+        self.level = 0.0          # 0~1 实时电平，驱动眼睛震动
+        self.level_peak = 0.0     # 峰值包络，缓慢回落，用来看"余震"
+        self.crown_hot = False    # 鼠标停在皇冠上（换肤入口）
+        self.crown_pulse = 0      # 点了皇冠之后的弹跳帧
         self.bell_anim = 0        # 剩余帧数
         self.bell_frames = 0      # 动画总帧数
         t = QTimer(self)
@@ -589,6 +717,21 @@ class CatSkin(QWidget):
         self.ear_phase += 0.07
         self.ear_angle = math.sin(self.ear_phase) * 3.5
         self.anim_phase += 1.0          # 牌子呼吸光等共用相位
+        # 电平：只在真的在放的时候跟着走，暂停/停下就自己衰减下去
+        ip = self.ipc
+        lv = 0.0
+        if ip is not None and getattr(ip, 'alive', False):
+            if not getattr(ip, 'paused', False) and self.playing and not self.muted:
+                lv = min(1.0, max(0.0, getattr(ip, 'level', 0.0)))
+        else:
+            lv = 0.0
+        self.level += (lv - self.level) * 0.5
+        if self.level > self.level_peak:
+            self.level_peak = self.level
+        else:
+            self.level_peak *= 0.93
+        if self.crown_pulse > 0:
+            self.crown_pulse -= 1
         if self.bell_anim > 0:
             self.bell_anim -= 1
         if self.flash_frames > 0:
@@ -610,9 +753,23 @@ class CatSkin(QWidget):
         cx = r.center().x()
 
         if hot:
+            # 聚焦：一圈暖光托底 + 金环 + 本体轻微放大，一眼看出"鼠标停在这颗上"
+            cy = r.center().y()
+            g = QRadialGradient(QPointF(cx, cy), bw * 0.98)
+            g.setColorAt(0.0, QColor(255, 232, 168, 165))
+            g.setColorAt(0.55, QColor(255, 205, 118, 80))
+            g.setColorAt(1.0, QColor(255, 190, 92, 0))
             p.setPen(Qt.NoPen)
-            p.setBrush(QColor(242, 193, 78, 90))
-            p.drawEllipse(r.adjusted(-5, -5, 5, 5))
+            p.setBrush(g)
+            p.drawEllipse(QPointF(cx, cy), bw * 0.98, bh * 0.98)
+            # 放大概 6%，比周围的铃铛"跳出来"一点
+            r = QRectF(r).adjusted(-bw * 0.06, -bh * 0.06, bw * 0.06, bh * 0.06)
+            bw, bh = r.width(), r.height()
+            cx = r.center().x()
+            cy = r.center().y()
+            p.setBrush(Qt.NoBrush)
+            p.setPen(QPen(QColor(255, 240, 175, 235), 2.4))
+            p.drawEllipse(QRectF(cx - bw * 0.63, cy - bh * 0.63, bw * 1.26, bh * 1.26))
 
         # 挂环（和主铃铛同样的比例，穿在项圈绳上）
         rr = bh * 0.34
@@ -760,6 +917,9 @@ class CatSkin(QWidget):
 
     # 只有猫身体本身接收鼠标，其余空区仍然穿透给桌面
     def _apply_mask(self):
+        # 先同步重画一遍再抓图：否则换肤瞬间 grab 到的是上一套的画面，
+        # 遮罩就停在旧轮廓上（新皮肤的耳朵、喇叭会被裁掉）。
+        self.repaint()
         pm = self.grab()
         self.setMask(pm.mask())
 
@@ -775,7 +935,9 @@ class CatSkin(QWidget):
         self.tip_key = ''
         self.tip_text = ''
         self.update()
-        QTimer.singleShot(30, self._apply_mask)
+        self.repaint()
+        QTimer.singleShot(0, self._apply_mask)
+        QTimer.singleShot(45, self._apply_mask)
         self.skin_changed.emit(key)
 
     def set_scale(self, s):
@@ -797,6 +959,12 @@ class CatSkin(QWidget):
         if ev.button() == Qt.LeftButton and self.bell_hit().contains(pos):
             self.ring_bell()
             self.bell.emit()
+            return
+        # 皇冠=换肤开关（只有画了皇冠的皮肤才有这块热区）
+        cr = self.crown_hit()
+        if ev.button() == Qt.LeftButton and cr is not None and cr.contains(pos):
+            self.crown_pulse = 10
+            self.crown_clicked.emit()
             return
         if ev.button() == Qt.LeftButton:
             for key, sig in (('hide', self.hide_clicked), ('mute', self.mute_toggled),
@@ -836,27 +1004,39 @@ class CatSkin(QWidget):
             self.tip_text = BELL_TIPS.get(key, '')
             self.tip_anchor = QRectF(self.g.get(key) or self.g['bell'])
             self.update()
+            # 划进任意一只铃铛（含中间的播放列表铃）就"叮"一声
+            if key in ('hide', 'mute', 'lips', 'settings', 'bell'):
+                play_ding()
             # 气泡可能伸出猫身轮廓，重算一次窗口遮罩，免得被裁掉半截
             QTimer.singleShot(0, self._apply_mask)
         over_bell = self.bell_hit().contains(pos)
         if over_bell != self.bell_hover:
             self.bell_hover = over_bell
             self.update()
-        want_hand = bool(over_bell or btn)
+        cr = self.crown_hit()
+        over_crown = bool(cr is not None and cr.contains(pos))
+        if over_crown != self.crown_hot:
+            self.crown_hot = over_crown
+            self.crown_hover.emit(over_crown)
+            self.update()
+        want_hand = bool(over_bell or over_crown or btn)
         if want_hand and self.cursor().shape() != Qt.PointingHandCursor:
             self.setCursor(Qt.PointingHandCursor)
         elif not want_hand and self.cursor().shape() != Qt.ArrowCursor:
             self.setCursor(Qt.ArrowCursor)
 
     def mouseReleaseEvent(self, ev):
-        self._drag = None
+        if self._drag is not None:
+            self._drag = None
+            self.dropped.emit()
 
     def leaveEvent(self, ev):
         """鼠标离开猫身：收起说明气泡和高亮。"""
-        if self.tip_text or self.hot_btn:
+        if self.tip_text or self.hot_btn or self.crown_hot:
             self.tip_text = ''
             self.tip_key = ''
             self.hot_btn = ''
+            self.crown_hot = False
             self.update()
             QTimer.singleShot(0, self._apply_mask)
 
@@ -1001,6 +1181,35 @@ class CatSkin(QWidget):
             self.draw_tip(p)
         p.end()
 
+    def crown_hit(self):
+        """换肤热区：猫用自己的大皇冠，其余皮肤用右上角的小皇冠。"""
+        cr = self.renderer.crown_hit()
+        if cr is not None:
+            return cr
+        if self.skin_key == 'legacycat':
+            return None
+        return QRectF(W - 96, 8, 78, 62)
+
+    def _draw_mini_crown(self, p):
+        """非猫皮肤右上角的小皇冠：悬停会亮，点它同样弹皮肤列表。"""
+        r = QRectF(W - 96, 8, 78, 62)
+        glow = 1.0 if self.crown_hot or self.crown_pulse > 0 else 0.0
+        cx, by, w = r.center().x(), r.bottom() - 6, 44.0
+        pts = [QPointF(cx - w / 2, by), QPointF(cx - w / 2, by - 26),
+               QPointF(cx - w / 4, by - 12), QPointF(cx, by - 30),
+               QPointF(cx + w / 4, by - 12), QPointF(cx + w / 2, by - 26),
+               QPointF(cx + w / 2, by)]
+        poly = QPolygonF(pts)
+        if glow:
+            for extra, a in ((10, 34), (6, 62), (3, 104)):
+                p.setPen(QPen(QColor(255, 205, 90, int(a)), 2.6 + extra * 0.6,
+                              Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+                p.setBrush(Qt.NoBrush)
+                p.drawPolygon(poly)
+        p.setPen(QPen(QColor('#8A5A12'), 2.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        p.setBrush(QColor(245, 197, 66, 255 if glow else 218))
+        p.drawPolygon(poly)
+
     def _paint_legacy_cat(self):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
@@ -1108,9 +1317,17 @@ class CatSkin(QWidget):
         bx, by_ = bell.center().x(), bell.center().y()
         bw, bh = bell.width(), bell.height()
         if self.bell_hover or self.bell_anim > 0:
+            # 和四颗小铃铛同一套聚焦语言：暖光托底 + 金环（这里的铃铛本来就在抖，不再放大）
+            gfocus = QRadialGradient(QPointF(bx, by_), bw * 1.05)
+            gfocus.setColorAt(0.0, QColor(255, 236, 175, 170))
+            gfocus.setColorAt(0.55, QColor(255, 208, 122, 85))
+            gfocus.setColorAt(1.0, QColor(255, 190, 92, 0))
             p.setPen(Qt.NoPen)
-            p.setBrush(QColor(242, 193, 78, 80))
-            p.drawEllipse(bell.adjusted(-7, -7, 7, 7))
+            p.setBrush(gfocus)
+            p.drawEllipse(QPointF(bx, by_), bw * 1.05, bh * 1.05)
+            p.setBrush(Qt.NoBrush)
+            p.setPen(QPen(QColor(255, 242, 180, 225), 2.2))
+            p.drawEllipse(QRectF(bx - bw * 0.66, by_ - bh * 0.66, bw * 1.32, bh * 1.32))
 
         # 顶部挂环（空心小圆环，穿在项圈绳上）
         rr = bh * 0.34
@@ -1254,6 +1471,10 @@ class CatSkin(QWidget):
         p.setBrush(Qt.NoBrush)
         p.drawRoundedRect(board.adjusted(7, 7, -7, -7), 9, 9)
 
+        # 牌子里也放一排电平小条：跟着音乐跳，和九套皮肤的牌子一致
+        if board.height() > 44:
+            skins.draw_board_wave(p, self, board.adjusted(22, 3, -22, -3), TEXT, max_h=16.0)
+
         # 牌子文字（最多两行，自动字号）
         font, lines = self._layout_text()
         if lines:
@@ -1313,6 +1534,170 @@ class CatSkin(QWidget):
             self.draw_tip(p)
 
 
+class _ThumbState:
+    """画缩略图用的最小状态：只要属性齐，渲染器就能出图。"""
+
+    text = ''
+    muted = False
+    mouth_shut = False
+    loading = False
+    playing = False
+    has_media = False
+    mouth_mode = 'idle'
+    hot_btn = ''
+    flash_text = ''
+    flash_frames = 0
+    anim_phase = 0.0
+    bell_anim = 0
+    bell_frames = 1
+    level = 0.0
+    level_peak = 0.0
+    crown_hot = False
+    crown_pulse = 0
+    font = 'Microsoft YaHei UI'
+
+    def _wrap(self, text, fm, width):
+        return [text] if text else ['']
+
+
+class SkinPicker(QWidget):
+    """皇冠浮层：把九套皮肤排成一条，点哪个换哪个。"""
+
+    picked = Signal(str)
+    side_changed = Signal(bool)      # 鼠标进了/出了浮层，用来决定要不要收起
+
+    ITEM_W = 96
+    THUMB_W = 88
+    THUMB_H = 122
+    NAME_H = 22
+    PAD = 10
+
+    def __init__(self, parent=None):
+        super().__init__(parent, Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
+        self.setMouseTracking(True)
+        self.keys = [k for k in skins.SKIN_ORDER if k in skins.IMPLEMENTED]
+        self.cur = 'cat'
+        self.hover = -1
+        self._thumbs = {}
+        self.setFixedSize(len(self.keys) * self.ITEM_W + self.PAD * 2,
+                          self.THUMB_H + self.NAME_H + self.PAD * 2)
+        self.build_thumbs()
+
+    # ---- 缩略图 ----
+    def _render_thumb(self, key):
+        try:
+            r = skins.make_skin(key)
+            r.geometry(W, H)
+            img = QImage(W, H, QImage.Format_ARGB32)
+            img.fill(Qt.transparent)
+            p = QPainter(img)
+            p.setRenderHint(QPainter.Antialiasing, True)
+            r.draw(p, _ThumbState())
+            p.end()
+            return QPixmap.fromImage(img).scaled(self.THUMB_W, self.THUMB_H,
+                                                 Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        except Exception as e:
+            log('缩略图失败 %s %s' % (key, e))
+            pm = QPixmap(self.THUMB_W, self.THUMB_H)
+            pm.fill(Qt.transparent)
+            return pm
+
+    def build_thumbs(self):
+        for k in self.keys:
+            if k not in self._thumbs:
+                self._thumbs[k] = self._render_thumb(k)
+
+    # ---- 布局 ----
+    def _item_rect(self, i):
+        return QRect(self.PAD + i * self.ITEM_W, self.PAD,
+                     self.ITEM_W, self.THUMB_H + self.NAME_H)
+
+    def _index_at(self, pos):
+        for i in range(len(self.keys)):
+            if self._item_rect(i).contains(pos):
+                return i
+        return -1
+
+    def reposition(self, anchor, scr):
+        """贴在皇冠上方；上面放不下就落到底下，再不够就钳在屏幕里。"""
+        w, h = self.width(), self.height()
+        x = anchor.center().x() - w // 2
+        y = anchor.top() - h - 10
+        if y < scr.top():
+            y = anchor.bottom() + 10
+        x = max(scr.left() + 4, min(x, scr.right() - w - 4))
+        y = max(scr.top() + 4, min(y, scr.bottom() - h - 4))
+        self.move(x, y)
+
+    def set_current(self, key):
+        self.cur = key
+        self.update()
+
+    # ---- 绘制 ----
+    def paintEvent(self, ev):
+        try:
+            p = QPainter(self)
+            self.paint_on(p)
+            p.end()
+            if not getattr(self, '_painted', False):
+                self._painted = True
+                log('picker 首帧 %dx%d thumbs=%d' % (self.width(), self.height(), len(self._thumbs)))
+        except Exception as e:
+            import traceback
+            log('picker 绘制失败 %r %s' % (e, traceback.format_exc()))
+
+    def paint_on(self, p):
+        p.setRenderHint(QPainter.Antialiasing, True)
+        p.setPen(QPen(BOARD_DK, 2))
+        p.setBrush(CREAM)
+        p.drawRoundedRect(QRectF(1, 1, self.width() - 2, self.height() - 2), 16, 16)
+        p.setFont(QFont('Microsoft YaHei UI', 9))
+        for i, key in enumerate(self.keys):
+            r = self._item_rect(i)
+            box = QRectF(r.adjusted(3, 3, -3, -3))
+            if i == self.hover:
+                p.setPen(Qt.NoPen)
+                p.setBrush(QColor(255, 255, 255, 165))
+                p.drawRoundedRect(box, 12, 12)
+            if key == self.cur:
+                p.setPen(QPen(QColor('#E3A63C'), 3))
+                p.setBrush(Qt.NoBrush)
+                p.drawRoundedRect(box, 12, 12)
+            pm = self._thumbs.get(key)
+            if pm is not None and not pm.isNull():
+                p.drawPixmap(r.center().x() - pm.width() // 2, r.top(), pm)
+            p.setPen(BOARD_DK if key != self.cur else QColor('#B6771A'))
+            f = QFont('Microsoft YaHei UI', 9)
+            f.setBold(key == self.cur)
+            p.setFont(f)
+            p.drawText(QRect(r.left(), r.top() + self.THUMB_H, r.width(), self.NAME_H),
+                       Qt.AlignCenter, skins.SKIN_LABELS.get(key, key))
+
+    # ---- 交互 ----
+    def mouseMoveEvent(self, ev):
+        i = self._index_at(ev.position().toPoint())
+        if i != self.hover:
+            self.hover = i
+            self.setCursor(Qt.PointingHandCursor if i >= 0 else Qt.ArrowCursor)
+            self.update()
+
+    def leaveEvent(self, ev):
+        if self.hover != -1:
+            self.hover = -1
+            self.update()
+        self.side_changed.emit(False)
+
+    def enterEvent(self, ev):
+        self.side_changed.emit(True)
+
+    def mousePressEvent(self, ev):
+        i = self._index_at(ev.position().toPoint())
+        if ev.button() == Qt.LeftButton and i >= 0:
+            self.picked.emit(self.keys[i])
+
+
 import threading
 import time as _time
 
@@ -1363,6 +1748,8 @@ class Ipc:
         self.paused = False
         self.duration = None
         self.volume = 100
+        self.level = 0.0        # 0~1 的实时电平（给猫眼睛/机身震动用）
+        self.level_db = -90.0
         self.alive = False
         for _ in range(200):
             h = self.k32.CreateFileW(path, self.GENERIC_READ | self.GENERIC_WRITE, 0, None,
@@ -1466,6 +1853,12 @@ class Ipc:
                     if rid is not None:
                         with self.lock:
                             self.want[rid] = field
+            # 电平单独走一路：0.1s 一次，足够眼睛跟上鼓点，又不会把管道灌满
+            if tick % 10 == 0:
+                rid = self._send(['get_property', LEVEL_PROP])
+                if rid is not None:
+                    with self.lock:
+                        self.want[rid] = 'af_meta'
             self._apply_replies()
             _time.sleep(0.01)
 
@@ -1477,8 +1870,44 @@ class Ipc:
                 continue
             if field == 'paused' and isinstance(v, bool):
                 self.paused = v
+            elif field == 'af_meta':
+                if isinstance(v, dict):
+                    self._update_level(v)
+                else:
+                    # 没有音轨 / 已播完：属性不可用，慢慢收回去，别让眼睛僵在那儿
+                    self.level *= 0.6
+                    self.level_db = -90.0
             elif field in ('time_pos', 'duration', 'volume') and isinstance(v, (int, float)):
                 setattr(self, field, float(v))
+
+    def _update_level(self, meta):
+        """从 astats 的 metadata 里取当前这段的 RMS，换算成 0~1。
+
+        dB 是负值：安静时 -50 以下，鼓点能到 -6 左右。把 -48~0 铺成 0~1，
+        再做一次"上快下慢"的平滑——这样鼓点跳得起来，回落不会抖。
+        """
+        db = None
+        for k, val in meta.items():
+            if not k.endswith('RMS_level'):
+                continue
+            if 'Overall' not in k and '.1.' not in k:
+                continue
+            try:
+                db = float(val)
+            except (TypeError, ValueError):
+                continue
+            break
+        if db is None or db < -90:
+            target = 0.0
+        else:
+            # -42dB（很轻）到 -3dB（鼓点撞满）铺成 0~1，再压一次 gamma 让小声更收敛
+            target = (db + 42.0) / 39.0
+            target = 0.0 if target < 0 else (1.0 if target > 1.0 else target)
+            target = target ** 1.35
+        self.level_db = db if db is not None else -90.0
+        # 起快落慢：涨用 0.55，落用 0.16
+        k = 0.55 if target > self.level else 0.16
+        self.level += (target - self.level) * k
 
     def close(self):
         self.stopped = True
@@ -1681,15 +2110,26 @@ def open_in_browser(url):
 
 
 class RowDelegate(QStyledItemDelegate):
-    """歌单条目：左侧圆形“打开网页”图标，中间标题，右侧站点名。"""
+    """歌单条目：左侧圆形“打开网页”图标，中间标题，右侧站点名。
+
+    k 是整体缩放倍率：所有尺寸按基准 46 高的坐标系画，最后统一缩放，
+    这样歌单窗跟着猫窗放大缩小时，行高、字号、圆角一起变，不会只有外框变大。
+    """
+
+    def __init__(self, parent=None, k=1.0):
+        super().__init__(parent)
+        self.k = float(k)
 
     def sizeHint(self, opt, idx):
-        return QSize(0, 46)
+        return QSize(0, max(20, int(round(46 * self.k))))
 
     def paint(self, p, opt, idx):
+        k = self.k
         p.save()
         p.setRenderHint(QPainter.Antialiasing)
-        r = QRectF(opt.rect).adjusted(2, 3, -2, -3)
+        p.translate(opt.rect.topLeft())
+        p.scale(k, k)
+        r = QRectF(0, 0, opt.rect.width() / k, opt.rect.height() / k).adjusted(2, 3, -2, -3)
         selected = bool(opt.state & QStyle.State_Selected)
         hover = bool(opt.state & QStyle.State_MouseOver)
         if selected:
@@ -1750,12 +2190,12 @@ class PlaylistWindow(QWidget):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.store = store
-        self.setFixedSize(380, 470)
+        self.k = 1.0                # 缩放倍率：跟猫窗一致，1.0 = 基准 380 宽
+        self.base_h = 470           # 基准高度（随条目数变，但按基准坐标算）
         self.setWindowTitle('歌单')
 
         self.list = QListWidget(self)
-        self.list.setGeometry(16, 62, 348, 336)
-        self.list.setItemDelegate(RowDelegate(self.list))
+        self.list.setItemDelegate(RowDelegate(self.list, self.k))
         self.list.setStyleSheet('''
             QListWidget { background: transparent; border: none; outline: none; }
             QListWidget::item { background: transparent; }
@@ -1769,45 +2209,73 @@ class PlaylistWindow(QWidget):
 
         self.mode = 'list'          # 'list' = 歌单，'history' = 已删除的历史
         self.hint = QLabel('双击播放 · Del 删到历史', self)
-        self.hint.setGeometry(18, 410, 172, 26)
-        self.hint.setStyleSheet(f'color: {TEXT.name()}; font-family: "Microsoft YaHei UI"; font-size: 11px;')
 
-        small_btn = f'''
-            QPushButton {{ background: #FFF7EA; color: {TEXT.name()};
-                          border: 1.4px solid {BOARD_DK.name()}; border-radius: 9px;
-                          font-family: "Microsoft YaHei UI"; font-size: 12px; }}
-            QPushButton:hover {{ background: #FFE9C6; }}
-            QPushButton:pressed {{ background: #F3D3A6; }}
-        '''
-
-        # 历史：删掉的歌先躺这儿，双击就能加回歌单；在历史里再删才是彻底删除
         self.btn_hist = QPushButton('历史 ▸', self)
-        self.btn_hist.setGeometry(190, 408, 66, 28)
         self.btn_hist.setCursor(Qt.PointingHandCursor)
-        self.btn_hist.setStyleSheet(small_btn)
         self.btn_hist.clicked.connect(self.toggle_history)
 
         # 底部：展开/收起「播放探测日志」，展开时紧贴在歌单窗下方
         self.btn_log = QPushButton('日志 ▾', self)
-        self.btn_log.setGeometry(262, 408, 100, 28)
         self.btn_log.setCursor(Qt.PointingHandCursor)
-        self.btn_log.setStyleSheet(small_btn)
         self.btn_log.clicked.connect(self.probe_toggle.emit)
 
         # 顺序播放的入口：一颗明显的「▶ 全部播放」
         self.btn_all = QPushButton('▶ 全部播放', self)
-        self.btn_all.setGeometry(258, 20, 104, 28)
         self.btn_all.setCursor(Qt.PointingHandCursor)
+        self.btn_all.clicked.connect(self.play_all.emit)
+
+        self._relayout()
+        self.refresh()
+
+    # ---- 跟着猫窗缩放 ----
+    def set_scale(self, k):
+        """猫窗改了倍率：整套控件（行高、字号、圆角、边距）一起缩放。"""
+        k = max(0.35, min(2.5, float(k)))
+        if abs(k - self.k) < 1e-3:
+            return
+        self.k = k
+        self._relayout()
+        self.moved.emit()
+
+    def _relayout(self):
+        k = self.k
+        W0, H0 = 380.0, float(self.base_h)
+        self.setFixedSize(max(160, int(round(W0 * k))), max(120, int(round(H0 * k))))
+
+        def g(x, y, wd, ht):
+            return (int(round(x * k)), int(round(y * k)),
+                    max(1, int(round(wd * k))), max(1, int(round(ht * k))))
+
+        self.list.setGeometry(*g(16, 62, 348, H0 - 126))
+        self.hint.setGeometry(*g(18, H0 - 62, 168, 26))
+        self.btn_hist.setGeometry(*g(194, H0 - 66, 66, 28))
+        self.btn_log.setGeometry(*g(266, H0 - 66, 98, 28))
+        self.btn_all.setGeometry(*g(258, 20, 104, 28))
+
+        # 字号/圆角/描边宽度都按倍率来，否则放大后还是小字细边
+        self.list.setItemDelegate(RowDelegate(self.list, k))
+        self.hint.setStyleSheet(
+            f'color: {TEXT.name()}; font-family: "Microsoft YaHei UI"; '
+            f'font-size: {max(7, round(11 * k))}px; background: transparent;')
+        small = f'''
+            QPushButton {{ background: #FFF7EA; color: {TEXT.name()};
+                          border: {max(1.0, 1.4 * k):.1f}px solid {BOARD_DK.name()};
+                          border-radius: {max(4, round(9 * k))}px;
+                          font-family: "Microsoft YaHei UI"; font-size: {max(7, round(12 * k))}px; }}
+            QPushButton:hover {{ background: #FFE9C6; }}
+            QPushButton:pressed {{ background: #F3D3A6; }}
+        '''
+        self.btn_hist.setStyleSheet(small)
+        self.btn_log.setStyleSheet(small)
         self.btn_all.setStyleSheet(f'''
             QPushButton {{ background: {FUR.name()}; color: #4A2410; border: none;
-                          border-radius: 9px; font-family: "Microsoft YaHei UI";
-                          font-size: 12px; font-weight: bold; }}
+                          border-radius: {max(4, round(9 * k))}px;
+                          font-family: "Microsoft YaHei UI";
+                          font-size: {max(7, round(12 * k))}px; font-weight: bold; }}
             QPushButton:hover {{ background: {GOLD.name()}; }}
             QPushButton:pressed {{ background: #E08B3C; }}
         ''')
-        self.btn_all.clicked.connect(self.play_all.emit)
-
-        self.refresh()
+        self.update()
 
     def toggle_history(self):
         self.mode = 'list' if self.mode == 'history' else 'history'
@@ -1817,7 +2285,10 @@ class PlaylistWindow(QWidget):
     def paintEvent(self, ev):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        r = QRectF(1, 1, self.width() - 2, self.height() - 2)
+        k = self.k
+        p.scale(k, k)
+        W0, H0 = 380.0, float(self.base_h)
+        r = QRectF(1, 1, W0 - 2, H0 - 2)
         p.setPen(QPen(BOARD_DK, 3))
         p.setBrush(BOARD)
         p.drawRoundedRect(r, 18, 18)
@@ -1830,7 +2301,7 @@ class PlaylistWindow(QWidget):
                  else f'歌单 · {len(self.store.items)} 首')
         p.drawText(QRectF(20, 16, 230, 34), Qt.AlignVCenter, title)
         p.setPen(QPen(LINE, 2))
-        p.drawLine(QPointF(20, 54), QPointF(self.width() - 20, 54))
+        p.drawLine(QPointF(20, 54), QPointF(W0 - 20, 54))
 
     def refresh(self):
         hist = self.mode == 'history'
@@ -1862,14 +2333,11 @@ class PlaylistWindow(QWidget):
         self.list.setDragDropMode(
             QListWidget.NoDragDrop if hist else QListWidget.InternalMove)
 
-        # 高度跟着条目数量走，空歌单也不留一大片空白
+        # 高度跟着条目数量走，空歌单也不留一大片空白（基准坐标，实际像素由 _relayout 换算）
         h = max(220, min(470, 132 + max(1, len(src)) * 44))
-        if self.height() != h:
-            self.setFixedSize(380, h)
-            self.list.setGeometry(16, 62, 348, h - 126)
-            self.hint.setGeometry(18, h - 62, 172, 26)
-            self.btn_hist.setGeometry(190, h - 66, 66, 28)
-            self.btn_log.setGeometry(262, h - 66, 100, 28)
+        if self.base_h != h:
+            self.base_h = h
+            self._relayout()
             self.moved.emit()          # 高度变了，贴着的日志窗要跟着挪
         self.update()
 
@@ -1900,7 +2368,9 @@ class PlaylistWindow(QWidget):
             idx = self.list.indexAt(pos)
             if idx.isValid():
                 rect = self.list.visualRect(idx)
-                icon = QRect(rect.left() + 8, rect.center().y() - 13, 26, 26)
+                k = self.k
+                icon = QRect(int(rect.left() + 8 * k), int(rect.center().y() - 13 * k),
+                             max(8, int(26 * k)), max(8, int(26 * k)))
                 if icon.adjusted(-3, -3, 3, 3).contains(pos):
                     url = idx.data(Qt.UserRole)
                     if url:
@@ -1937,10 +2407,27 @@ class PlaylistWindow(QWidget):
 
     def mouseMoveEvent(self, ev):
         if getattr(self, '_drag', None) is not None:
-            self.move(ev.globalPosition().toPoint() - self._drag)
+            want = ev.globalPosition().toPoint() - self._drag
+            targets = self.snap_targets() if callable(getattr(self, 'snap_targets', None)) else []
+            if targets:
+                want = _snap_move(QRect(want, self.size()), targets,
+                                  th=SNAP_DRAG_TH).topLeft()
+            self._free = want
+            self.move(want)
             self.moved.emit()
 
+    def snap_targets(self):
+        """磁吸目标：猫窗 + 探测日志窗（由主窗注入，歌单窗自己不认识它们）。"""
+        return []
+
     def mouseReleaseEvent(self, ev):
+        # 松手：手边 46px 以内就直接贴上去（磁吸的"咔"一下在这一刻完成）
+        targets = self.snap_targets() if callable(getattr(self, 'snap_targets', None)) else []
+        if getattr(self, '_drag', None) is not None and targets:
+            snapped = _snap_move(QRect(self.pos(), self.size()), targets, th=SNAP_DROP_TH)
+            if snapped.topLeft() != self.pos():
+                self.move(snapped.topLeft())
+                self.moved.emit()
         self._drag = None
 
 
@@ -2623,10 +3110,32 @@ class HttpBridge(threading.Thread):
             print('本地接收端口未启动：', e)
 
 
+def _win_topmost(hwnd, on):
+    """Win32 直接改 z 序：-1 = HWND_TOPMOST，-2 = HWND_NOTOPMOST。
+    必须显式声明 argtypes，否则 64 位下 SetWindowPos 会静默失败（返回 0）。"""
+    try:
+        import ctypes
+        u = ctypes.windll.user32
+        if not getattr(_win_topmost, '_ready', False):
+            u.SetWindowPos.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+                                       ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint]
+            u.SetWindowPos.restype = ctypes.c_bool
+            u.GetWindowLongW.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            u.GetWindowLongW.restype = ctypes.c_long
+            _win_topmost._ready = True
+        h = int(hwnd)
+        if bool(u.GetWindowLongW(h, -20) & 0x8) == on:      # 已是目标状态就别动
+            return
+        if not u.SetWindowPos(h, -1 if on else -2, 0, 0, 0, 0, 0x13):   # NOSIZE|NOMOVE|NOACTIVATE
+            log('置顶设置失败 hwnd=%s on=%s' % (h, on))
+    except Exception as e:
+        log('置顶设置异常 %r' % (e,))
+
+
 SETTINGS_PATH = os.path.join(DATA, 'settings.json')
 DEFAULT_SETTINGS = {'scale': 0.35, 'autocrop': True, 'startup_hidden': False,
                     'corner': True, 'skin': 'cat', 'auto_skin': True,
-                    'autostart': False}
+                    'autostart': False, 'always_on_top': True}
 SCALE_CHOICES = [(0.30, '30%（迷你）'), (0.35, '35%（默认，小猫咪）'), (0.40, '40%'),
                  (0.50, '50%'), (0.60, '60%'),
                  (0.75, '75%'), (1.00, '100%（原始大小）'), (1.25, '125%')]
@@ -2649,6 +3158,7 @@ def load_settings():
     except Exception:
         s['scale'] = 0.35
     s['corner'] = bool(s.get('corner', True))
+    s['always_on_top'] = bool(s.get('always_on_top', True))
     if s.get('skin') not in SKIN_ORDER:
         s['skin'] = 'cat'
     # 开机自启以注册表为准：手工删过启动项，界面就不该还显示勾着
@@ -2739,12 +3249,12 @@ class SettingsDialog(QDialog):
     def __init__(self, parent, settings):
         super().__init__(parent, Qt.FramelessWindowHint | Qt.Dialog | Qt.WindowStaysOnTopHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.setFixedSize(380, 344)
+        self.setFixedSize(380, 384)
         self.setWindowTitle('设置')
         self.settings = dict(settings)
 
         self.panel = QWidget(self)
-        self.panel.setGeometry(0, 0, 380, 344)
+        self.panel.setGeometry(0, 0, 380, 384)
         self.panel.setStyleSheet(f'''
             QWidget {{ background: {BOARD.name()}; border-radius: 18px; }}
             QLabel {{ color: {TEXT.name()}; font-family: "Microsoft YaHei UI"; font-size: 13px;
@@ -2790,6 +3300,10 @@ class SettingsDialog(QDialog):
         self.corner_chk.setChecked(bool(self.settings.get('corner', True)))
         lay.addWidget(self.corner_chk)
 
+        self.ontop_chk = QCheckBox('总在最上层（别的窗口盖不住它）')
+        self.ontop_chk.setChecked(bool(self.settings.get('always_on_top', True)))
+        lay.addWidget(self.ontop_chk)
+
         self.crop_chk = QCheckBox('自动裁剪黑边')
         self.crop_chk.setChecked(bool(self.settings.get('autocrop', True)))
         lay.addWidget(self.crop_chk)
@@ -2817,6 +3331,7 @@ class SettingsDialog(QDialog):
         d = dict(self.settings)
         d['scale'] = float(self.scale_box.currentData())
         d['corner'] = self.corner_chk.isChecked()
+        d['always_on_top'] = self.ontop_chk.isChecked()
         d['autocrop'] = self.crop_chk.isChecked()
         d['startup_hidden'] = self.hidden_chk.isChecked()
         d['autostart'] = self.autostart_chk.isChecked()
@@ -2833,9 +3348,13 @@ class SettingsDialog(QDialog):
 class ProbeLogWindow(QWidget):
     """链接探测日志：插件每次加链接的判定、解析步骤、耗时、结果，实时滚动显示。"""
 
+    moved = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent, Qt.Tool | Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
+        self.k = 1.0
+        self.base_w, self.base_h = 560, 380
         self.setFixedSize(560, 380)
         self.setWindowTitle('播放探测日志')
         self.ok_count = 0
@@ -2847,32 +3366,24 @@ class ProbeLogWindow(QWidget):
         from PySide6.QtWidgets import QPlainTextEdit
         self.panel = QWidget(self)
         self.panel.setGeometry(0, 0, 560, 380)
-        self.panel.setStyleSheet(f'''
-            QWidget {{ background: {BOARD.name()}; border-radius: 16px; }}
-            QLabel {{ color: {TEXT.name()}; font-family: "Microsoft YaHei UI"; font-size: 13px;
-                      background: transparent; }}
-            QPushButton {{ background: #FFF7EA; color: {TEXT.name()};
-                           border: 1.4px solid {BOARD_DK.name()}; border-radius: 8px;
-                           font-family: "Microsoft YaHei UI"; font-size: 12px; padding: 3px 10px; }}
-            QPushButton:hover {{ background: #FFE9C6; }}
-            QPlainTextEdit {{ background: #4A2413; color: #FFE6BE; border: none; border-radius: 10px;
-                              font-family: Consolas, "Microsoft YaHei UI"; font-size: 12px;
-                              padding: 8px; selection-background-color: #8A4A22; }}
-        ''')
+        self.panel.setStyleSheet(self._style())
 
         lay = QVBoxLayout(self.panel)
+        self._lay = lay
         lay.setContentsMargins(16, 12, 16, 14)
         lay.setSpacing(8)
 
         head = QHBoxLayout()
+        self.head = head
         t = QLabel('播放探测日志')
+        self.title = t
         f = QFont('Microsoft YaHei UI')
         f.setPixelSize(15)
         f.setBold(True)
         t.setFont(f)
         head.addWidget(t)
         self.stat = QLabel('入库 成功0/拒绝0 · 播放 成功0/失败0')
-        self.stat.setStyleSheet(f'color: #A9764C; font-size: 12px;')
+        self.stat.setStyleSheet('color: #A9764C; font-size: 12px;')
         head.addWidget(self.stat)
         head.addStretch(1)
         clear = QPushButton('清空')
@@ -2888,6 +3399,7 @@ class ProbeLogWindow(QWidget):
 
         hint = QLabel('站点 → 解析 → 选流 → 直链 → mpv', self)
         hint.setStyleSheet('color: #A9764C; font-size: 11px; background: transparent;')
+        self.hint = hint
         lay.addWidget(hint)
 
         if LOG_HUB is not None:
@@ -2895,15 +3407,64 @@ class ProbeLogWindow(QWidget):
             for e in list(LOG_HUB.buffer):      # 回放窗口打开前的记录
                 self.on_entry(e)
 
-    # ---- 日志渲染 ----
-    def resize_panel(self, w, h):
-        """贴到歌单下面时改成和歌单一样的宽度。"""
-        w = max(320, int(w))
-        h = max(200, int(h))
-        if self.width() == w and self.height() == h:
+    # ---- 跟着猫窗缩放 ----
+    def _style(self):
+        k = self.k
+        return f'''
+            QWidget {{ background: {BOARD.name()}; border-radius: {round(16 * k)}px; }}
+            QLabel {{ color: {TEXT.name()}; font-family: "Microsoft YaHei UI";
+                      font-size: {max(7, round(13 * k))}px; background: transparent; }}
+            QPushButton {{ background: #FFF7EA; color: {TEXT.name()};
+                           border: {max(1.0, 1.4 * k):.1f}px solid {BOARD_DK.name()};
+                           border-radius: {max(4, round(8 * k))}px;
+                           font-family: "Microsoft YaHei UI"; font-size: {max(7, round(12 * k))}px;
+                           padding: {max(1, round(3 * k))}px {max(3, round(10 * k))}px; }}
+            QPushButton:hover {{ background: #FFE9C6; }}
+            QPlainTextEdit {{ background: #4A2413; color: #FFE6BE; border: none;
+                              border-radius: {max(4, round(10 * k))}px;
+                              font-family: Consolas, "Microsoft YaHei UI";
+                              font-size: {max(7, round(12 * k))}px;
+                              padding: {max(2, round(8 * k))}px;
+                              selection-background-color: #8A4A22; }}
+        '''
+
+    def set_scale(self, k):
+        """猫窗倍率变了：字体、圆角、边距、窗口尺寸一起等比变。"""
+        k = max(0.35, min(2.5, float(k)))
+        if abs(k - self.k) < 1e-3:
             return
+        self.k = k
+        self._apply_scale()
+
+    def _apply_scale(self):
+        k = self.k
+        self.panel.setStyleSheet(self._style())
+        self._lay.setContentsMargins(max(4, round(16 * k)), max(3, round(12 * k)),
+                                     max(4, round(16 * k)), max(4, round(14 * k)))
+        self._lay.setSpacing(max(2, round(8 * k)))
+        f = QFont('Microsoft YaHei UI')
+        f.setPixelSize(max(8, round(15 * k)))
+        f.setBold(True)
+        self.title.setFont(f)
+        self.stat.setStyleSheet(f'color: #A9764C; font-size: {max(7, round(12 * k))}px;'
+                                ' background: transparent;')
+        self.hint.setStyleSheet(f'color: #A9764C; font-size: {max(7, round(11 * k))}px;'
+                                ' background: transparent;')
+        self._size_to_base()
+
+    def _size_to_base(self):
+        k = self.k
+        w = max(160, int(round(self.base_w * k)))
+        h = max(120, int(round(self.base_h * k)))
         self.setFixedSize(w, h)
         self.panel.setGeometry(0, 0, w, h)
+
+    # ---- 日志渲染 ----
+    def resize_panel(self, w, h):
+        """贴到歌单下面时改成和歌单一样的宽度（传进来的是基准宽度，内部按 k 换算）。"""
+        self.base_w = max(320, int(w))
+        self.base_h = max(200, int(h))
+        self._size_to_base()
 
     def on_entry(self, e):
         kind = e.get('kind')
@@ -2961,9 +3522,24 @@ class ProbeLogWindow(QWidget):
 
     def mouseMoveEvent(self, ev):
         if self._drag is not None:
-            self.move(ev.globalPosition().toPoint() - self._drag)
+            want = ev.globalPosition().toPoint() - self._drag
+            targets = getattr(self, 'snap_targets', None)
+            targets = targets() if callable(targets) else []
+            if targets:
+                want = _snap_move(QRect(want, self.size()), targets,
+                                  th=SNAP_DRAG_TH).topLeft()
+            self.move(want)
+            self.moved.emit()
 
     def mouseReleaseEvent(self, ev):
+        # 松手 = 磁吸落地：46px 内直接贴齐
+        targets = getattr(self, 'snap_targets', None)
+        targets = targets() if callable(targets) else []
+        if self._drag is not None and targets:
+            snapped = _snap_move(QRect(self.pos(), self.size()), targets, th=SNAP_DROP_TH)
+            if snapped.topLeft() != self.pos():
+                self.move(snapped.topLeft())
+                self.moved.emit()
         self._drag = None
 
 
@@ -2996,6 +3572,22 @@ class CatPlayer(QWidget):
         self.skin.hide_clicked.connect(self.hide_to_tray)
         self.skin.settings_clicked.connect(self.open_settings)
         self.skin.skin_changed.connect(self.on_skin_changed)
+        self.skin.crown_clicked.connect(self.show_skin_picker)
+        self.skin.crown_hover.connect(self._on_crown_hover)
+        self.skin.dropped.connect(lambda: self._snap_self(SNAP_DROP_TH))
+        # 皇冠浮层（第一次用到才建）
+        self.picker = None
+        self._crown_open_timer = QTimer(self)
+        self._crown_open_timer.setSingleShot(True)
+        self._crown_open_timer.timeout.connect(self.show_skin_picker)
+        self._crown_close_timer = QTimer(self)
+        self._crown_close_timer.setSingleShot(True)
+        self._crown_close_timer.timeout.connect(self._hide_picker_if_away)
+        # 皮肤层偶尔收不到鼠标移动（置顶透明窗口 + 遮罩），直接盯着光标位置最稳
+        self._crown_in = False
+        self._crown_watch = QTimer(self)
+        self._crown_watch.timeout.connect(self._watch_crown)
+        self._crown_watch.start(110)
         want_skin = self.settings.get('skin', 'cat')
         if want_skin != 'cat':
             self.skin.set_skin(want_skin)
@@ -3004,6 +3596,7 @@ class CatPlayer(QWidget):
         # 歌单 + 本地接收端（浏览器插件往这里塞链接）
         self.playlist = Playlist(os.path.join(DATA, 'playlist.json'))
         self.plist_win = None
+        self.pin_skin = None            # --skin 指定的外观：自动判定不覆盖它
         self.inbox = queue.Queue()
         self.notices = queue.Queue()      # 插件那边被拒的链接，轮到 UI 线程去提示
         self.bridge = HttpBridge(8765, self.inbox,
@@ -3054,7 +3647,19 @@ class CatPlayer(QWidget):
             QTimer.singleShot(300, lambda: self.play(url))
 
     def on_drag(self, pos):
-        """拖猫：猫自己移动，歌单和贴底的日志窗按相对位置跟随（见 moveEvent）。"""
+        """拖猫：猫自己移动并吸附；贴住它的歌单窗/日志窗整组跟随（见 moveEvent）。"""
+        if self.picker is not None and self.picker.isVisible():
+            self.picker.hide()        # 拖着猫跑的时候把浮层收起来
+        targets = []
+        for win in (getattr(self, 'plist_win', None), getattr(self, 'probe_win', None)):
+            if win is not None and win.isVisible():
+                targets.append(win.geometry())
+        if targets:
+            pos = _snap_move(QRect(pos, self.skin.size()), targets, th=SNAP_DRAG_TH).topLeft()
+        # 别让猫整只飘到屏幕外面去
+        scr = self.screen().availableGeometry()
+        pos.setX(max(scr.left(), min(pos.x(), scr.right() - self.width() + 1)))
+        pos.setY(max(scr.top(), min(pos.y(), scr.bottom() - self.height() + 1)))
         self.move(pos)
         self.sync_children()
 
@@ -3071,6 +3676,13 @@ class CatPlayer(QWidget):
         self.skin.move(self.pos())
         self.mouth.setGeometry(self._scaled_mouth())
 
+    def cycle_skin(self, step=1):
+        """点皇冠：按九套的顺序往后翻一套，翻到底回到猫。"""
+        order = [k for k in skins.SKIN_ORDER if k in skins.IMPLEMENTED]
+        cur = self.skin.skin_key
+        i = order.index(cur) if cur in order else 0
+        self.choose_skin(order[(i + step) % len(order)])
+
     def choose_skin(self, key):
         """手动换肤（托盘菜单 / 命令行）：当前这条记成"手动指定"，自动判定不再覆盖它。"""
         self.skin.set_skin(key)
@@ -3080,12 +3692,107 @@ class CatPlayer(QWidget):
             it['skin_manual'] = True
             self.playlist.save()
         self.flash('外观：' + SKIN_LABELS.get(key, key))
+        if getattr(self, 'picker', None) is not None:
+            self.picker.set_current(self.skin.skin_key)
 
     def toggle_auto_skin(self, checked=None):
         on = (not self.settings.get('auto_skin', True)) if checked is None else bool(checked)
         self.settings['auto_skin'] = on
         save_settings(self.settings)
         self.flash('自动选外观：' + ('开' if on else '关'))
+
+    # ---- 皇冠浮层：悬停弹出九套皮肤，点一下就换 ----
+    def _crown_screen_rect(self):
+        """皇冠热区换算到屏幕坐标（基准坐标 × 缩放 + 窗口位置）。"""
+        cr = self.skin.crown_hit()
+        if cr is None:
+            return None
+        s = self.skin.s
+        return QRectF(self.skin.x() + cr.x() * s, self.skin.y() + cr.y() * s,
+                      cr.width() * s, cr.height() * s)
+
+    def _watch_crown(self):
+        r = self._crown_screen_rect()
+        if r is None:
+            return
+        inside = r.contains(QPointF(QCursor.pos()))
+        if self.picker is not None and self.picker.isVisible():
+            inside = inside or self.picker.geometry().contains(QCursor.pos())
+        if inside and not self._crown_in:
+            self._crown_in = True
+            self._crown_close_timer.stop()
+            self._crown_open_timer.start(130)
+            log('皇冠 进入 %s 光标 %s' % (r.toRect().getRect(), QCursor.pos()))
+        elif not inside and self._crown_in:
+            self._crown_in = False
+            self._crown_open_timer.stop()
+            self._crown_close_timer.start(320)
+            log('皇冠 离开 光标 %s' % (QCursor.pos(),))
+
+    def _on_crown_hover(self, over):
+        if over:
+            self._crown_close_timer.stop()
+            self._crown_open_timer.start(140)      # 停一下再弹，别一路划过就冒出来
+        else:
+            self._crown_open_timer.stop()
+            self._crown_close_timer.start(320)     # 给鼠标留出走向浮层的时间
+
+    def _pin_window(self, w):
+        """Win32 强推一次：分层(透明)小窗口 show 出来偶发不进 DWM，
+        屏幕上什么都不显示，必须 SetWindowPos + 强制重画一次。"""
+        try:
+            import ctypes
+            h = int(w.winId())
+            u = ctypes.windll.user32
+            u.SetWindowPos(h, -1, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040)
+            u.InvalidateRect(h, None, True)
+            u.UpdateWindow(h)
+        except Exception as e:
+            log('pin 失败 %r' % (e,))
+
+    def show_skin_picker(self):
+        self._crown_open_timer.stop()
+        self._crown_close_timer.stop()
+        try:
+            if self.picker is None:
+                self.picker = SkinPicker(None)
+                self.picker.picked.connect(self._pick_skin)
+                self.picker.side_changed.connect(self._on_picker_side)
+            self.picker.build_thumbs()
+            self.picker.set_current(self.skin.skin_key)
+            self.picker.reposition(self.skin.geometry(), self.screen().availableGeometry())
+            self.picker.show()
+            self.picker.raise_()
+            self._pin_window(self.picker)
+            log('picker show %s' % (self.picker.geometry(),))
+        except Exception as e:
+            import traceback
+            log('picker 失败: %r %s' % (e, traceback.format_exc()))
+
+    def _on_picker_side(self, inside):
+        log('picker 进出 %s' % inside)
+        if inside:
+            self._crown_close_timer.stop()
+        else:
+            self._crown_close_timer.start(260)
+
+    def _hide_picker_if_away(self):
+        if self.picker is None or not self.picker.isVisible():
+            return
+        pos = QCursor.pos()
+        if self.picker.geometry().contains(pos):
+            return
+        r = self._crown_screen_rect()
+        if r is not None and r.contains(QPointF(pos)):
+            return
+        log('picker 自动收起 光标 %s' % (pos,))
+        self.picker.hide()
+
+    def _pick_skin(self, key):
+        self.choose_skin(key)
+        if self.picker is not None:
+            self.picker.set_current(self.skin.skin_key)
+            self.picker.hide()
 
     def toggle_autostart(self, checked=None):
         """托盘里的开关：写注册表 Run 项，成功后同步设置文件。"""
@@ -3101,8 +3808,15 @@ class CatPlayer(QWidget):
         self.flash('开机自启：' + ('开' if want else '关'))
 
     def auto_pick_skin(self, info, title=''):
-        """按链接类型自动选外观：手动指定 > 规则打分 > 兜底。"""
+        """按链接类型自动选外观：手动指定 > 命令行 --skin > 规则打分 > 兜底。"""
         item = self.playlist.get(self.cur_url or '')
+        if getattr(self, 'pin_skin', None):
+            # 调试/演示用：命令行 --skin 指定的外观优先，别被自动判定推翻
+            key, hit = self.pin_skin, '命令行指定'
+            if self.skin.skin_key != key:
+                self.skin.set_skin(key)
+            plog(kind='pstep', text=f'外观自动选择：{SKIN_LABELS.get(key, key)}（{hit}）')
+            return key
         if item is not None and item.get('skin_manual'):
             key = skins.norm_skin(item.get('skin'))
             hit = '手动指定'
@@ -3121,18 +3835,32 @@ class CatPlayer(QWidget):
 
     def on_skin_changed(self, key):
         """换肤后把 mpv 的画面区挪到新皮肤报的屏幕位置（mpv 不用重启）。"""
+        stuck = self._plist_near_cat(90)
         self.settings['skin'] = key
         save_settings(self.settings)
         self.base_mouth = QRectF(self.skin.g['mouth'])
-        self.mouth.setGeometry(self._scaled_mouth())
-        if self.isVisible() and not getattr(self, 'mouth_shut', False):
+        r = self._scaled_mouth()
+        # 先藏再摆：mpv 嵌在嘴部窗口里，直接 setGeometry 有时不跟着重排，
+        # 结果新皮肤脸上还是上一套的嘴洞位置。
+        was_visible = self.mouth.isVisible()
+        self.mouth.hide()
+        self.mouth.setGeometry(r)
+        if was_visible and self.isVisible() and not getattr(self, 'mouth_shut', False):
             self.mouth.show()
-        print('换肤:', key)
+        # 整块重画 + 立刻重算遮罩，避免旧皮肤轮廓（边框、喇叭）留在窗口上
+        self.skin.update()
+        self.skin.repaint()
+        QTimer.singleShot(0, self.skin._apply_mask)
+        QTimer.singleShot(60, self.skin._apply_mask)
+        if stuck:
+            self.resnap_windows()
+        log('换肤 %s mouth=%d,%d %dx%d' % (key, r.x(), r.y(), r.width(), r.height()))
 
     def apply_scale(self, scale):
         scale = min(1.5, max(0.3, float(scale)))
         if abs(scale - self.scale) < 1e-6:
             return
+        stuck = self._plist_near_cat(120)     # 缩放前先看歌单是不是贴着猫
         pos = self.pos()
         self.scale = scale
         self.resize(max(1, round(W * scale)), max(1, round(H * scale)))
@@ -3141,8 +3869,16 @@ class CatPlayer(QWidget):
         self.mouth.setGeometry(self._scaled_mouth())
         self.settings['scale'] = scale
         save_settings(self.settings)
+        # 歌单 / 探测日志跟着猫窗等比缩放（同一倍率，视觉上是一套东西）
+        for win in (getattr(self, 'plist_win', None), getattr(self, 'probe_win', None)):
+            if win is not None:
+                win.set_scale(scale)
+        if getattr(self, '_probe_docked', False):
+            self.dock_probe_under_playlist()
         if self.settings.get('corner'):
             self.snap_corner()
+        if stuck:
+            self.resnap_windows()     # 缩放差出来的空档，重新贴紧
         # 缩放后不再把歌单拽回固定位置，保持用户摆好的相对位置
 
     # ---- 贴在屏幕右下角（桌面宠物） ----
@@ -3209,14 +3945,65 @@ class CatPlayer(QWidget):
                 self.mouth.show()
             self.keep_on_top()
 
+    def _plist_near_cat(self, tol=90):
+        """歌单窗现在算不算"和猫贴着"（换肤/改尺寸前先记一下，之后照着贴回去）。"""
+        pl = getattr(self, 'plist_win', None)
+        if pl is None or not pl.isVisible():
+            return False
+        return _touching(QRectF(pl.geometry()), QRectF(self.geometry()), 8, tol)
+
+    def resnap_windows(self):
+        """换肤 / 改完尺寸之后，把歌单和日志重新贴回去，别留下缩放差出来的空档。"""
+        cat = QRectF(self.geometry())
+        gap = 8
+        pl = getattr(self, 'plist_win', None)
+        lg = getattr(self, 'probe_win', None)
+        if pl is not None and pl.isVisible():
+            pg = QRectF(pl.geometry())
+            pw, ph = pl.width(), pl.height()
+            right = pg.center().x() >= cat.center().x()      # 原来在哪边就还贴哪边
+            x = (cat.right() + gap) if right else (cat.left() - gap - pw)
+            # 垂直方向取原来最接近的那一档：顶对齐 / 居中 / 底对齐
+            cands = (cat.top(), cat.center().y() - ph / 2.0, cat.bottom() - ph)
+            y = min(cands, key=lambda c: abs(c - pg.top()))
+            scr = self.screen().availableGeometry()
+            x = max(scr.left() + 2, min(x, scr.right() - pw - 2))
+            y = max(scr.top() + 2, min(y, scr.bottom() - ph - 2))
+            pl.move(int(round(x)), int(round(y)))
+            if getattr(self, '_probe_docked', False) and lg is not None and lg.isVisible():
+                self.dock_probe_under_playlist()
+            return
+        # 没有歌单：日志独立开着的话，用磁吸贴到最近的边
+        if lg is not None and lg.isVisible() and not getattr(self, '_probe_docked', False):
+            r = _snap_move(QRectF(lg.geometry()), self._snap_targets_for_probe(), gap, 400)
+            lg.move(r.x(), r.y())
+
     # ---- 链接探测日志 ----
+    def _snap_targets_for_playlist(self):
+        """歌单窗能吸：猫窗 + 探测日志窗（日志贴在歌单底部时是子级，不算目标）。"""
+        out = [self.skin.geometry()]
+        if (self.probe_win is not None and self.probe_win.isVisible()
+                and not getattr(self, '_probe_docked', False)):
+            out.append(self.probe_win.geometry())
+        return out
+
+    def _snap_targets_for_probe(self):
+        """日志窗能吸：猫窗 + 歌单窗。"""
+        out = [self.skin.geometry()]
+        if self.plist_win is not None and self.plist_win.isVisible():
+            out.append(self.plist_win.geometry())
+        return out
+
     def open_probe_log(self):
         """非模态，可以一直开着看插件加链接的实时流程。"""
         if self.probe_win is None:
             self.probe_win = ProbeLogWindow(None)
+            self.probe_win.snap_targets = self._snap_targets_for_probe
+            self.probe_win.moved.connect(self._on_probe_moved)
             self.probe_win.move(max(20, self.x() - 580), self.y() + 40)
             self._probe_docked = False
         self.probe_win.show()
+        self.probe_win.set_scale(self.scale)
         self.probe_win.raise_()
         self.probe_win.activateWindow()
 
@@ -3225,21 +4012,48 @@ class CatPlayer(QWidget):
         if self.probe_win is None or self.plist_win is None:
             return
         pw = self.plist_win
-        w = pw.width()
-        h = max(240, min(320, self.probe_win.height()))
+        w = 380                      # 基准宽度，日志窗内部按自己的 k 换算成实际像素
+        h = max(240, min(320, self.probe_win.base_h))
         self.probe_win.resize_panel(w, h)
         self.probe_win.move(pw.x(), pw.y() + pw.height() - 2)
         self._probe_docked = True
         pw.set_log_open(True)
 
+    def _on_probe_moved(self):
+        """日志窗被拖走了：离开了歌单底部就解除"贴底停靠"，之后各走各的（自由磁吸）。"""
+        if not getattr(self, '_probe_docked', False):
+            return
+        lg, pl = self.probe_win, self.plist_win
+        if lg is None or pl is None or not pl.isVisible():
+            return
+        if abs(lg.x() - pl.x()) > 8 or abs(lg.y() - (pl.y() + pl.height() - 2)) > 8:
+            self._probe_docked = False
+            pl.set_log_open(True)      # 日志还开着，按钮保持"可收起"状态
+
     def _follow_playlist_move(self):
-        """歌单窗被拖动或高度变了，贴着的日志窗跟着走。"""
+        """歌单窗被拖动或高度变了：贴着的日志窗整组一起走；贴底时机由 dock 接管。"""
+        pw = self.plist_win
+        if pw is None:
+            return
+        cur = pw.pos()
+        prev = getattr(self, '_pl_prev', None)
+        self._pl_prev = cur
         if getattr(self, '_probe_docked', False) and self.probe_win and self.probe_win.isVisible():
             self.dock_probe_under_playlist()
+            return
+        if prev is None or prev == cur:
+            return
+        delta = cur - prev
+        lg = self.probe_win
+        if lg is not None and lg.isVisible() and _touching(QRect(prev, pw.size()), lg.geometry()):
+            lg.move(lg.pos() + delta)
 
     def toggle_probe_from_playlist(self):
         if self.probe_win is None:
             self.probe_win = ProbeLogWindow(None)
+            self.probe_win.snap_targets = self._snap_targets_for_probe
+            self.probe_win.moved.connect(self._on_probe_moved)
+            self.probe_win.set_scale(self.scale)     # 一建出来就按猫的倍率，否则贴底时尺寸对不上
         if self.probe_win.isVisible() and getattr(self, '_probe_docked', False):
             self.probe_win.hide()
             self._probe_docked = False
@@ -3257,12 +4071,14 @@ class CatPlayer(QWidget):
     # ---- 设置 ----
     def open_settings(self):
         dlg = SettingsDialog(None, self.settings)
-        dlg.setWindowFlag(Qt.WindowStaysOnTopHint, True)
+        _on_top = bool(self.settings.get('always_on_top', True))
+        dlg.setWindowFlag(Qt.WindowStaysOnTopHint, _on_top)
         dlg.move(self.x() + (self.width() - dlg.width()) // 2, self.y() + 40)
         log('打开设置窗 %s' % dlg.geometry())
         self.enter_modal()
         try:
             dlg.show()
+            self._topmost(dlg.winId(), _on_top)
             dlg.raise_()
             dlg.activateWindow()
             result = dlg.exec()
@@ -3272,6 +4088,7 @@ class CatPlayer(QWidget):
             d = dlg.result_settings()
             self.settings.update(d)
             save_settings(self.settings)
+            self.apply_always_on_top()      # 置顶开关立刻生效，不用重启
             self.apply_scale(d['scale'])
             self.autocrop_on = bool(d['autocrop'])
             self.settings['corner'] = bool(d['corner'])
@@ -3333,13 +4150,23 @@ class CatPlayer(QWidget):
             return
         if not self.plist_win:
             self.plist_win = PlaylistWindow(self.playlist)
+            self.plist_win.snap_targets = self._snap_targets_for_playlist
             self.plist_win.picked.connect(self.play)
             self.plist_win.play_all.connect(self.play_all)
             self.plist_win.toast.connect(self.flash)
             self.plist_win.probe_toggle.connect(self.toggle_probe_from_playlist)
             self.plist_win.moved.connect(self._follow_playlist_move)
         self.plist_win.refresh()
-        self.plist_win.move(self.x() + self.width() + 8, self.y() + 120)
+        self.plist_win.set_scale(self.scale)
+        # 默认贴猫的右边；右边放不下就换到左边，并且始终钳在屏幕可用区内
+        scr = self.screen().availableGeometry()
+        pw, ph = self.plist_win.width(), self.plist_win.height()
+        x = self.x() + self.width() + 8
+        if x + pw > scr.right() + 1:
+            x = self.x() - pw - 8
+        x = max(scr.left(), min(x, scr.right() - pw + 1))
+        y = max(scr.top(), min(self.y() + 120, scr.bottom() - ph + 1))
+        self.plist_win.move(x, y)
         self.plist_win.show()
         self.plist_win.raise_()
         try:
@@ -3449,19 +4276,39 @@ class CatPlayer(QWidget):
         if isinstance(t, float):
             self.skin.set_time(t)
 
+    # ---- 窗口置顶 ----
+    @staticmethod
+    def _topmost(hwnd, on):
+        _win_topmost(hwnd, on)
+
+    def _top_windows(self):
+        out = [self, getattr(self, 'skin', None)]
+        for name in ('plist_win', 'probe_win', 'picker'):
+            out.append(getattr(self, name, None))
+        return [w for w in out if w is not None and w.isVisible()]
+
+    def apply_always_on_top(self):
+        """按设置里的开关，把猫、歌单、日志、浮层一起钉到最上层或放开。"""
+        on = bool(self.settings.get('always_on_top', True))
+        if getattr(self, '_atop_last', None) != on:
+            self._atop_last = on
+            log('置顶开关 = %s' % on)
+        for w in self._top_windows():
+            self._topmost(w.winId(), on)
+
     def keep_on_top(self):
         if getattr(self, '_modal', 0):
             return          # 有对话框开着，别再把自己顶到最上层
         if self.probe_win and self.probe_win.isVisible():
-            return          # 日志窗开着时也别抢它的层级
+            self.apply_always_on_top()    # 日志开着时也要维持整组置顶
+            return          # 但不再把猫提到日志上面，免得抢层级
         self.raise_()
         self.skin.raise_()
-        # raise_() 有时压不住 mpv 的原生子窗口，用 Win32 把皮肤钉在最上层
-        try:
-            import ctypes
-            ctypes.windll.user32.SetWindowPos(int(self.skin.winId()), -1, 0, 0, 0, 0, 0x13)
-        except Exception:
-            pass
+        self.skin.ipc = self.ipc      # 电平要靠这条通道进来，别让皮肤层一直是静的
+        if getattr(self, 'picker', None) is not None and self.picker.isVisible():
+            self.picker.raise_()      # 皮肤浮层永远压在猫上面
+        # raise_() 压不住 mpv 的原生子窗口，用 Win32 按开关钉层级
+        self.apply_always_on_top()
 
     def moveEvent(self, ev):
         if hasattr(self, 'skin'):
@@ -3475,7 +4322,8 @@ class CatPlayer(QWidget):
             pw = getattr(self, 'plist_win', None)
             self._child_sync = True
             try:
-                if pw is not None and pw.isVisible():
+                if (pw is not None and pw.isVisible()
+                        and _touching(QRect(prev, self.size()), pw.geometry())):
                     pw.move(pw.pos() + delta)
                 probe = getattr(self, 'probe_win', None)
                 if (probe is not None and probe.isVisible()
@@ -3502,7 +4350,22 @@ class CatPlayer(QWidget):
             self.move(ev.globalPosition().toPoint() - self._drag)
 
     def mouseReleaseEvent(self, ev):
+        if self._drag is not None:
+            self._snap_self(SNAP_DROP_TH)
         self._drag = None
+
+    def _snap_self(self, th=SNAP_DROP_TH):
+        """松手磁吸：46px 内有歌单/日志的边就贴上去。"""
+        targets = []
+        for win in (getattr(self, 'plist_win', None), getattr(self, 'probe_win', None)):
+            if win is not None and win.isVisible():
+                targets.append(win.geometry())
+        if not targets:
+            return
+        snapped = _snap_move(QRect(self.pos(), self.skin.size()), targets, th=th)
+        if snapped.topLeft() != self.pos():
+            self.move(snapped.topLeft())
+            self.sync_children()
 
     def mouseDoubleClickEvent(self, ev):
         self.ask_url()
@@ -3727,6 +4590,7 @@ class CatPlayer(QWidget):
                   '--really-quiet', f'--input-ipc-server={ipc}',
                   '--panscan=1.0', '--keepaspect=no',   # 铺满嘴洞，不留信箱黑边
                   '--background-color=#3B1C20',
+                  AF_LEVEL,          # 挂一个带 label 的 astats，用来读实时电平
                   '--title=' + (title or 'catplayer')]
         if headers:
             common.append('--http-header-fields=' +
@@ -3981,6 +4845,7 @@ def main():
         QTimer.singleShot(600, w.open_probe_log)
     for i, a in enumerate(sys.argv):      # 调试：--skin boombox / tv / cat
         if a == '--skin' and i + 1 < len(sys.argv):
+            w.pin_skin = sys.argv[i + 1]
             QTimer.singleShot(100, lambda k=sys.argv[i + 1]: w.choose_skin(k))
     if '--playlist' in sys.argv:
         QTimer.singleShot(900, w.toggle_playlist)

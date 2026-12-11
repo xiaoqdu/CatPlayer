@@ -42,9 +42,22 @@ def draw_bell(p, r, kind, active=False, hot=False):
     cx = r.center().x()
 
     if hot:
+        # 聚焦：暖光托底 + 金环 + 放大 6%，和猫皮肤保持同一套反馈
+        cy = r.center().y()
+        g = QRadialGradient(QPointF(cx, cy), bw * 0.98)
+        g.setColorAt(0.0, QColor(255, 232, 168, 165))
+        g.setColorAt(0.55, QColor(255, 205, 118, 80))
+        g.setColorAt(1.0, QColor(255, 190, 92, 0))
         p.setPen(Qt.NoPen)
-        p.setBrush(QColor(242, 193, 78, 90))
-        p.drawEllipse(r.adjusted(-5, -5, 5, 5))
+        p.setBrush(g)
+        p.drawEllipse(QPointF(cx, cy), bw * 0.98, bh * 0.98)
+        r = QRectF(r).adjusted(-bw * 0.06, -bh * 0.06, bw * 0.06, bh * 0.06)
+        bw, bh = r.width(), r.height()
+        cx = r.center().x()
+        cy = r.center().y()
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor(255, 240, 175, 235), 2.4))
+        p.drawEllipse(QRectF(cx - bw * 0.63, cy - bh * 0.63, bw * 1.26, bh * 1.26))
 
     rr = bh * 0.34
     ring = QRectF(cx - rr / 2, r.top() - rr * 0.92, rr, rr)
@@ -142,11 +155,49 @@ def punch_screen(p, rect, radius=14):
     p.setCompositionMode(QPainter.CompositionMode_SourceOver)
 
 
+def draw_board_wave(p, st, board, color=None, max_h=30.0):
+    """文字区底部的频谱：跟着实时电平跳，像老式机身的电平指示排灯。
+
+    静音或暂停时电平归零，只剩一排几乎不动的小短条，不会突然消失。
+    """
+    inner = board.adjusted(9, 6, -9, -6)
+    if inner.width() < 48 or inner.height() < 30:
+        return
+    lv = float(getattr(st, 'level', 0.0) or 0.0)
+    pk = float(getattr(st, 'level_peak', lv) or 0.0)
+    ph = float(getattr(st, 'anim_phase', 0.0))
+    ink = QColor(color or TEXT)
+    n = max(8, int(inner.width() // 10))
+    gap = 3.4
+    bw = max(2.0, (inner.width() - gap * (n - 1)) / n)
+    base = inner.bottom() - 1
+    # 高度取上限，长面板里别铺满整个牌子，只占底部一条
+    maxh = min(inner.height() * 0.42, max_h)
+    p.save()
+    p.setPen(Qt.NoPen)
+    for i in range(n):
+        seed = i * 0.78
+        # 两路正弦叠相位，各条错开，看着才像真频谱而不是整体上下抽
+        env = 0.5 + 0.5 * math.sin(ph * 0.55 + seed * 1.9)
+        env = env ** 1.7
+        amp = 0.10 + 0.90 * lv * env + 0.25 * pk * env
+        h = max(1.8, maxh * min(1.0, amp))
+        c = QColor(ink)
+        c.setAlpha(int(38 + 82 * min(1.0, lv * 1.2 + 0.18)))
+        p.setBrush(c)
+        x = inner.left() + i * (bw + gap)
+        p.drawRoundedRect(QRectF(x, base - h, bw, h), bw / 2.0, bw / 2.0)
+    p.restore()
+
+
 def draw_board_text(p, st, board, color=None):
     """文字区排版：最多两行，自动字号（和猫的牌子一致的行为）。"""
+    ink = color or TEXT
+    draw_board_wave(p, st, board, ink)
     if not st.text:
         return
-    ink = color or TEXT
+    lv = float(getattr(st, 'level', 0.0) or 0.0)
+    ph = float(getattr(st, 'anim_phase', 0.0))
     inner = board.adjusted(16, 10, -16, -10)
     font = QFont(st.font)
     chosen = None
@@ -168,7 +219,9 @@ def draw_board_text(p, st, board, color=None):
     p.setPen(ink)
     fm = QFontMetrics(chosen)
     total = len(lines) * fm.height()
-    y = inner.center().y() - total / 2 + fm.ascent()
+    # 文字跟着电平轻轻起伏，像被底下的声浪托着
+    bob = math.sin(ph * 0.9) * 1.8 * lv + math.sin(ph * 2.3) * 0.7 * lv
+    y = inner.center().y() - total / 2 + fm.ascent() + bob
     for ln in lines:
         x = inner.center().x() - fm.horizontalAdvance(ln) / 2
         p.drawText(QPointF(x, y), ln)
@@ -246,6 +299,15 @@ class SkinBase:
             self._w, self._h = w, h
             self.g = self.compute(w, h)
         return self.g
+
+    def crown_hit(self):
+        """可点击换肤的区域：每一套皮肤都在头上画了皇冠，直接用那块几何。"""
+        g = self.g
+        if not g or 'crown' not in g:
+            return None
+        r = g['crown'].boundingRect().adjusted(-14, -16, 14, 16)
+        # 别把热区算到窗口外面去，否则那一圈点不动
+        return r.intersected(QRectF(0, 0, self._w or 0, self._h or 0))
 
 
 # ---------------------------------------------------------------- 收录机
@@ -430,7 +492,7 @@ class BoomboxSkin(SkinBase):
         # 5 只铃铛
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -559,7 +621,7 @@ class TVSkin(SkinBase):
         # 铃铛
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -705,7 +767,7 @@ class RadioSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -807,7 +869,7 @@ class CinemaSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -902,7 +964,7 @@ class BoardSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -1029,7 +1091,7 @@ class HandheldSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -1150,7 +1212,7 @@ class StudioSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -1257,7 +1319,7 @@ class PhoneSkin(SkinBase):
 
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
@@ -1318,6 +1380,13 @@ class AbstractCatSkin(SkinBase):
         g['feet_r'] = QRectF(w * 0.645, h * 0.700, w * 0.150, h * 0.078)
         return g
 
+    def crown_hit(self):
+        """皇冠就是换肤开关：点击区比图形放宽一点，皇冠尖角也能点到。"""
+        g = self.g
+        if not g or 'crown' not in g:
+            return None
+        return g['crown'].boundingRect().adjusted(-14, -16, 14, 16)
+
     def draw(self, p, st):
         g = self.g
         w, h = BASE_W, BASE_H
@@ -1334,10 +1403,34 @@ class AbstractCatSkin(SkinBase):
         p.drawPolygon(g['ear_in_l'])
         p.drawPolygon(g['ear_in_r'])
 
-        # 皇冠
+        # 皇冠（也是换肤按钮：悬停发光，点击弹一下）
+        chot = bool(getattr(st, 'crown_hot', False))
+        cpulse = float(getattr(st, 'crown_pulse', 0) or 0)
+        cb = g['crown'].boundingRect()
+        if chot or cpulse > 0:
+            # 用加宽描边做随形的外发光，别用椭圆光斑（会和机身拼成一块补丁）
+            lvl = 1.0 if chot else min(1.0, cpulse / 8.0)
+            p.setBrush(Qt.NoBrush)
+            for wd, al in ((11, int(38 * lvl)), (7, int(70 * lvl)), (4, int(120 * lvl))):
+                p.setPen(QPen(QColor(255, 236, 150, al), wd, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+                p.drawPolygon(g['crown'])
+        if cpulse > 0:
+            k = min(1.0, cpulse / 10.0)
+            p.save()
+            p.translate(cb.center())
+            sc = 1.0 + 0.22 * math.sin(k * math.pi)
+            p.scale(sc, sc)
+            p.translate(-cb.center())
         p.setPen(QPen(GOLD_DK, 2.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-        p.setBrush(GOLD)
+        p.setBrush(QColor('#FFDC6A') if chot else GOLD)
         p.drawPolygon(g['crown'])
+        if chot or cpulse > 0:
+            # 一圈亮边，让"这里能点"更明确
+            p.setPen(QPen(QColor(255, 250, 210, 190 if chot else 120), 1.6))
+            p.setBrush(Qt.NoBrush)
+            p.drawPolygon(g['crown'])
+        if cpulse > 0:
+            p.restore()
 
         # 机身
         body = QRectF(g['body'])
@@ -1353,12 +1446,45 @@ class AbstractCatSkin(SkinBase):
 
         # 眼睛 + 鼻子 + 胡须
         er = g['eye_r2']
+        # 音响震动：电平越高，眼睛鼓得越大、抖动越猛，像被低音顶着往外弹
+        lv = float(getattr(st, 'level', 0.0) or 0.0)
+        peak = float(getattr(st, 'level_peak', lv) or 0.0)
+        ph = float(getattr(st, 'anim_phase', 0.0))
+        if lv > 0.02:
+            # 主震：跟相位走的上下抖，幅度随电平；再叠一层高频小抖，像喇叭震膜
+            jit_y = math.sin(ph * 1.15) * 2.6 * lv + math.sin(ph * 4.7) * 0.9 * lv
+            jit_x = math.sin(ph * 0.83 + 1.3) * 1.4 * lv
+            scl = 1.0 + 0.16 * lv          # 眼睛整体胀大
+            sq = 1.0 + 0.10 * lv           # 纵向再拉一点，制造"被震开"的错觉
+        else:
+            jit_y = jit_x = 0.0
+            scl = sq = 1.0
         for c in (g['eye_l'], g['eye_r']):
+            cx = c.x() + jit_x
+            cy = c.y() + jit_y
+            # 震动光晕：电平冲上来时眼睛外圈发暖光（环状，别糊在眼珠上）
+            if peak > 0.05:
+                r2 = er * (2.35 + 0.55 * peak)
+                halo = QRadialGradient(QPointF(cx, cy), r2)
+                a = int(min(170, 200 * peak))
+                halo.setColorAt(0.0, QColor(255, 235, 190, int(a * 0.30)))
+                halo.setColorAt(0.50, QColor(255, 214, 150, a))
+                halo.setColorAt(0.80, QColor(255, 186, 110, int(a * 0.45)))
+                halo.setColorAt(1.0, QColor(255, 170, 90, 0))
+                ring = QPainterPath()
+                ring.addEllipse(QPointF(cx, cy), r2, r2)
+                inner = QPainterPath()
+                inner.addEllipse(QPointF(cx, cy), er * 1.16 * scl, er * 1.16 * scl * sq)
+                p.setPen(Qt.NoPen)
+                p.setBrush(halo)
+                p.drawPath(ring.subtracted(inner))
             p.setPen(Qt.NoPen)
             p.setBrush(QColor('#3A1F14'))
-            p.drawEllipse(c, er, er * 1.06)
+            p.drawEllipse(QPointF(cx, cy), er * scl, er * 1.06 * scl * sq)
+            # 高光跟着抖一点点，眼睛就有"在震"的活气（不是整块在平移）
             p.setBrush(QColor(255, 255, 255, 210))
-            p.drawEllipse(QPointF(c.x() - er * 0.32, c.y() - er * 0.38), er * 0.26, er * 0.26)
+            p.drawEllipse(QPointF(cx - er * 0.32 + jit_x * 0.6, cy - er * 0.38 + jit_y * 0.6),
+                          er * 0.26 * scl, er * 0.26 * scl)
         n = g['nose']
         p.setPen(QPen(QColor('#B4602F'), 1.8, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
         p.setBrush(QColor('#E27F6B'))
@@ -1424,7 +1550,7 @@ class AbstractCatSkin(SkinBase):
         # 五只铃铛
         for key in ('hide', 'mute', 'bell', 'lips', 'settings'):
             active = (key == 'mute' and st.muted) or (key == 'lips' and st.mouth_shut)
-            draw_bell(p, g[key], key, active, st.hot_btn == key)
+            draw_bell(p, g[key], key, active, (getattr(st, 'bell_hover', False) if key == 'bell' else st.hot_btn == key))
 
         draw_flash(p, st, w, h)
 
