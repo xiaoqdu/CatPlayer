@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-__version__ = '1.2.1'
+__version__ = '1.2.2'
 APP_NAME = 'CatPlayer'
 
 FROZEN = bool(getattr(sys, 'frozen', False))
@@ -3554,14 +3554,14 @@ class CatPlayer(QWidget):
         self.scale = float(self.settings['scale'])
         self.resize(max(1, round(W * self.scale)), max(1, round(H * self.scale)))
 
-        g = geometry(W, H)
-        self.base_mouth = g['mouth']
-        # mpv 画面比挖洞椭圆内缩 4px：mpv 的原生窗口偶尔会压到皮肤层上面，
-        # 内缩后即使溢出也落在椭圆内部，不会在脸上露出矩形直角。
+        # 嘴洞必须取"当前皮肤渲染器"报的几何。main 里的 geometry() 是旧版自绘猫留下的
+        # 那一套，和皮肤库里的猫并不在同一个位置（差 17px 横、58px 纵、尺寸也小一圈），
+        # 用错就会出现：待机时画面区偏下、只在洞口露出半边深色块。
         self.mouth_pad = -4
+        self.skin = CatSkin((W, H), self.scale)
+        self.base_mouth = QRectF(self.skin.g['mouth'])
         self.mouth_rect = self._scaled_mouth()
         self.mouth = MouthArea(self, self.mouth_rect, self.mouth_pad)
-        self.skin = CatSkin((W, H), self.scale)
         self.skin.move(self.pos())
         self.skin.drag_to.connect(self.on_drag)
         self.skin.dbl.connect(self.toggle_playlist)
@@ -3925,6 +3925,17 @@ class CatPlayer(QWidget):
             self.hide_to_tray()
         else:
             self.show_from_tray()
+
+    def reveal(self):
+        """被第二次启动唤起：如果躲在托盘就现身，再压到最上层。"""
+        if not self.isVisible():
+            self.show_from_tray()
+        if self.plist_win and self.plist_win.isVisible():
+            self.plist_win.raise_()
+        self.raise_()
+        self.skin.raise_()
+        self.activateWindow()
+        self.keep_on_top()
 
     def set_tray(self, tray):
         self.tray = tray
@@ -4786,6 +4797,76 @@ def _fix_streams():
                     pass
 
 
+SINGLE_KEY = 'CatPlayer-single-v1'
+_MUTEX = [None]
+
+
+def _claim_mutex(name='Local\\CatPlayer-single-mutex-v1'):
+    """Win32 命名互斥体判定"是否已有实例"。
+    QLocalServer 在 Windows 上同名二次 listen 也会成功（没加 FIRST_PIPE_INSTANCE），
+    单靠它拦不住第二个进程，所以用互斥体当真正的锁。"""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL('kernel32', use_last_error=True)
+        k32.CreateMutexW.restype = wintypes.HANDLE
+        k32.CreateMutexW.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR]
+        h = k32.CreateMutexW(None, False, name)
+        if not h:
+            return True                      # 建不出来就别拦用户
+        _MUTEX[0] = h
+        return ctypes.get_last_error() != 183   # ERROR_ALREADY_EXISTS
+    except Exception:
+        return True
+
+
+def claim_single(app, url=None):
+    """全局单实例。抢到锁 → 返回 QLocalServer（本进程当主人，负责接收唤醒消息）；
+    抢不到 → 把"现身 / 播放这条链接"转给已有实例，返回 None 让本进程退出。"""
+    from PySide6.QtNetwork import QLocalServer, QLocalSocket
+    first = _claim_mutex()
+    log('单实例：%s' % ('第一个，继续启动' if first else '已有实例，转接后退出'))
+    if not first:
+        sock = QLocalSocket()
+        sock.connectToServer(SINGLE_KEY)
+        if sock.waitForConnected(700):
+            msg = 'SHOW' + ((' ' + url) if url else '')
+            sock.write(msg.encode('utf-8'))
+            sock.flush()
+            sock.waitForBytesWritten(700)
+            sock.disconnectFromServer()
+        return None
+    srv = QLocalServer()
+    if not srv.listen(SINGLE_KEY):
+        QLocalServer.removeServer(SINGLE_KEY)     # 上次崩溃留下的残留
+        srv.listen(SINGLE_KEY)
+    return srv
+
+
+def bind_single(srv, win):
+    """主实例：收到消息就现身，带链接就顺手入库并播放。"""
+    def on_new():
+        while srv.hasPendingConnections():
+            c = srv.nextPendingConnection()
+            try:
+                c.waitForReadyRead(400)
+                data = bytes(c.readAll()).decode('utf-8', 'ignore').strip()
+            except Exception:
+                data = ''
+            try:
+                c.disconnectFromServer()
+            except Exception:
+                pass
+            cmd, _, arg = data.partition(' ')
+            if cmd.upper() != 'SHOW':
+                continue
+            log('收到第二次启动的转接：%s' % (arg or '现身'))
+            win.reveal()
+            if arg.startswith(('http://', 'https://')):
+                win.add_to_playlist(arg.strip(), '')
+    srv.newConnection.connect(on_new)
+
+
 def main():
     global LOG_HUB
     _fix_streams()
@@ -4797,7 +4878,13 @@ def main():
     app.setQuitOnLastWindowClosed(False)   # 关掉猫窗也要靠托盘活着
     LOG_HUB = LogHub()                     # 插件探测日志的中转（须在主线程建）
     url = next((a for a in sys.argv[1:] if a.startswith(('http://', 'https://'))), None)
+    single = claim_single(app, url)      # 全局只能有一个猫，多开的那个把话带过去就退
+    if single is None:
+        log('已有实例在跑，本次启动转交给它后退出')
+        return
     w = CatPlayer(url)
+    bind_single(single, w)
+    w._single_server = single            # 跟着窗口活着，别被回收
     w.move(220, 80)
 
     # 系统托盘：点图标显示/隐藏，右键菜单有设置和退出
