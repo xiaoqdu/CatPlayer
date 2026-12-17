@@ -1,1 +1,74 @@
-IiIi5LyY6YW377yaeXQtZGxwIOWvueaWsOmXuy/niYjmnYPnsbvop4bpopHnqLPlrprov5Tlm54gLTYwMDTvvIzmlLnnlLHnnJ/mtY/op4jlmajot5HpobXpnaLjgIHnvZHnu5zlsYLmiKogbTN1OOOAggoK56uZ54K55a+55ZCM5LiA5Ye65Y+jIElQIOaciemikeaOp++8jOaJgOS7pe+8muebtOmTvue8k+WtmCA1IOWwj+aXtu+8m+WFpeW6k+S4jemYu+Whnu+8iFBST0JFX01PREU9J3NvZnQn77yJ77ybCuaSreaUvuaXtuaJjeWPlua1ge+8jOaKk+S4jeWIsOWwseaPkOekuuetieWHoOWIhumSn+OAggoiIiIKaW1wb3J0IG9zCmltcG9ydCByZQppbXBvcnQgc3lzCgpfUEtHID0gb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKSkKaWYgX1BLRyBub3QgaW4gc3lzLnBhdGg6CiAgICBzeXMucGF0aC5pbnNlcnQoMCwgX1BLRykKCk5BTUUgPSAn5LyY6YW3JwpTSVRFUyA9IFsneW91a3UuY29tJ10KQVBJID0gMQpPUkRFUiA9IDMwCkVYQ0xVU0lWRSA9IFRydWUKUFJPQkVfTU9ERSA9ICdzb2Z0JwoKX1RUTCA9IDE4MDAwIC0gOTAwCgoKZGVmIF92aWQodSk6CiAgICBtID0gcmUuc2VhcmNoKHInaWRfKFswLTlBLVphLXo9XSs/KVwuaHRtbCcsIHN0cih1IG9yICcnKSkKICAgIHJldHVybiBtLmdyb3VwKDEpIGlmIG0gZWxzZSAnJwoKCmRlZiBtYXRjaCh1cmwpOgogICAgcmV0dXJuICd5b3VrdS5jb20nIGluIHN0cih1cmwgb3IgJycpLmxvd2VyKCkKCgpkZWYgcmVzb2x2ZSh1cmwsIGN0eCk6CiAgICBoaXQgPSBjdHguY2FjaGVfZ2V0KCdtZWRpYScpCiAgICBpZiBoaXQ6CiAgICAgICAgY3R4LmxvZygn5LyY6YW377ya5ZG95Lit55u06ZO+57yT5a2YJykKICAgICAgICByZXR1cm4gaGl0CiAgICB0cnk6CiAgICAgICAgbSA9IGN0eC5zbmlmZl9tZWRpYSh1cmwsIHBhdHRlcm5zPSgnLm0zdTgnLCksIHRpbWVvdXQ9MjUpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6ICAgICAgICAgICAgICAgICAgICAgICAgICAgICMgbm9xYTogQkxFMDAxCiAgICAgICAgaWYgJ+ayoeaKk+WIsOaSreaUvua1gScgaW4gc3RyKGUpOgogICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ+S8mOmFt+S4tOaXtumZkOa1ge+8jOetieS4pOS4ieWIhumSn+WGjeeCueS4gOasoeaSreaUvicpIGZyb20gTm9uZQogICAgICAgIHJhaXNlCiAgICBkdXIgPSAwCiAgICBkID0gcmUuc2VhcmNoKHInWz8mXWR1cmF0aW9uPShcZCspJywgbSkKICAgIGlmIGQ6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBkdXIgPSBpbnQoZC5ncm91cCgxKSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBkdXIgPSAwCiAgICB0aXRsZSA9ICcnCiAgICB0cnk6CiAgICAgICAgZnJvbSBzbmlmZiBpbXBvcnQgc25pZmZfdGl0bGUKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgdHJ5OgogICAgICAgICAgICBmcm9tIC4uc25pZmYgaW1wb3J0IHNuaWZmX3RpdGxlCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgc25pZmZfdGl0bGUgPSBOb25lCiAgICBpZiBzbmlmZl90aXRsZToKICAgICAgICB0aXRsZSA9IHNuaWZmX3RpdGxlKHVybCkKICAgIHJlYyA9IHsndXJsJzogbSwgJ3JlZmVyZXInOiAnaHR0cHM6Ly92LnlvdWt1LmNvbS8nLCAndWEnOiBjdHgudWEsCiAgICAgICAgICAgJ3RpdGxlJzogdGl0bGUsICdkdXJhdGlvbic6IGR1ciwgJ2lkJzogX3ZpZCh1cmwpLAogICAgICAgICAgICdwcm90b2NvbCc6ICdtM3U4X25hdGl2ZScsICdmb3JtYXRfaWQnOiAneW91a3UtY2RwJywKICAgICAgICAgICAnbGFiZWwnOiAn5LyY6YW3IG0zdTgg55u06ZO+J30KICAgIGN0eC5jYWNoZV9zZXQoJ21lZGlhJywgcmVjLCB0dGw9X1RUTCkKICAgIGN0eC5sb2coZifmiKrliLDmtYHvvJp7bS5zcGxpdCgiPyIpWzBdWzo3OF19JykKICAgIHJldHVybiByZWMKCgpkZWYgcHJvYmUodXJsLCBjdHgpOgogICAgaGl0ID0gY3R4LmNhY2hlX2dldCgnbWVkaWEnKQogICAgaWYgaGl0OgogICAgICAgIHJldHVybiBUcnVlLCAoaGl0LmdldCgndGl0bGUnKSBvciAnJykuc3RyaXAoKQogICAgcmV0dXJuIFRydWUsICcnICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDlhYjlhaXlupPvvIzmkq3mlL7ml7blho3lj5bmtYE=
+"""优酷：yt-dlp 对新闻/版权类视频稳定返回 -6004，改由真浏览器跑页面、网络层截 m3u8。
+
+站点对同一出口 IP 有频控，所以：直链缓存 5 小时；入库不阻塞（PROBE_MODE='soft'）；
+播放时才取流，抓不到就提示等几分钟。
+"""
+import os
+import re
+import sys
+
+_PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PKG not in sys.path:
+    sys.path.insert(0, _PKG)
+
+NAME = '优酷'
+SITES = ['youku.com']
+API = 1
+ORDER = 30
+EXCLUSIVE = True
+PROBE_MODE = 'soft'
+
+_TTL = 18000 - 900
+
+
+def _vid(u):
+    m = re.search(r'id_([0-9A-Za-z=]+?)\.html', str(u or ''))
+    return m.group(1) if m else ''
+
+
+def match(url):
+    return 'youku.com' in str(url or '').lower()
+
+
+def resolve(url, ctx):
+    hit = ctx.cache_get('media')
+    if hit:
+        ctx.log('优酷：命中直链缓存')
+        return hit
+    try:
+        m = ctx.sniff_media(url, patterns=('.m3u8',), timeout=25)
+    except Exception as e:                            # noqa: BLE001
+        if '没抓到播放流' in str(e):
+            raise RuntimeError('优酷临时限流，等两三分钟再点一次播放') from None
+        raise
+    dur = 0
+    d = re.search(r'[?&]duration=(\d+)', m)
+    if d:
+        try:
+            dur = int(d.group(1))
+        except Exception:
+            dur = 0
+    title = ''
+    try:
+        from sniff import sniff_title
+    except Exception:
+        try:
+            from ..sniff import sniff_title
+        except Exception:
+            sniff_title = None
+    if sniff_title:
+        title = sniff_title(url)
+    rec = {'url': m, 'referer': 'https://v.youku.com/', 'ua': ctx.ua,
+           'title': title, 'duration': dur, 'id': _vid(url),
+           'protocol': 'm3u8_native', 'format_id': 'youku-cdp',
+           'label': '优酷 m3u8 直链'}
+    ctx.cache_set('media', rec, ttl=_TTL)
+    ctx.log(f'截到流：{m.split("?")[0][:78]}')
+    return rec
+
+
+def probe(url, ctx):
+    hit = ctx.cache_get('media')
+    if hit:
+        return True, (hit.get('title') or '').strip()
+    return True, ''                                    # 先入库，播放时再取流

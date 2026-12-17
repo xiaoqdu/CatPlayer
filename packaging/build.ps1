@@ -1,1 +1,79 @@
-IyDkuIDplK7mnoTlu7rvvJrkuLvnqIvluo8gLT4gcGF5bG9hZC56aXAgLT4g5Lik5Liq5a6J6KOF5YyFCiMg55So5rOV77yacHdzaCAtRmlsZSBwYWNrYWdpbmdcYnVpbGQucHMxCiRFcnJvckFjdGlvblByZWZlcmVuY2UgPSAnU3RvcCcKJFJPT1QgPSBTcGxpdC1QYXRoIC1QYXJlbnQgJFBTU2NyaXB0Um9vdApTZXQtTG9jYXRpb24gJFJPT1QKCiMg5om+IFB5dGhvbu+8mueOr+Wig+WPmOmHjyBDQVRQTEFZRVJfUFkgPiBwYWNrYWdpbmdcLnB5dGhvbl9wYXRo77yI5pys5Zyw56eB5pyJ77yM5LiN5YWl5bqT77yJCiMgPiDpobnnm64gLnZlbnYgPiBQQVRIIOmHjOeahCBweXRob24KJFBZID0gJGVudjpDQVRQTEFZRVJfUFkKaWYgKC1ub3QgJFBZIC1hbmQgKFRlc3QtUGF0aCAoSm9pbi1QYXRoICRQU1NjcmlwdFJvb3QgJy5weXRob25fcGF0aCcpKSkgewogICAgJFBZID0gKEdldC1Db250ZW50IChKb2luLVBhdGggJFBTU2NyaXB0Um9vdCAnLnB5dGhvbl9wYXRoJykgLVJhdykuVHJpbSgpCn0KaWYgKC1ub3QgJFBZIC1hbmQgKFRlc3QtUGF0aCAoSm9pbi1QYXRoICRST09UICcudmVudlxTY3JpcHRzXHB5dGhvbi5leGUnKSkpIHsKICAgICRQWSA9IEpvaW4tUGF0aCAkUk9PVCAnLnZlbnZcU2NyaXB0c1xweXRob24uZXhlJwp9CmlmICgtbm90ICRQWSkgewogICAgJGNtZCA9IEdldC1Db21tYW5kIHB5dGhvbiAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZQogICAgaWYgKCRjbWQpIHsgJFBZID0gJGNtZC5Tb3VyY2UgfQp9CmlmICgtbm90ICRQWSAtb3IgLW5vdCAoVGVzdC1QYXRoICRQWSkpIHsKICAgIHRocm93ICLmib7kuI3liLAgcHl0aG9uLmV4Ze+8muivt+iuvue9rueOr+Wig+WPmOmHjyBDQVRQTEFZRVJfUFnvvIzmiJbmiorot6/lvoTlhpnov5sgcGFja2FnaW5nXC5weXRob25fcGF0aCIKfQokRElTVCA9IEpvaW4tUGF0aCAkUk9PVCAnZGlzdCcKJEFQUCA9IEpvaW4tUGF0aCAkRElTVCAnQ2F0UGxheWVyJwokUEtHID0gSm9pbi1QYXRoICRST09UICdwYWNrYWdpbmcnCiRPVVQgPSBKb2luLVBhdGggJERJU1QgJ2luc3RhbGxlcicKJFdPUksgPSBKb2luLVBhdGggJFJPT1QgJ2J1aWxkJwoKZnVuY3Rpb24gU3RlcCgkdCkgeyBXcml0ZS1Ib3N0ICJgbj09PSAkdCA9PT0iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbiB9CgpTdGVwICcxLzYg55Sf5oiQ5Zu+5qCHJwomICRQWSAoSm9pbi1QYXRoICRQS0cgJ21ha2VfaWNvbi5weScpCgpTdGVwICcyLzYgUHlJbnN0YWxsZXIg5omT5YyF5Li756iL5bqPJwomICRQWSAtbSBQeUluc3RhbGxlciAoSm9pbi1QYXRoICRQS0cgJ2FwcC5zcGVjJykgLS1ub2NvbmZpcm0gLS1kaXN0cGF0aCAkRElTVCAtLXdvcmtwYXRoIChKb2luLVBhdGggJFdPUksgJ3B5aScpIHwgT3V0LU51bGwKaWYgKC1ub3QgKFRlc3QtUGF0aCAoSm9pbi1QYXRoICRBUFAgJ0NhdFBsYXllci5leGUnKSkpIHsgdGhyb3cgJ+S4u+eoi+W6j+aJk+WMheWksei0pScgfQoKU3RlcCAnMy82IOWhnuWFpSBtcHbjgIHlm77moIfjgIHmj5Lku7bmupDnoIEnCiRtcHYgPSBKb2luLVBhdGggJEFQUCAnbXB2JwpOZXctSXRlbSAtSXRlbVR5cGUgRGlyZWN0b3J5IC1Gb3JjZSAtUGF0aCAkbXB2IHwgT3V0LU51bGwKQ29weS1JdGVtICdDOlxQcm9ncmFtIEZpbGVzXE1QViBQbGF5ZXJcbXB2LmV4ZScgJG1wdiAtRm9yY2UKQ29weS1JdGVtICdDOlxQcm9ncmFtIEZpbGVzXE1QViBQbGF5ZXJcbXB2LmNvbScgJG1wdiAtRm9yY2UKQ29weS1JdGVtICdDOlxQcm9ncmFtIEZpbGVzXE1QViBQbGF5ZXJcZDNkY29tcGlsZXJfNDMuZGxsJyAkbXB2IC1Gb3JjZQpDb3B5LUl0ZW0gKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJykgJEFQUCAtRm9yY2UKJGV4dERzdCA9IEpvaW4tUGF0aCAkQVBQICdleHRlbnNpb24nCmlmIChUZXN0LVBhdGggJGV4dERzdCkgeyBSZW1vdmUtSXRlbSAkZXh0RHN0IC1SZWN1cnNlIC1Gb3JjZSB9CkNvcHktSXRlbSAoSm9pbi1QYXRoICRST09UICdjYXRwbGF5ZXJcZXh0ZW5zaW9uJykgJGV4dERzdCAtUmVjdXJzZSAtRm9yY2UKClN0ZXAgJzQvNiDmiZPljIUgcGF5bG9hZC56aXAnCiRwYXlEaXIgPSBKb2luLVBhdGggJFdPUksgJ3BheWxvYWQnCmlmIChUZXN0LVBhdGggJHBheURpcikgeyBSZW1vdmUtSXRlbSAkcGF5RGlyIC1SZWN1cnNlIC1Gb3JjZSB9Ck5ldy1JdGVtIC1JdGVtVHlwZSBEaXJlY3RvcnkgLUZvcmNlIC1QYXRoICRwYXlEaXIgfCBPdXQtTnVsbApDb3B5LUl0ZW0gKEpvaW4tUGF0aCAkQVBQICcqJykgJHBheURpciAtUmVjdXJzZSAtRm9yY2UKTmV3LUl0ZW0gLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UgLVBhdGggKEpvaW4tUGF0aCAkcGF5RGlyICdpbml0aWFsJykgfCBPdXQtTnVsbApDb3B5LUl0ZW0gKEpvaW4tUGF0aCAkUk9PVCAnY2F0cGxheWVyXHBsYXlsaXN0Lmpzb24nKSAoSm9pbi1QYXRoICRwYXlEaXIgJ2luaXRpYWxccGxheWxpc3QuanNvbicpIC1Gb3JjZQpDb3B5LUl0ZW0gKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJykgJHBheURpciAtRm9yY2UKJHppcCA9IEpvaW4tUGF0aCAkUEtHICdwYXlsb2FkLnppcCcKaWYgKFRlc3QtUGF0aCAkemlwKSB7IFJlbW92ZS1JdGVtICR6aXAgLUZvcmNlIH0KQ29tcHJlc3MtQXJjaGl2ZSAtUGF0aCAoSm9pbi1QYXRoICRwYXlEaXIgJyonKSAtRGVzdGluYXRpb25QYXRoICR6aXAgLUNvbXByZXNzaW9uTGV2ZWwgT3B0aW1hbAoicGF5bG9hZC56aXA6IHswOk4xfSBNQiIgLWYgKChHZXQtSXRlbSAkemlwKS5MZW5ndGggLyAxTUIpIHwgV3JpdGUtSG9zdAoKU3RlcCAnNS82IOaJk+WMhSDkuLvnqIvluo/lronoo4XljIUnCiYgJFBZIC1tIFB5SW5zdGFsbGVyIChKb2luLVBhdGggJFBLRyAnaW5zdGFsbGVyX2FwcC5weScpIC0tb25lZmlsZSAtLXdpbmRvd2VkIC0tbm9jb25maXJtIGAKICAgIC0tbmFtZSBDYXRQbGF5ZXJTZXR1cCAtLWljb24gKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJykgYAogICAgLS1kaXN0cGF0aCAkT1VUIC0td29ya3BhdGggKEpvaW4tUGF0aCAkV09SSyAncHlpX3NldHVwJykgLS1zcGVjcGF0aCAkV09SSyBgCiAgICAtLXBhdGhzIChKb2luLVBhdGggJFJPT1QgJy5weWxpYnMnKSAtLWV4Y2x1ZGUtbW9kdWxlIHRraW50ZXIgYAogICAgLS1hZGQtZGF0YSAiJHppcDsuIiAtLWFkZC1kYXRhICIkKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJyk7LiIgYAogICAgLS1hZGQtZGF0YSAiJChKb2luLVBhdGggJFJPT1QgJ2NhdHBsYXllclxwbGF5bGlzdC5qc29uJyk7aW5pdGlhbCIgfCBPdXQtTnVsbAoKU3RlcCAnNi82IOaJk+WMhSDmj5Lku7blronoo4XljIUnCiYgJFBZIC1tIFB5SW5zdGFsbGVyIChKb2luLVBhdGggJFBLRyAnaW5zdGFsbGVyX2V4dC5weScpIC0tb25lZmlsZSAtLXdpbmRvd2VkIC0tbm9jb25maXJtIGAKICAgIC0tbmFtZSBDYXRQbGF5ZXJFeHRlbnNpb25TZXR1cCAtLWljb24gKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJykgYAogICAgLS1kaXN0cGF0aCAkT1VUIC0td29ya3BhdGggKEpvaW4tUGF0aCAkV09SSyAncHlpX2V4dCcpIC0tc3BlY3BhdGggJFdPUksgYAogICAgLS1wYXRocyAoSm9pbi1QYXRoICRST09UICcucHlsaWJzJykgLS1leGNsdWRlLW1vZHVsZSB0a2ludGVyIGAKICAgIC0tYWRkLWRhdGEgIiQoSm9pbi1QYXRoICRST09UICdjYXRwbGF5ZXJcZXh0ZW5zaW9uJyk7ZXh0ZW5zaW9uIiBgCiAgICAtLWFkZC1kYXRhICIkKEpvaW4tUGF0aCAkUEtHICdhcHAuaWNvJyk7LiIgfCBPdXQtTnVsbAoKV3JpdGUtSG9zdCAiYG49PT0g5Lqn54mpID09PSIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpHZXQtQ2hpbGRJdGVtICRPVVQgLUZpbHRlciAqLmV4ZSB8IEZvckVhY2gtT2JqZWN0IHsgInswfSAgezE6TjF9IE1CIiAtZiAkXy5OYW1lLCAoJF8uTGVuZ3RoIC8gMU1CKSB9Cg==
+# 一键构建：主程序 -> payload.zip -> 两个安装包
+# 用法：pwsh -File packaging\build.ps1
+$ErrorActionPreference = 'Stop'
+$ROOT = Split-Path -Parent $PSScriptRoot
+Set-Location $ROOT
+
+# 找 Python：环境变量 CATPLAYER_PY > packaging\.python_path（本地私有，不入库）
+# > 项目 .venv > PATH 里的 python
+$PY = $env:CATPLAYER_PY
+if (-not $PY -and (Test-Path (Join-Path $PSScriptRoot '.python_path'))) {
+    $PY = (Get-Content (Join-Path $PSScriptRoot '.python_path') -Raw).Trim()
+}
+if (-not $PY -and (Test-Path (Join-Path $ROOT '.venv\Scripts\python.exe'))) {
+    $PY = Join-Path $ROOT '.venv\Scripts\python.exe'
+}
+if (-not $PY) {
+    $cmd = Get-Command python -ErrorAction SilentlyContinue
+    if ($cmd) { $PY = $cmd.Source }
+}
+if (-not $PY -or -not (Test-Path $PY)) {
+    throw "找不到 python.exe：请设置环境变量 CATPLAYER_PY，或把路径写进 packaging\.python_path"
+}
+$DIST = Join-Path $ROOT 'dist'
+$APP = Join-Path $DIST 'CatPlayer'
+$PKG = Join-Path $ROOT 'packaging'
+$OUT = Join-Path $DIST 'installer'
+$WORK = Join-Path $ROOT 'build'
+
+function Step($t) { Write-Host "`n=== $t ===" -ForegroundColor Cyan }
+
+Step '1/6 生成图标'
+& $PY (Join-Path $PKG 'make_icon.py')
+
+Step '2/6 PyInstaller 打包主程序'
+& $PY -m PyInstaller (Join-Path $PKG 'app.spec') --noconfirm --distpath $DIST --workpath (Join-Path $WORK 'pyi') | Out-Null
+if (-not (Test-Path (Join-Path $APP 'CatPlayer.exe'))) { throw '主程序打包失败' }
+
+Step '3/6 塞入 mpv、图标、插件源码'
+$mpv = Join-Path $APP 'mpv'
+New-Item -ItemType Directory -Force -Path $mpv | Out-Null
+Copy-Item 'C:\Program Files\MPV Player\mpv.exe' $mpv -Force
+Copy-Item 'C:\Program Files\MPV Player\mpv.com' $mpv -Force
+Copy-Item 'C:\Program Files\MPV Player\d3dcompiler_43.dll' $mpv -Force
+Copy-Item (Join-Path $PKG 'app.ico') $APP -Force
+$extDst = Join-Path $APP 'extension'
+if (Test-Path $extDst) { Remove-Item $extDst -Recurse -Force }
+Copy-Item (Join-Path $ROOT 'catplayer\extension') $extDst -Recurse -Force
+
+Step '4/6 打包 payload.zip'
+$payDir = Join-Path $WORK 'payload'
+if (Test-Path $payDir) { Remove-Item $payDir -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $payDir | Out-Null
+Copy-Item (Join-Path $APP '*') $payDir -Recurse -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $payDir 'initial') | Out-Null
+Copy-Item (Join-Path $ROOT 'catplayer\playlist.json') (Join-Path $payDir 'initial\playlist.json') -Force
+Copy-Item (Join-Path $PKG 'app.ico') $payDir -Force
+$zip = Join-Path $PKG 'payload.zip'
+if (Test-Path $zip) { Remove-Item $zip -Force }
+Compress-Archive -Path (Join-Path $payDir '*') -DestinationPath $zip -CompressionLevel Optimal
+"payload.zip: {0:N1} MB" -f ((Get-Item $zip).Length / 1MB) | Write-Host
+
+Step '5/6 打包 主程序安装包'
+& $PY -m PyInstaller (Join-Path $PKG 'installer_app.py') --onefile --windowed --noconfirm `
+    --name CatPlayerSetup --icon (Join-Path $PKG 'app.ico') `
+    --distpath $OUT --workpath (Join-Path $WORK 'pyi_setup') --specpath $WORK `
+    --paths (Join-Path $ROOT '.pylibs') --exclude-module tkinter `
+    --add-data "$zip;." --add-data "$(Join-Path $PKG 'app.ico');." `
+    --add-data "$(Join-Path $ROOT 'catplayer\playlist.json');initial" | Out-Null
+
+Step '6/6 打包 插件安装包'
+& $PY -m PyInstaller (Join-Path $PKG 'installer_ext.py') --onefile --windowed --noconfirm `
+    --name CatPlayerExtensionSetup --icon (Join-Path $PKG 'app.ico') `
+    --distpath $OUT --workpath (Join-Path $WORK 'pyi_ext') --specpath $WORK `
+    --paths (Join-Path $ROOT '.pylibs') --exclude-module tkinter `
+    --add-data "$(Join-Path $ROOT 'catplayer\extension');extension" `
+    --add-data "$(Join-Path $PKG 'app.ico');." | Out-Null
+
+Write-Host "`n=== 产物 ===" -ForegroundColor Green
+Get-ChildItem $OUT -Filter *.exe | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }

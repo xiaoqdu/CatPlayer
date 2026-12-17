@@ -1,1 +1,155 @@
-ewogICJkZWZhdWx0IjogImNhdCIsCiAgInJ1bGVzIjogWwogICAgewogICAgICAic2tpbiI6ICJyYWRpbyIsCiAgICAgICJ3IjogMTAsCiAgICAgICJjYXRlZ29yeSI6IFsKICAgICAgICAiUG9kY2FzdHMiCiAgICAgIF0sCiAgICAgICJ0YWciOiBbCiAgICAgICAgIuaSreWuoiIsCiAgICAgICAgIueUteWPsCIsCiAgICAgICAgIuacieWjsOS5piIsCiAgICAgICAgIuebuOWjsCIsCiAgICAgICAgIuivhOS5piIsCiAgICAgICAgIuiuv+iwiOiKguebriIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgInNraW4iOiAiYm9vbWJveCIsCiAgICAgICJ3IjogMTAsCiAgICAgICJzaXRlIjogWwogICAgICAgICJtdXNpYy4xNjMuY29tIiwKICAgICAgICAieS5xcS5jb20iLAogICAgICAgICJrdXdvLmNuIiwKICAgICAgICAia3Vnb3UuY29tIiwKICAgICAgICAibWlndS5jbiIKICAgICAgXSwKICAgICAgImNhdGVnb3J5IjogWwogICAgICAgICJNdXNpYyIKICAgICAgXSwKICAgICAgInRhZyI6IFsKICAgICAgICAi6Z+z5LmQIiwKICAgICAgICAi5q2M5puyIiwKICAgICAgICAiTVYiLAogICAgICAgICLnv7vllLEiLAogICAgICAgICLnuq/pn7PkuZAiLAogICAgICAgICLmvJTlpY8iLAogICAgICAgICLpn7PkuZDnjrDlnLoiCiAgICAgIF0sCiAgICAgICJ0aXRsZSI6IFsKICAgICAgICAi6Z+z5LmQIiwKICAgICAgICAi5q2M5puyIiwKICAgICAgICAi5q2M5Y2VIiwKICAgICAgICAi5ZCs5q2MIiwKICAgICAgICAiQkdNIiwKICAgICAgICAi5Ly05aWPIiwKICAgICAgICAi57+75ZSxIiwKICAgICAgICAi5ryU5ZSx5LyaIiwKICAgICAgICAi5ZCI5ZSxIgogICAgICBdCiAgICB9LAogICAgewogICAgICAic2tpbiI6ICJ0diIsCiAgICAgICJ3IjogMTAsCiAgICAgICJzaXRlIjogWwogICAgICAgICJuZXdzLmNjdHYuY29tIiwKICAgICAgICAiZmluYW5jZS5zaW5hLmNvbS5jbiIKICAgICAgXSwKICAgICAgImNhdGVnb3J5IjogWwogICAgICAgICJOZXdzICYgUG9saXRpY3MiCiAgICAgIF0sCiAgICAgICJ0YWciOiBbCiAgICAgICAgIuaWsOmXuyIsCiAgICAgICAgIuaXtuS6iyIsCiAgICAgICAgIui0oue7jyIsCiAgICAgICAgIuWPkeW4g+S8miIsCiAgICAgICAgIuiuv+iwiCIKICAgICAgXSwKICAgICAgInRpdGxlIjogWwogICAgICAgICLmlrDpl7vogZTmkq0iLAogICAgICAgICLnhKbngrnorr/osIgiLAogICAgICAgICLlj5HluIPkvJoiLAogICAgICAgICLorrDogIXkvJoiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJza2luIjogInN0dWRpbyIsCiAgICAgICJ3IjogOCwKICAgICAgInNpdGUiOiBbCiAgICAgICAgImxpdmUuZG91eWluLmNvbSIsCiAgICAgICAgImxpdmUua3VhaXNob3UuY29tIiwKICAgICAgICAibGl2ZS55eS5jb20iCiAgICAgIF0sCiAgICAgICJ0YWciOiBbCiAgICAgICAgIuebtOaSrSIsCiAgICAgICAgIuW4pui0pyIsCiAgICAgICAgIui/num6piIsCiAgICAgICAgIuebtOaSreW4pui0pyIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgInNraW4iOiAiY2luZW1hIiwKICAgICAgInciOiA5LAogICAgICAiY2F0ZWdvcnkiOiBbCiAgICAgICAgIkZpbG0gJiBBbmltYXRpb24iLAogICAgICAgICJNb3ZpZXMiLAogICAgICAgICJTaG93cyIKICAgICAgXSwKICAgICAgInRhZyI6IFsKICAgICAgICAi55S15b2xIiwKICAgICAgICAi5Ymn6ZuGIiwKICAgICAgICAi55Wq5YmnIiwKICAgICAgICAi57qq5b2V54mHIiwKICAgICAgICAi6aKE5ZGKIiwKICAgICAgICAi6Iqx57WuIgogICAgICBdCiAgICB9LAogICAgewogICAgICAic2tpbiI6ICJib2FyZCIsCiAgICAgICJ3IjogOSwKICAgICAgImNhdGVnb3J5IjogWwogICAgICAgICJFZHVjYXRpb24iLAogICAgICAgICJTY2llbmNlICYgVGVjaG5vbG9neSIsCiAgICAgICAgIkhvd3RvICYgU3R5bGUiCiAgICAgIF0sCiAgICAgICJ0YWciOiBbCiAgICAgICAgIuaVmeeoiyIsCiAgICAgICAgIuivvueoiyIsCiAgICAgICAgIuiusuW6pyIsCiAgICAgICAgIuenkeaZriIsCiAgICAgICAgIuaVmeWtpiIsCiAgICAgICAgIue8lueoiyIsCiAgICAgICAgIuiAg+eglCIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgInNraW4iOiAiaGFuZGhlbGQiLAogICAgICAidyI6IDksCiAgICAgICJjYXRlZ29yeSI6IFsKICAgICAgICAiR2FtaW5nIgogICAgICBdLAogICAgICAidGFnIjogWwogICAgICAgICLmuLjmiI8iLAogICAgICAgICLlrp7lhrUiLAogICAgICAgICLmlLvnlaUiLAogICAgICAgICLnlLXnq54iLAogICAgICAgICLlvIDnrrEiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJza2luIjogInBob25lIiwKICAgICAgInciOiA2LAogICAgICAidGFnIjogWwogICAgICAgICJWbG9nIiwKICAgICAgICAi576O6aOfIiwKICAgICAgICAi6JCM5a6gIiwKICAgICAgICAi5pCe56yRIiwKICAgICAgICAi5peF6KGMIiwKICAgICAgICAi56m/5pCtIiwKICAgICAgICAi5pel5bi4IgogICAgICBdCiAgICB9CiAgXQp9
+{
+  "default": "cat",
+  "rules": [
+    {
+      "skin": "radio",
+      "w": 10,
+      "category": [
+        "Podcasts"
+      ],
+      "tag": [
+        "播客",
+        "电台",
+        "有声书",
+        "相声",
+        "评书",
+        "访谈节目"
+      ]
+    },
+    {
+      "skin": "boombox",
+      "w": 10,
+      "site": [
+        "music.163.com",
+        "y.qq.com",
+        "kuwo.cn",
+        "kugou.com",
+        "migu.cn"
+      ],
+      "category": [
+        "Music"
+      ],
+      "tag": [
+        "音乐",
+        "歌曲",
+        "MV",
+        "翻唱",
+        "纯音乐",
+        "演奏",
+        "音乐现场"
+      ],
+      "title": [
+        "音乐",
+        "歌曲",
+        "歌单",
+        "听歌",
+        "BGM",
+        "伴奏",
+        "翻唱",
+        "演唱会",
+        "合唱"
+      ]
+    },
+    {
+      "skin": "tv",
+      "w": 10,
+      "site": [
+        "news.cctv.com",
+        "finance.sina.com.cn"
+      ],
+      "category": [
+        "News & Politics"
+      ],
+      "tag": [
+        "新闻",
+        "时事",
+        "财经",
+        "发布会",
+        "访谈"
+      ],
+      "title": [
+        "新闻联播",
+        "焦点访谈",
+        "发布会",
+        "记者会"
+      ]
+    },
+    {
+      "skin": "studio",
+      "w": 8,
+      "site": [
+        "live.douyin.com",
+        "live.kuaishou.com",
+        "live.yy.com"
+      ],
+      "tag": [
+        "直播",
+        "带货",
+        "连麦",
+        "直播带货"
+      ]
+    },
+    {
+      "skin": "cinema",
+      "w": 9,
+      "category": [
+        "Film & Animation",
+        "Movies",
+        "Shows"
+      ],
+      "tag": [
+        "电影",
+        "剧集",
+        "番剧",
+        "纪录片",
+        "预告",
+        "花絮"
+      ]
+    },
+    {
+      "skin": "board",
+      "w": 9,
+      "category": [
+        "Education",
+        "Science & Technology",
+        "Howto & Style"
+      ],
+      "tag": [
+        "教程",
+        "课程",
+        "讲座",
+        "科普",
+        "教学",
+        "编程",
+        "考研"
+      ]
+    },
+    {
+      "skin": "handheld",
+      "w": 9,
+      "category": [
+        "Gaming"
+      ],
+      "tag": [
+        "游戏",
+        "实况",
+        "攻略",
+        "电竞",
+        "开箱"
+      ]
+    },
+    {
+      "skin": "phone",
+      "w": 6,
+      "tag": [
+        "Vlog",
+        "美食",
+        "萌宠",
+        "搞笑",
+        "旅行",
+        "穿搭",
+        "日常"
+      ]
+    }
+  ]
+}

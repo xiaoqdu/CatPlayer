@@ -1,1 +1,374 @@
-IiIi5LyY6YW35Y+W5rWB5YWc5bqV77ya55SoIENocm9tZSArIENEUCDorqnpobXpnaLoh6rlt7Hot5HkuIDpgY3mkq3mlL7lmajvvIzmioogbTN1OCDmiKrkuIvmnaXjgIIKCuS4uuS7gOS5iOS4jeeUqCB5dC1kbHDvvJp5dC1kbHAg55qE5LyY6YW35o+Q5Y+W5Zmo6LWwIG10b3AueW91a3UucGxheS51cHMuYXBwaW5mby5nZXTvvIzlr7kK5paw6Ze7L+eJiOadg+exu+inhumikee7j+W4uOi/lOWbniAtNjAwNOOAjOivpei0puWPt+ajgOa1i+WIsOacieWPr+eWkei/neinhOOAgeS+teadg+etieihjOS4uu+8jOW3sumZkOWItuaSreaUvuOAje+8jArluKbkuI3luKbnmbvlvZUgY29va2llIOmDveS4gOagt++8m+iAjOa1j+iniOWZqOmhtemdoui1sOeahOaYr+WQjOS4gOaOpeWPo+eahOWPpuS4gOWll+etvuWQjeWPguaVsO+8jOiDveato+W4uOWHuua1geOAggrmiYDku6XorqnnnJ/mtY/op4jlmajot5EgSlPvvIzmiJHku6zlnKjnvZHnu5zlsYLmioogdmFsaXBsLiouY2JuaXR2Lm5ldCDnmoQgbTN1OCDmipPkuIvmnaXjgIIKCuWPquWBmuOAjOWPluWcsOWdgOOAje+8jOS4jeS4i+i9veOAguiwg+eUqO+8mnlvdWt1X3BsYXlfdXJsKCdodHRwczovL3YueW91a3UuY29tL3Zfc2hvdy9pZF94eHguaHRtbCcpCui/lOWbniB7J3RpdGxlJywnZHVyYXRpb24nLCd1cmwnLCdyZWZlcmVyJywndWEnfe+8m+Wksei0peaKmyBSdW50aW1lRXJyb3LjgIIKIiIiCmltcG9ydCBqc29uCmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN1YnByb2Nlc3MKaW1wb3J0IHN5cwppbXBvcnQgdGVtcGZpbGUKaW1wb3J0IHRpbWUKaW1wb3J0IHVybGxpYi5wYXJzZQppbXBvcnQgdXJsbGliLnJlcXVlc3QKCkJBU0UgPSBvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpKQpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5qb2luKEJBU0UsICcucHlsaWJzJykpCmltcG9ydCB3ZWJzb2NrZXQgICMgbm9xYTogRTQwMgoKQ0hST01FX1BBVEhTID0gWwogICAgcidDOlxQcm9ncmFtIEZpbGVzXEdvb2dsZVxDaHJvbWVcQXBwbGljYXRpb25cY2hyb21lLmV4ZScsCiAgICBvcy5wYXRoLmV4cGFuZHZhcnMociclTE9DQUxBUFBEQVRBJVxHb29nbGVcQ2hyb21lXEFwcGxpY2F0aW9uXGNocm9tZS5leGUnKSwKICAgIHInQzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxNaWNyb3NvZnRcRWRnZVxBcHBsaWNhdGlvblxtc2VkZ2UuZXhlJywKXQpVQSA9ICgnTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2ICcKICAgICAgJyhLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzE1Ni4wLjAuMCBTYWZhcmkvNTM3LjM2JykKCgpkZWYgZmluZF9icm93c2VyKCk6CiAgICBmb3IgcCBpbiBDSFJPTUVfUEFUSFM6CiAgICAgICAgaWYgb3MucGF0aC5pc2ZpbGUocCk6CiAgICAgICAgICAgIHJldHVybiBwCiAgICByYWlzZSBSdW50aW1lRXJyb3IoJ+aJvuS4jeWIsCBDaHJvbWUvRWRnZScpCgoKZGVmIF9mcmVlX3BvcnQoKToKICAgIGltcG9ydCBzb2NrZXQKICAgIHMgPSBzb2NrZXQuc29ja2V0KCkKICAgIHRyeToKICAgICAgICBzLmJpbmQoKCcxMjcuMC4wLjEnLCAwKSkKICAgICAgICByZXR1cm4gcy5nZXRzb2NrbmFtZSgpWzFdCiAgICBmaW5hbGx5OgogICAgICAgIHMuY2xvc2UoKQoKCmRlZiBfcm10cmVlKHApOgogICAgaW1wb3J0IHNodXRpbAogICAgdHJ5OgogICAgICAgIHNodXRpbC5ybXRyZWUocCwgaWdub3JlX2Vycm9ycz1UcnVlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwYXNzCgoKZGVmIF9pc19tZWRpYSh1KToKICAgIGxvdyA9IHUubG93ZXIoKQogICAgaWYgJy5tM3U4JyBub3QgaW4gbG93OgogICAgICAgIHJldHVybiBGYWxzZQogICAgaWYgJ21tc3RhdC5jb20nIGluIGxvdyBvciAnZ20ubW1zdGF0JyBpbiBsb3c6CiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICByZXR1cm4gKCdjaWJudHYubmV0JyBpbiBsb3cgb3IgJ3lvdWt1LmNvbScgaW4gbG93IG9yICdhbGljZG4nIGluIGxvdykKCgpkZWYgX3ZpZF9vZih1cmwpOgogICAgbSA9IHJlLnNlYXJjaChyJ2lkXyhbMC05QS1aYS16PV0rPylcLmh0bWwnLCBzdHIodXJsIG9yICcnKSkKICAgIHJldHVybiBtLmdyb3VwKDEpIGlmIG0gZWxzZSBzdHIodXJsIG9yICcnKQoKCl9DQUNIRSA9IG9zLnBhdGguam9pbihvcy5lbnZpcm9uLmdldCgnTE9DQUxBUFBEQVRBJykgb3IgdGVtcGZpbGUuZ2V0dGVtcGRpcigpLAogICAgICAgICAgICAgICAgICAgICAgJ0NhdFBsYXllcicsICd5b3VrdV9jYWNoZS5qc29uJykKCgpkZWYgX2xvYWRfY2FjaGUoKToKICAgIHRyeToKICAgICAgICB3aXRoIG9wZW4oX0NBQ0hFLCAncicsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgICAgIGQgPSBqc29uLmxvYWQoZikKICAgICAgICByZXR1cm4gZCBpZiBpc2luc3RhbmNlKGQsIGRpY3QpIGVsc2Uge30KICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmV0dXJuIHt9CgoKZGVmIF9zYXZlX2NhY2hlKHJlYz1Ob25lLCBrZXk9Tm9uZSk6CiAgICBkID0gX2xvYWRfY2FjaGUoKQogICAgaWYgcmVjIGlzIE5vbmU6CiAgICAgICAgZCA9IHt9CiAgICBlbHNlOgogICAgICAgIGRba2V5XSA9IHJlYwogICAgICAgICMg5Y+q55WZ5pyA6L+RIDQwIOadoe+8jOmBv+WFjeaWh+S7tuaXoOmZkOmVvwogICAgICAgIGlmIGxlbihkKSA+IDQwOgogICAgICAgICAgICBrZWVwID0gc29ydGVkKGQuaXRlbXMoKSwga2V5PWxhbWJkYSBrdjoga3ZbMV0uZ2V0KCdleHBpcmUnLCAwKSwgcmV2ZXJzZT1UcnVlKVs6NDBdCiAgICAgICAgICAgIGQgPSBkaWN0KGtlZXApCiAgICB0cnk6CiAgICAgICAgb3MubWFrZWRpcnMob3MucGF0aC5kaXJuYW1lKF9DQUNIRSksIGV4aXN0X29rPVRydWUpCiAgICAgICAgd2l0aCBvcGVuKF9DQUNIRSwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKSBhcyBmOgogICAgICAgICAgICBqc29uLmR1bXAoZCwgZiwgZW5zdXJlX2FzY2lpPUZhbHNlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwYXNzCgoKZGVmIGNhY2hlZF9wbGF5KHVybCk6CiAgICAiIiLnvJPlrZjph4zku43mnIkgMiDliIbpkp/ku6XkuIrkvZnph4/nmoTnm7Tpk77lsLHlpI3nlKjvvIzpgb/lhY3mr4/mrKHmkq3mlL7pg73ljrvmkp7popHmjqfjgIIiIiIKICAgIHJlYyA9IF9sb2FkX2NhY2hlKCkuZ2V0KF92aWRfb2YodXJsKSkKICAgIGlmIHJlYyBhbmQgcmVjLmdldCgndXJsJykgYW5kIHJlYy5nZXQoJ2V4cGlyZScsIDApID4gdGltZS50aW1lKCkgKyAxMjA6CiAgICAgICAgcmV0dXJuIHJlYwogICAgcmV0dXJuIE5vbmUKCgpkZWYgX3BhZ2VfdGl0bGUodXJsKToKICAgICIiIuebtOmTvuaKk+S4jeWIsOagh+mimOaXtu+8jOeUqOaZrumAmiBIVFRQIOaLieS4gOasoemhtemdoiB0aXRsZe+8iOS4jeeisOaSreaUvuWZqO+8jOS4jeinpuWPkemikeaOp++8ieOAgiIiIgogICAgdHJ5OgogICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3Qoc3RyKHVybCksIGhlYWRlcnM9eydVc2VyLUFnZW50JzogVUF9KQogICAgICAgIGh0bWwgPSB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD0xMCkucmVhZCgpLmRlY29kZSgndXRmLTgnLCAnaWdub3JlJykKICAgICAgICBtID0gcmUuc2VhcmNoKHInPHRpdGxlW14+XSo+KC4qPyk8L3RpdGxlPicsIGh0bWwsIHJlLlMpCiAgICAgICAgaWYgbToKICAgICAgICAgICAgdCA9IHJlLnN1YihyJ1xzKlstX3xdXHMq5LyY6YW3LiokJywgJycsIG0uZ3JvdXAoMSkpLnN0cmlwKCkKICAgICAgICAgICAgcmV0dXJuIHRbOjEyMF0KICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcGFzcwogICAgcmV0dXJuICcnCgoKZGVmIF93YWxrX20zdTgob2JqLCBvdXQpOgogICAgIiIi5Zyo5Lu75oSP5bWM5aWX55qEIGFwcGluZm8gSlNPTiDph4zmiormiYDmnIkgbTN1OCDlnLDlnYDmlLblh7rmnaXvvIjluKbmuIXmmbDluqbmoIfnrb7vvInjgIIiIiIKICAgIGlmIGlzaW5zdGFuY2Uob2JqLCBkaWN0KToKICAgICAgICB1cmwgPSBvYmouZ2V0KCdtM3U4X3VybCcpIG9yIG9iai5nZXQoJ20zdTh1cmwnKSBvciBvYmouZ2V0KCd1cmwnKQogICAgICAgIGlmIGlzaW5zdGFuY2UodXJsLCBzdHIpIGFuZCAnLm0zdTgnIGluIHVybDoKICAgICAgICAgICAgc2NvcmUgPSAwCiAgICAgICAgICAgIGZvciBrIGluICgnd2lkdGgnLCAnaGVpZ2h0Jyk6CiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgc2NvcmUgPSBtYXgoc2NvcmUsIGludChvYmouZ2V0KGspIG9yIDApKQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgICAgIG91dC5hcHBlbmQoKHNjb3JlLCB1cmwucmVwbGFjZSgnXFwvJywgJy8nKS5yZXBsYWNlKCcmYW1wOycsICcmJykpKQogICAgICAgIGZvciB2IGluIG9iai52YWx1ZXMoKToKICAgICAgICAgICAgX3dhbGtfbTN1OCh2LCBvdXQpCiAgICBlbGlmIGlzaW5zdGFuY2Uob2JqLCBsaXN0KToKICAgICAgICBmb3IgdiBpbiBvYmo6CiAgICAgICAgICAgIF93YWxrX20zdTgodiwgb3V0KQoKCl9DTElDS19KUyA9ICIiIgooZnVuY3Rpb24gKCkgewogIHZhciBzZWxzID0gWycueWtwbGF5ZXIgLmJ0bi1wbGF5JywgJy55a3BsYXllciAueWtwLWJ0bicsICcucGxheS1idG4nLCAnLmJvZmFuZycsCiAgICAgICAgICAgICAgJy54Z3BsYXllci1wbGF5JywgJ1tjbGFzcyo9InBsYXkiXVtjbGFzcyo9ImJ0biJdJywgJy55a3BsYXllciB2aWRlbyddOwogIGZvciAodmFyIGkgPSAwOyBpIDwgc2Vscy5sZW5ndGg7IGkrKykgewogICAgdmFyIGVsID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcihzZWxzW2ldKTsKICAgIGlmIChlbCkgeyB0cnkgeyBlbC5jbGljaygpOyB9IGNhdGNoIChlKSB7fSB9CiAgfQogIHZhciB2ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigndmlkZW8nKTsKICBpZiAodikgeyB0cnkgeyB2Lm11dGVkID0gdHJ1ZTsgdi5wbGF5KCk7IH0gY2F0Y2ggKGUpIHt9IHJldHVybiAndmlkZW8nOyB9CiAgcmV0dXJuICdub25lJzsKfSkoKQoiIiIKCgpkZWYgX3BpY2tfZnJvbV9hcHBpbmZvKGJvZHkpOgogICAgIiIiYXBwaW5mbyDlk43lupTlj6/og73mmK8gSlNPTlDvvIzkuZ/lj6/og73mmK/nuq8gSlNPTu+8m+WPlua4heaZsOW6puacgOmrmOeahOmCo+adoea1geOAgiIiIgogICAgaWYgbm90IGJvZHk6CiAgICAgICAgcmV0dXJuICcnCiAgICB0eHQgPSBib2R5LnN0cmlwKCkKICAgIGlmIG5vdCB0eHQuc3RhcnRzd2l0aCgneycpIGFuZCBub3QgdHh0LnN0YXJ0c3dpdGgoJ1snKToKICAgICAgICBpLCBqID0gdHh0LmZpbmQoJ3snKSwgdHh0LnJmaW5kKCd9JykKICAgICAgICBpZiBpIDwgMCBvciBqIDw9IGk6CiAgICAgICAgICAgIHJldHVybiAnJwogICAgICAgIHR4dCA9IHR4dFtpOmogKyAxXQogICAgdHJ5OgogICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHR4dCkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgbSA9IHJlLnNlYXJjaChyJ2h0dHBzPzovL1teIlwnXSs/XC5tM3U4W14iXCddKicsIHR4dCkKICAgICAgICByZXR1cm4gbS5ncm91cCgwKS5yZXBsYWNlKCdcXC8nLCAnLycpIGlmIG0gZWxzZSAnJwogICAgZm91bmQgPSBbXQogICAgX3dhbGtfbTN1OChkYXRhLCBmb3VuZCkKICAgIGlmIG5vdCBmb3VuZDoKICAgICAgICByZXR1cm4gJycKICAgIGZvdW5kLnNvcnQoa2V5PWxhbWJkYSB4OiAteFswXSkKICAgIHJldHVybiBmb3VuZFswXVsxXQoKCmRlZiB5b3VrdV9wbGF5X3VybCh1cmwsIHRpbWVvdXQ9MjIsIGhlYWRlZD1GYWxzZSwgdHJpZXM9Mik6CiAgICAiIiLlj5bkvJjphbfmkq3mlL7nm7Tpk77vvJrlhYjnnIvmnKzlnLDnvJPlrZjvvIjnm7Tpk74gNSDlsI/ml7bmnInmlYjvvInvvIzmsqHmnInlho3lvIDmtY/op4jlmajmipPjgIIKCiAgICDkvJjphbflr7nlkIzkuIDlh7rlj6MgSVAg55qE6L+e57ut6K6/6Zeu5pyJ6aKR5o6n77yM6L+e552A5oqT5Y2B5Yeg5qyh5bCx5Lya5LiA55u06L+U5Zue5Y+X6ZmQ5pWw5o2u77yMCiAgICDmiYDku6Xov5nph4zluKbnvJPlrZggKyDmnInpmZDmrKHph43or5XvvIzpl7TpmpQgOCDnp5LvvIzlpLHotKXmipsgUnVudGltZUVycm9y44CCCiAgICAiIiIKICAgIGhpdCA9IGNhY2hlZF9wbGF5KHVybCkKICAgIGlmIGhpdDoKICAgICAgICByZXR1cm4gaGl0CiAgICBlcnIgPSBOb25lCiAgICBmb3IgaSBpbiByYW5nZShtYXgoMSwgdHJpZXMpKToKICAgICAgICB0cnk6CiAgICAgICAgICAgIHJldHVybiBfcGxheV9vbmNlKHVybCwgdGltZW91dD10aW1lb3V0LCBoZWFkZWQ9aGVhZGVkKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogICMgbm9xYTogQkxFMDAxCiAgICAgICAgICAgIGVyciA9IGUKICAgICAgICAgICAgaWYgaSArIDEgPCBtYXgoMSwgdHJpZXMpOgogICAgICAgICAgICAgICAgdGltZS5zbGVlcCg4KQogICAgcmFpc2UgZXJyCgoKZGVmIF9wbGF5X29uY2UodXJsLCB0aW1lb3V0PTIyLCBoZWFkZWQ9RmFsc2UpOgogICAgZXhlID0gZmluZF9icm93c2VyKCkKICAgIHBvcnQgPSBfZnJlZV9wb3J0KCkKICAgIHByb2ZpbGUgPSBvcy5wYXRoLmpvaW4odGVtcGZpbGUuZ2V0dGVtcGRpcigpLCAnY2F0cGxheWVyX3lrX3Byb2ZfJWQnICUgcG9ydCkKICAgIGNtZCA9IFtleGUsIGYnLS1yZW1vdGUtZGVidWdnaW5nLXBvcnQ9e3BvcnR9JywgZictLXVzZXItZGF0YS1kaXI9e3Byb2ZpbGV9JywKICAgICAgICAgICAnLS1uby1maXJzdC1ydW4nLCAnLS1uby1kZWZhdWx0LWJyb3dzZXItY2hlY2snLCAnLS1tdXRlLWF1ZGlvJywKICAgICAgICAgICAnLS13aW5kb3ctc2l6ZT0xMjgwLDgwMCcsCiAgICAgICAgICAgJy0tYXV0b3BsYXktcG9saWN5PW5vLXVzZXItZ2VzdHVyZS1yZXF1aXJlZCcsCiAgICAgICAgICAgJy0tZGlzYWJsZS1ibGluay1mZWF0dXJlcz1BdXRvbWF0aW9uQ29udHJvbGxlZCcsICdhYm91dDpibGFuayddCiAgICBpZiBub3QgaGVhZGVkOgogICAgICAgIGNtZC5pbnNlcnQoMSwgJy0taGVhZGxlc3M9bmV3JykKICAgIHByb2MgPSBzdWJwcm9jZXNzLlBvcGVuKGNtZCwgc3Rkb3V0PXN1YnByb2Nlc3MuREVWTlVMTCwgc3RkZXJyPXN1YnByb2Nlc3MuREVWTlVMTCwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNyZWF0aW9uZmxhZ3M9KDB4MDgwMDAwMDAgaWYgb3MubmFtZSA9PSAnbnQnIGVsc2UgMCkpCiAgICBtZWRpYSA9ICcnCiAgICB0aXRsZSA9ICcnCiAgICB0cnk6CiAgICAgICAgZW5kID0gdGltZS50aW1lKCkgKyAxNQogICAgICAgIHZlciA9IE5vbmUKICAgICAgICBsYXN0ID0gTm9uZQogICAgICAgIHdoaWxlIHRpbWUudGltZSgpIDwgZW5kOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4oZidodHRwOi8vMTI3LjAuMC4xOntwb3J0fS9qc29uL3ZlcnNpb24nLCB0aW1lb3V0PTEuNSkgYXMgcjoKICAgICAgICAgICAgICAgICAgICB2ZXIgPSBqc29uLmxvYWRzKHIucmVhZCgpKQogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOgogICAgICAgICAgICAgICAgbGFzdCA9IGUKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMC4zKQogICAgICAgIGlmIG5vdCB2ZXI6CiAgICAgICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcign5rWP6KeI5ZmoIENEUCDmsqHotbfmnaXvvIjpgIDlh7rnoIEgJXPvvIznq6/lj6MgJXPvvIzplJnor68gJXLvvIknCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAlIChwcm9jLnBvbGwoKSwgcG9ydCwgbGFzdCkpCiAgICAgICAgIyDnm7TmjqXnlKjkuIDkuKrluKbnm67moIflnLDlnYDnmoTmlrDmoIfnrb7pobXvvIjliY3lj7DvvInvvIzov5nmoLfmkq3mlL7lmajmiY3kvJrnnJ/nmoTliJ3lp4vljJYKICAgICAgICAjIOWFiOWcqOmmlumhteWBnOS4gOS4i++8jOiuqeermeeCueenjeS4iyBjbmEvX195c3VpZCDnrYnln7rnoYAgY29va2ll77yMCiAgICAgICAgIyDlkKbliJnnm7TmjqXku47op4bpopHpobXov5vlhaXkvJrooqvliKTmiJDlvILluLjnjq/looPvvIhhcHBpbmZvIOi/lOWbnuepuuihqO+8iQogICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoCiAgICAgICAgICAgIGYnaHR0cDovLzEyNy4wLjAuMTp7cG9ydH0vanNvbi9uZXc/e3VybGxpYi5wYXJzZS5xdW90ZSgiaHR0cHM6Ly92LnlvdWt1LmNvbS8iLCBzYWZlPSIiKX0nLAogICAgICAgICAgICBtZXRob2Q9J1BVVCcpCiAgICAgICAgdGFiID0ganNvbi5sb2Fkcyh1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD0xNSkucmVhZCgpKQogICAgICAgIHRpbWUuc2xlZXAoMykKICAgICAgICB3cyA9IHdlYnNvY2tldC5jcmVhdGVfY29ubmVjdGlvbih0YWJbJ3dlYlNvY2tldERlYnVnZ2VyVXJsJ10sIHRpbWVvdXQ9MTApCiAgICAgICAgd3Muc2V0dGltZW91dCgxLjUpCiAgICAgICAgc2VxID0gWzBdCgogICAgICAgIGRlZiBzZW5kKG1ldGhvZCwgcGFyYW1zPU5vbmUpOgogICAgICAgICAgICBzZXFbMF0gKz0gMQogICAgICAgICAgICB3cy5zZW5kKGpzb24uZHVtcHMoeydpZCc6IHNlcVswXSwgJ21ldGhvZCc6IG1ldGhvZCwgJ3BhcmFtcyc6IHBhcmFtcyBvciB7fX0pKQogICAgICAgICAgICByZXR1cm4gc2VxWzBdCgogICAgICAgIGRlZiB3YWl0X3JlcGx5KHJlcV9pZCwgYnVkZ2V0PTgpOgogICAgICAgICAgICBsaW1pdCA9IHRpbWUudGltZSgpICsgYnVkZ2V0CiAgICAgICAgICAgIHdoaWxlIHRpbWUudGltZSgpIDwgbGltaXQ6CiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgcmF3ID0gd3MucmVjdigpCiAgICAgICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICBpZiBub3QgcmF3OgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgbSA9IGpzb24ubG9hZHMocmF3KQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgaWYgbS5nZXQoJ2lkJykgPT0gcmVxX2lkOgogICAgICAgICAgICAgICAgICAgIHJldHVybiBtCiAgICAgICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcignQ0RQIOetieWTjeW6lOi2heaXticpCgogICAgICAgIHNlbmQoJ05ldHdvcmsuZW5hYmxlJykKICAgICAgICBzZW5kKCdQYWdlLmVuYWJsZScpCiAgICAgICAgIyDmoIfnrb7pobXoh6rlt7Hlt7Lnu4/lvIDlp4vliqDovb3vvIzov5nph4zlho3lr7zoiKrkuIDmrKHvvIzkv53or4HmiYDmnInor7fmsYLpg73lnKjnm5HlkKzojIPlm7TlhoUKICAgICAgICBzZW5kKCdQYWdlLm5hdmlnYXRlJywgeyd1cmwnOiB1cmx9KQogICAgICAgIGRlYWRsaW5lID0gdGltZS50aW1lKCkgKyB0aW1lb3V0CiAgICAgICAgY2xpY2tlZCA9IDAKICAgICAgICBzdGFydCA9IHRpbWUudGltZSgpCiAgICAgICAgd2hpbGUgdGltZS50aW1lKCkgPCBkZWFkbGluZSBhbmQgbm90IG1lZGlhOgogICAgICAgICAgICAjIOmhtemdouW4uOWBnOWcqOOAjOeCueWHu+aSreaUvi/lub/lkYrjgI3vvIznrKwgNeOAgTnjgIExMyDnp5LlkITor5XkuIDmrKHvvJoKICAgICAgICAgICAgIyDlhYjngrkgRE9NIOS4iueahOaSreaUvuaOp+S7tu+8jOWGjeW+gOaSreaUvuWZqOeUu+mdouato+S4reihpeS4gOasoeecn+Wunum8oOagh+eCueWHuwogICAgICAgICAgICBpZiBjbGlja2VkIDwgMyBhbmQgKHRpbWUudGltZSgpIC0gc3RhcnQpID4gKDUsIDksIDEzKVttaW4oY2xpY2tlZCwgMildOgogICAgICAgICAgICAgICAgY2xpY2tlZCArPSAxCiAgICAgICAgICAgICAgICBzZW5kKCdSdW50aW1lLmV2YWx1YXRlJywgeydleHByZXNzaW9uJzogX0NMSUNLX0pTLCAncmV0dXJuQnlWYWx1ZSc6IFRydWV9KQogICAgICAgICAgICAgICAgZm9yIGN5IGluICgzMDAsIDMzMCk6CiAgICAgICAgICAgICAgICAgICAgc2VuZCgnSW5wdXQuZGlzcGF0Y2hNb3VzZUV2ZW50Jywgeyd0eXBlJzogJ21vdXNlUHJlc3NlZCcsICd4JzogNjQwLCAneSc6IGN5LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAnYnV0dG9uJzogJ2xlZnQnLCAnY2xpY2tDb3VudCc6IDF9KQogICAgICAgICAgICAgICAgICAgIHNlbmQoJ0lucHV0LmRpc3BhdGNoTW91c2VFdmVudCcsIHsndHlwZSc6ICdtb3VzZVJlbGVhc2VkJywgJ3gnOiA2NDAsICd5JzogY3ksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICdidXR0b24nOiAnbGVmdCcsICdjbGlja0NvdW50JzogMX0pCiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICByYXcgPSB3cy5yZWN2KCkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGlmIG5vdCByYXc6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBtID0ganNvbi5sb2FkcyhyYXcpCiAgICAgICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBtZXRob2QgPSBtLmdldCgnbWV0aG9kJykKICAgICAgICAgICAgaWYgbWV0aG9kID09ICdOZXR3b3JrLnJlcXVlc3RXaWxsQmVTZW50JzoKICAgICAgICAgICAgICAgIHUgPSBtWydwYXJhbXMnXVsncmVxdWVzdCddLmdldCgndXJsJywgJycpCiAgICAgICAgICAgICAgICBpZiBfaXNfbWVkaWEodSk6CiAgICAgICAgICAgICAgICAgICAgbWVkaWEgPSB1CiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICMg6aG16Z2i6aaW5bGP5b+F5omTIHVwcyBhcHBpbmZvIOaOpeWPo++8jOWTjeW6lOmHjOWwseW4puaVtOW8oCBtM3U4IOa4heaZsOW6puihqO+8jAogICAgICAgICAgICAjIOavlOetieaSreaUvuWZqOecn+ato+W8gOWni+aSreabtOeoswogICAgICAgICAgICBpZiBtZXRob2QgPT0gJ05ldHdvcmsucmVzcG9uc2VSZWNlaXZlZCc6CiAgICAgICAgICAgICAgICB1ID0gbVsncGFyYW1zJ11bJ3Jlc3BvbnNlJ10uZ2V0KCd1cmwnLCAnJykKICAgICAgICAgICAgICAgIGlmICdhcHBpbmZvJyBub3QgaW4gdToKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgcmlkID0gc2VuZCgnTmV0d29yay5nZXRSZXNwb25zZUJvZHknLAogICAgICAgICAgICAgICAgICAgICAgICAgICB7J3JlcXVlc3RJZCc6IG1bJ3BhcmFtcyddWydyZXF1ZXN0SWQnXX0pCiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgYm9keSA9IHdhaXRfcmVwbHkocmlkLCBidWRnZXQ9bWF4KDIsIGRlYWRsaW5lIC0gdGltZS50aW1lKCkpKQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgY2FuZCA9IF9waWNrX2Zyb21fYXBwaW5mbyhib2R5LmdldCgncmVzdWx0Jywge30pLmdldCgnYm9keScpIG9yICcnKQogICAgICAgICAgICAgICAgaWYgY2FuZDoKICAgICAgICAgICAgICAgICAgICBtZWRpYSA9IGNhbmQKICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICMg5qCH6aKY5Y2V54us5Y+W5LiA5qyh77yI5ou/5LiN5Yiw5Lmf5LiN5b2x5ZON77yJCiAgICAgICAgdHJ5OgogICAgICAgICAgICByID0gd2FpdF9yZXBseShzZW5kKCdSdW50aW1lLmV2YWx1YXRlJywKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB7J2V4cHJlc3Npb24nOiAnZG9jdW1lbnQudGl0bGUnLCAncmV0dXJuQnlWYWx1ZSc6IFRydWV9LCBzaWQpLCBidWRnZXQ9NCkKICAgICAgICAgICAgdGl0bGUgPSAoci5nZXQoJ3Jlc3VsdCcsIHt9KS5nZXQoJ3Jlc3VsdCcsIHt9KS5nZXQoJ3ZhbHVlJykgb3IgJycpLnN0cmlwKCkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBwYXNzCiAgICAgICAgdHJ5OgogICAgICAgICAgICB3cy5jbG9zZSgpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgcGFzcwogICAgZmluYWxseToKICAgICAgICB0cnk6CiAgICAgICAgICAgIHByb2MudGVybWluYXRlKCkKICAgICAgICAgICAgcHJvYy53YWl0KHRpbWVvdXQ9NCkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBwcm9jLmtpbGwoKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgcGFzcwogICAgICAgIF9ybXRyZWUocHJvZmlsZSkKCiAgICBpZiBub3QgbWVkaWE6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCfmsqHmipPliLDmkq3mlL7mtYHvvIjpobXpnaLlj6/og73opoHmsYLnmbvlvZXmiJblvLnkuobpqozor4HnoIHvvIknKQogICAgZHVyID0gMAogICAgbSA9IHJlLnNlYXJjaChyJ1s/Jl1kdXJhdGlvbj0oXGQrKScsIG1lZGlhKQogICAgaWYgbToKICAgICAgICB0cnk6CiAgICAgICAgICAgIGR1ciA9IGludChtLmdyb3VwKDEpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIGR1ciA9IDAKICAgIGlmIHRpdGxlOgogICAgICAgIHRpdGxlID0gcmUuc3ViKHInXHMqWy1ffF1ccyrkvJjphbcuKiQnLCAnJywgdGl0bGUpLnN0cmlwKCkKICAgIGlmIG5vdCB0aXRsZToKICAgICAgICB0aXRsZSA9IF9wYWdlX3RpdGxlKHVybCkKICAgIHZrZXkgPSByZS5zZWFyY2gocideaHR0cHM/Oi8vW14vXSsvKFswLTlBLUZdKykvJywgbWVkaWEpCiAgICBleHAgPSAxODAwMAogICAgbWUgPSByZS5zZWFyY2gocidbPyZdZXhwaXJlPShcZCspJywgbWVkaWEpCiAgICBpZiBtZToKICAgICAgICB0cnk6CiAgICAgICAgICAgIGV4cCA9IGludChtZS5ncm91cCgxKSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBleHAgPSAxODAwMAogICAgcmVjID0geyd0aXRsZSc6IHRpdGxlLCAnZHVyYXRpb24nOiBkdXIsICd1cmwnOiBtZWRpYSwKICAgICAgICAgICAncmVmZXJlcic6ICdodHRwczovL3YueW91a3UuY29tLycsICd1YSc6IFVBLAogICAgICAgICAgICdpZCc6IHZrZXkuZ3JvdXAoMSkgaWYgdmtleSBlbHNlICcnLAogICAgICAgICAgICdleHBpcmUnOiB0aW1lLnRpbWUoKSArIGV4cCAtIDkwMH0KICAgIF9zYXZlX2NhY2hlKHJlYywgX3ZpZF9vZih1cmwpKQogICAgcmV0dXJuIHJlYwoKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICByID0geW91a3VfcGxheV91cmwoc3lzLmFyZ3ZbMV0sIGhlYWRlZD0nLS1oZWFkZWQnIGluIHN5cy5hcmd2KQogICAgZnVsbCA9ICctLWZ1bGwnIGluIHN5cy5hcmd2CiAgICBmb3IgaywgdiBpbiByLml0ZW1zKCk6CiAgICAgICAgcHJpbnQoZid7a306IHt2fScgaWYgZnVsbCBlbHNlIGYne2t9OiB7c3RyKHYpWzoxNjBdfScp
+"""优酷取流兜底：用 Chrome + CDP 让页面自己跑一遍播放器，把 m3u8 截下来。
+
+为什么不用 yt-dlp：yt-dlp 的优酷提取器走 mtop.youku.play.ups.appinfo.get，对
+新闻/版权类视频经常返回 -6004「该账号检测到有可疑违规、侵权等行为，已限制播放」，
+带不带登录 cookie 都一样；而浏览器页面走的是同一接口的另一套签名参数，能正常出流。
+所以让真浏览器跑 JS，我们在网络层把 valipl.*.cbnitv.net 的 m3u8 抓下来。
+
+只做「取地址」，不下载。调用：youku_play_url('https://v.youku.com/v_show/id_xxx.html')
+返回 {'title','duration','url','referer','ua'}；失败抛 RuntimeError。
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, '.pylibs'))
+import websocket  # noqa: E402
+
+CHROME_PATHS = [
+    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+    os.path.expandvars(r'%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe'),
+    r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+]
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36')
+
+
+def find_browser():
+    for p in CHROME_PATHS:
+        if os.path.isfile(p):
+            return p
+    raise RuntimeError('找不到 Chrome/Edge')
+
+
+def _free_port():
+    import socket
+    s = socket.socket()
+    try:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
+    finally:
+        s.close()
+
+
+def _rmtree(p):
+    import shutil
+    try:
+        shutil.rmtree(p, ignore_errors=True)
+    except Exception:
+        pass
+
+
+def _is_media(u):
+    low = u.lower()
+    if '.m3u8' not in low:
+        return False
+    if 'mmstat.com' in low or 'gm.mmstat' in low:
+        return False
+    return ('cibntv.net' in low or 'youku.com' in low or 'alicdn' in low)
+
+
+def _vid_of(url):
+    m = re.search(r'id_([0-9A-Za-z=]+?)\.html', str(url or ''))
+    return m.group(1) if m else str(url or '')
+
+
+_CACHE = os.path.join(os.environ.get('LOCALAPPDATA') or tempfile.gettempdir(),
+                      'CatPlayer', 'youku_cache.json')
+
+
+def _load_cache():
+    try:
+        with open(_CACHE, 'r', encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_cache(rec=None, key=None):
+    d = _load_cache()
+    if rec is None:
+        d = {}
+    else:
+        d[key] = rec
+        # 只留最近 40 条，避免文件无限长
+        if len(d) > 40:
+            keep = sorted(d.items(), key=lambda kv: kv[1].get('expire', 0), reverse=True)[:40]
+            d = dict(keep)
+    try:
+        os.makedirs(os.path.dirname(_CACHE), exist_ok=True)
+        with open(_CACHE, 'w', encoding='utf-8') as f:
+            json.dump(d, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+
+def cached_play(url):
+    """缓存里仍有 2 分钟以上余量的直链就复用，避免每次播放都去撞频控。"""
+    rec = _load_cache().get(_vid_of(url))
+    if rec and rec.get('url') and rec.get('expire', 0) > time.time() + 120:
+        return rec
+    return None
+
+
+def _page_title(url):
+    """直链抓不到标题时，用普通 HTTP 拉一次页面 title（不碰播放器，不触发频控）。"""
+    try:
+        req = urllib.request.Request(str(url), headers={'User-Agent': UA})
+        html = urllib.request.urlopen(req, timeout=10).read().decode('utf-8', 'ignore')
+        m = re.search(r'<title[^>]*>(.*?)</title>', html, re.S)
+        if m:
+            t = re.sub(r'\s*[-_|]\s*优酷.*$', '', m.group(1)).strip()
+            return t[:120]
+    except Exception:
+        pass
+    return ''
+
+
+def _walk_m3u8(obj, out):
+    """在任意嵌套的 appinfo JSON 里把所有 m3u8 地址收出来（带清晰度标签）。"""
+    if isinstance(obj, dict):
+        url = obj.get('m3u8_url') or obj.get('m3u8url') or obj.get('url')
+        if isinstance(url, str) and '.m3u8' in url:
+            score = 0
+            for k in ('width', 'height'):
+                try:
+                    score = max(score, int(obj.get(k) or 0))
+                except Exception:
+                    pass
+            out.append((score, url.replace('\\/', '/').replace('&amp;', '&')))
+        for v in obj.values():
+            _walk_m3u8(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _walk_m3u8(v, out)
+
+
+_CLICK_JS = """
+(function () {
+  var sels = ['.ykplayer .btn-play', '.ykplayer .ykp-btn', '.play-btn', '.bofang',
+              '.xgplayer-play', '[class*="play"][class*="btn"]', '.ykplayer video'];
+  for (var i = 0; i < sels.length; i++) {
+    var el = document.querySelector(sels[i]);
+    if (el) { try { el.click(); } catch (e) {} }
+  }
+  var v = document.querySelector('video');
+  if (v) { try { v.muted = true; v.play(); } catch (e) {} return 'video'; }
+  return 'none';
+})()
+"""
+
+
+def _pick_from_appinfo(body):
+    """appinfo 响应可能是 JSONP，也可能是纯 JSON；取清晰度最高的那条流。"""
+    if not body:
+        return ''
+    txt = body.strip()
+    if not txt.startswith('{') and not txt.startswith('['):
+        i, j = txt.find('{'), txt.rfind('}')
+        if i < 0 or j <= i:
+            return ''
+        txt = txt[i:j + 1]
+    try:
+        data = json.loads(txt)
+    except Exception:
+        m = re.search(r'https?://[^"\']+?\.m3u8[^"\']*', txt)
+        return m.group(0).replace('\\/', '/') if m else ''
+    found = []
+    _walk_m3u8(data, found)
+    if not found:
+        return ''
+    found.sort(key=lambda x: -x[0])
+    return found[0][1]
+
+
+def youku_play_url(url, timeout=22, headed=False, tries=2):
+    """取优酷播放直链：先看本地缓存（直链 5 小时有效），没有再开浏览器抓。
+
+    优酷对同一出口 IP 的连续访问有频控，连着抓十几次就会一直返回受限数据，
+    所以这里带缓存 + 有限次重试，间隔 8 秒，失败抛 RuntimeError。
+    """
+    hit = cached_play(url)
+    if hit:
+        return hit
+    err = None
+    for i in range(max(1, tries)):
+        try:
+            return _play_once(url, timeout=timeout, headed=headed)
+        except Exception as e:  # noqa: BLE001
+            err = e
+            if i + 1 < max(1, tries):
+                time.sleep(8)
+    raise err
+
+
+def _play_once(url, timeout=22, headed=False):
+    exe = find_browser()
+    port = _free_port()
+    profile = os.path.join(tempfile.gettempdir(), 'catplayer_yk_prof_%d' % port)
+    cmd = [exe, f'--remote-debugging-port={port}', f'--user-data-dir={profile}',
+           '--no-first-run', '--no-default-browser-check', '--mute-audio',
+           '--window-size=1280,800',
+           '--autoplay-policy=no-user-gesture-required',
+           '--disable-blink-features=AutomationControlled', 'about:blank']
+    if not headed:
+        cmd.insert(1, '--headless=new')
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            creationflags=(0x08000000 if os.name == 'nt' else 0))
+    media = ''
+    title = ''
+    try:
+        end = time.time() + 15
+        ver = None
+        last = None
+        while time.time() < end:
+            try:
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/json/version', timeout=1.5) as r:
+                    ver = json.loads(r.read())
+                break
+            except Exception as e:
+                last = e
+                time.sleep(0.3)
+        if not ver:
+            raise RuntimeError('浏览器 CDP 没起来（退出码 %s，端口 %s，错误 %r）'
+                               % (proc.poll(), port, last))
+        # 直接用一个带目标地址的新标签页（前台），这样播放器才会真的初始化
+        # 先在首页停一下，让站点种下 cna/__ysuid 等基础 cookie，
+        # 否则直接从视频页进入会被判成异常环境（appinfo 返回空表）
+        req = urllib.request.Request(
+            f'http://127.0.0.1:{port}/json/new?{urllib.parse.quote("https://v.youku.com/", safe="")}',
+            method='PUT')
+        tab = json.loads(urllib.request.urlopen(req, timeout=15).read())
+        time.sleep(3)
+        ws = websocket.create_connection(tab['webSocketDebuggerUrl'], timeout=10)
+        ws.settimeout(1.5)
+        seq = [0]
+
+        def send(method, params=None):
+            seq[0] += 1
+            ws.send(json.dumps({'id': seq[0], 'method': method, 'params': params or {}}))
+            return seq[0]
+
+        def wait_reply(req_id, budget=8):
+            limit = time.time() + budget
+            while time.time() < limit:
+                try:
+                    raw = ws.recv()
+                except Exception:
+                    continue
+                if not raw:
+                    continue
+                try:
+                    m = json.loads(raw)
+                except Exception:
+                    continue
+                if m.get('id') == req_id:
+                    return m
+            raise RuntimeError('CDP 等响应超时')
+
+        send('Network.enable')
+        send('Page.enable')
+        # 标签页自己已经开始加载，这里再导航一次，保证所有请求都在监听范围内
+        send('Page.navigate', {'url': url})
+        deadline = time.time() + timeout
+        clicked = 0
+        start = time.time()
+        while time.time() < deadline and not media:
+            # 页面常停在「点击播放/广告」，第 5、9、13 秒各试一次：
+            # 先点 DOM 上的播放控件，再往播放器画面正中补一次真实鼠标点击
+            if clicked < 3 and (time.time() - start) > (5, 9, 13)[min(clicked, 2)]:
+                clicked += 1
+                send('Runtime.evaluate', {'expression': _CLICK_JS, 'returnByValue': True})
+                for cy in (300, 330):
+                    send('Input.dispatchMouseEvent', {'type': 'mousePressed', 'x': 640, 'y': cy,
+                                                      'button': 'left', 'clickCount': 1})
+                    send('Input.dispatchMouseEvent', {'type': 'mouseReleased', 'x': 640, 'y': cy,
+                                                      'button': 'left', 'clickCount': 1})
+                continue
+            try:
+                raw = ws.recv()
+            except Exception:
+                continue
+            if not raw:
+                continue
+            try:
+                m = json.loads(raw)
+            except Exception:
+                continue
+            method = m.get('method')
+            if method == 'Network.requestWillBeSent':
+                u = m['params']['request'].get('url', '')
+                if _is_media(u):
+                    media = u
+                    break
+                continue
+            # 页面首屏必打 ups appinfo 接口，响应里就带整张 m3u8 清晰度表，
+            # 比等播放器真正开始播更稳
+            if method == 'Network.responseReceived':
+                u = m['params']['response'].get('url', '')
+                if 'appinfo' not in u:
+                    continue
+                rid = send('Network.getResponseBody',
+                           {'requestId': m['params']['requestId']})
+                try:
+                    body = wait_reply(rid, budget=max(2, deadline - time.time()))
+                except Exception:
+                    continue
+                cand = _pick_from_appinfo(body.get('result', {}).get('body') or '')
+                if cand:
+                    media = cand
+                    break
+        # 标题单独取一次（拿不到也不影响）
+        try:
+            r = wait_reply(send('Runtime.evaluate',
+                                {'expression': 'document.title', 'returnByValue': True}, sid), budget=4)
+            title = (r.get('result', {}).get('result', {}).get('value') or '').strip()
+        except Exception:
+            pass
+        try:
+            ws.close()
+        except Exception:
+            pass
+    finally:
+        try:
+            proc.terminate()
+            proc.wait(timeout=4)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        _rmtree(profile)
+
+    if not media:
+        raise RuntimeError('没抓到播放流（页面可能要求登录或弹了验证码）')
+    dur = 0
+    m = re.search(r'[?&]duration=(\d+)', media)
+    if m:
+        try:
+            dur = int(m.group(1))
+        except Exception:
+            dur = 0
+    if title:
+        title = re.sub(r'\s*[-_|]\s*优酷.*$', '', title).strip()
+    if not title:
+        title = _page_title(url)
+    vkey = re.search(r'^https?://[^/]+/([0-9A-F]+)/', media)
+    exp = 18000
+    me = re.search(r'[?&]expire=(\d+)', media)
+    if me:
+        try:
+            exp = int(me.group(1))
+        except Exception:
+            exp = 18000
+    rec = {'title': title, 'duration': dur, 'url': media,
+           'referer': 'https://v.youku.com/', 'ua': UA,
+           'id': vkey.group(1) if vkey else '',
+           'expire': time.time() + exp - 900}
+    _save_cache(rec, _vid_of(url))
+    return rec
+
+
+if __name__ == '__main__':
+    r = youku_play_url(sys.argv[1], headed='--headed' in sys.argv)
+    full = '--full' in sys.argv
+    for k, v in r.items():
+        print(f'{k}: {v}' if full else f'{k}: {str(v)[:160]}')

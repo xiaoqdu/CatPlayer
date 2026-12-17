@@ -1,1 +1,58 @@
-IyDnjKvnjKvmkq3mlL7lmaggwrcg5rWP6KeI5Zmo5o+S5Lu277yIQ2hyb21lIC8gRWRnZSDpgJrnlKjvvIkKCuWcqCBCIOermeOAgVlvdVR1YmXjgIHnvZHmmJPkupHjgIFRUSDpn7PkuZDjgIHmipbpn7PnrYnpobXpnaLvvIzngrnkuIDkuIvmj5Lku7blm77moIfvvIjmiJbmjIkgYEFsdCtTaGlmdCtBYO+8ie+8jArlvZPliY3pobXpnaLnmoTpk77mjqXlsLHov5vnjKvnjKvmkq3mlL7lmajnmoTmrYzljZXph4zvvIzkuI3nlKjlpI3liLbnspjotLTjgIIKCiMjIOWuieijhe+8iENocm9tZe+8iQoKMS4g5omT5byAIGBjaHJvbWU6Ly9leHRlbnNpb25zL2AKMi4g5Y+z5LiK6KeS5omT5byA44CM5byA5Y+R6ICF5qih5byP44CNCjMuIOeCueOAjOWKoOi9veW3suino+WOi+eahOaJqeWxleeoi+W6j+OAje+8jOmAieaLqeacrOebruW9lSBgRDpcd29ya1xtbW11c2ljXGNhdHBsYXllclxleHRlbnNpb25gCjQuIOW3peWFt+agj+S4iuWHuueOsOapmeiJsueMq+WktOWbvuagh+WNs+WuieijheaIkOWKn++8iOWPr+S7peeCueaLvOWbvuWbvuagh+aKiuWug+WbuuWumuWIsOW3peWFt+agj++8iQoKIyMg5a6J6KOF77yIRWRnZe+8iQoKMS4g5omT5byAIGBlZGdlOi8vZXh0ZW5zaW9ucy9gCjIuIOW3puS4i+inkuaJk+W8gOOAjOW8gOWPkeS6uuWRmOaooeW8j+OAjQozLiDngrnjgIzliqDovb3op6PljovnvKnnmoTmianlsZXjgI3vvIzpgInmi6nlkIzkuIDkuKrnm67lvZUgYEQ6XHdvcmtcbW1tdXNpY1xjYXRwbGF5ZXJcZXh0ZW5zaW9uYAo0LiDlkIzmoLflj6/ku6Xlm7rlrprliLDlt6XlhbfmoI8KCkNocm9tZSAvIEVkZ2Ug55So55qE5piv5ZCM5LiA5Lu9IE1WMyDku6PnoIHvvIzmlLnkuIDlpITkuKTovrnpg73nlJ/mlYjvvJtFZGdlIOWGheaguOS8muebtOaOpeivhuWIqyBgY2hyb21lLipgIOaOpeWPo+OAggoKIyMg55So5rOVCgotICoq54K55Zu+5qCHKirvvJrlvLnnqpfph4zmmL7npLrlvZPliY3pobXpnaLmoIfpopjlkoznq5nngrnlkI3vvIzngrnjgIzliqDlhaXmrYzljZXjgI3vvJvlt7LlnKjmrYzljZXph4znmoTkvJrnm7TmjqXmmL7npLrjgIzlt7LlnKjmrYzljZXph4zjgI3vvIzkuI3kvJrph43lpI3liqDjgIIKLSAqKuS4jeW8ueeqlyoq77yaYEFsdCtTaGlmdCtBYO+8jOWbvuagh+inkuagh+mXquS4gOS4iyDinJPvvIjlpLHotKXpl6ogIe+8ieOAggotIOWKoOi/m+WOu+WQjueMq+mCo+i+ueS8mua1ruWHuuS4gOWPpeOAjOW3suWKoOWFpeatjOWNlSDCtyDmoIfpopjjgI3vvIzlpoLmnpzlvZPliY3msqHlnKjmkq3mlL7vvIzkvJrnm7TmjqXlvIDlp4vmkq3jgIIKCiMjIOe7meaWsOermeeCueWBmuaUr+aMge+8muW9leWItuS4gOasoeWwseihjAoK6YGH5Yiw54yr6L+Y5LiN5pSv5oyB55qE56uZ77yI5pei5LiN5piv5YaF572u55qE5oqW6Z+zL+W/q+aJiy/kvJjphbcvQuerme+8jHl0LWRscCDkuZ/op6PkuI3kuobvvInvvIzkuI3nlKjnrYnmiJHku6zmm7TmlrDvvJoKCjEuIOWcqOi/meS4quermeS4iuaJk+W8gOinhumikemhte+8jOeCueaPkuS7tuWbvuaghwoyLiDngrnjgIzlvZXliLbmnKznq5nngrnvvIjoh6rliqjnlJ/miJDmj5Lku7bvvInjgI3vvIzmtY/op4jlmajkvJrpl67mmK/lkKblhYHorrjjgIzmn6XnnIvnvZHpobXor7fmsYLjgI3igJTigJTlv4XpobvngrnlhYHorrjvvIzkuI3nhLbnnIvkuI3liLDop4bpopHmtYHlnLDlnYAKMy4g5Yiw6aG16Z2i5LiK54K55LiA5LiL5pKt5pS+77yM562JIDMwIOenku+8iOaDs+W/q+eCueaUtuWwvuWwseWGjeeCueS4gOasoeaMiemSru+8iQo0LiDmj5Lku7bmiormipPliLDnmoTmtYHlnLDlnYDjgIHmoIfpopjjgIFyZWZlcmVy44CBY29va2llIOWPkee7meeMq++8jOeMq+eUn+aIkCBgcmVjb3JkZWRfPOWfn+WQjT4ucHlgIOaUvui/myBgJUxPQ0FMQVBQREFUQSVcQ2F0UGxheWVyXHBsdWdpbnNcYO+8jOW5tuW9k+WcuuagoemqjOi/meS4quWcsOWdgOiDveS4jeiDveivuwoK5LmL5ZCO6L+Z5Liq56uZ5bCx5b2S6L+Z5Liq5o+S5Lu2566h77ya55u06ZO+5pyJ5pe25pWI77yM6L+H5pyf5ZCO5o+S5Lu25Lya6Ieq5Yqo6K6p5rWP6KeI5Zmo6YeN5paw5ZeF5LiA6YGN77yM5omA5Lul56uZ54K55pS554mI5Lmf5LiN55So5pS55o+S5Lu244CCCgrlhoXnva7nq5nngrnvvIjmipbpn7Mv5b+r5omLL+S8mOmFty9C56uZ77yJ54K55b2V5Yi25Lya6KKr55u05o6l5ouS57ud4oCU4oCU5a6D5Lus5bey57uP5pyJ5LiT55So5a6e546w77yM5LiN55So5b2V44CCCgojIyDliY3mj5AKCueMq+aSreaUvuWZqOimgeWcqOi/kOihjOOAguWug+WcqOacrOacuuW8gOS6huS4gOS4quWPquebkeWQrCBgMTI3LjAuMC4xOjg3NjVgIOeahOWwj+aOpeWPo++8mgoKLSBgUE9TVCAvYWRkYO+8jGJvZHkgYHsidXJsIjogIi4uLiIsICJ0aXRsZSI6ICIuLi4iLCAiY3R4Ijogey4uLn19YAotIGBQT1NUIC9jbGFzc2lmeWDvvIzliKTmlq3pk77mjqXnsbvlnosKLSBgUE9TVCAvcmVjb3JkYO+8jOW9leWItueUn+aIkOeahOaPkuS7tu+8iGJvZHkg5bimIGB1cmwvbWVkaWEvdGl0bGUvY3R4YO+8iQotIGBHRVQgL2xpc3Rg77yM6L+U5Zue5q2M5Y2V5pWw57uECgrmj5Lku7blj6rlj5Hov5nlh6DkuKror7fmsYLvvIzkuI3lh7rmnKzmnLrjgIHkuI3kuIrkvKDku7vkvZXkuJzopb/jgILjgIzmn6XnnIvnvZHpobXor7fmsYLjgI3nmoTmnYPpmZDlj6rlnKjlvZXliLbml7bnlLPor7fvvIwK5LiN5b2V55qE5pe25YCZ5LiN6K6w5b2V5Lu75L2V6K+35rGC44CCCgojIyDlt7Lnn6XpmZDliLYKCi0gWW91VHViZSDpnIDopoHmnKzmnLrnvZHnu5zog73orr/pl67vvJvooqvlopnml7bmiqXjgIzop6PmnpDlpLHotKXjgI3vvIzpk77mjqXmnKzouqvku43kvJrov5vmrYzljZXjgIIKLSDpnIDopoHnmbvlvZXmgIHnmoTnq5nngrnvvIhCIOermemrmOeggeeOh+OAgeaKlumfs+aXoOawtOWNsO+8ie+8jOaPkuS7tuWPquS8oOmTvuaOpe+8jGNvb2tpZSDnlLHmnKzmnLogeXQtZGxwIOWkhOeQhu+8mwogIOS5i+WJjemqjOivgei/hyBDaHJvbWUgMTU2IOeahCBjb29raWUg5bqT5ou/5LiN5Ye65p2l77yM5omA5Lul6L+Z57G75LiA5b6L6LWw5YWs5byA6aG16Z2i6ZO+5o6l44CCCi0g6ZO+5o6l6YeM55qEIGBzcG1faWRfZnJvbWDjgIFgdmRfc291cmNlYOOAgWBzaWAg562J6L+96Liq5Y+C5pWw5Lya6Ieq5Yqo5riF5o6J77yM5Y+q55WZ5pyJ5pWI5Y+C5pWw77yIQiDnq5nnmoQgYHA9YCDliIbmrrXkvJrkv53nlZnvvInjgII=
+# 猫猫播放器 · 浏览器插件（Chrome / Edge 通用）
+
+在 B 站、YouTube、网易云、QQ 音乐、抖音等页面，点一下插件图标（或按 `Alt+Shift+A`），
+当前页面的链接就进猫猫播放器的歌单里，不用复制粘贴。
+
+## 安装（Chrome）
+
+1. 打开 `chrome://extensions/`
+2. 右上角打开「开发者模式」
+3. 点「加载已解压的扩展程序」，选择本目录 `D:\work\mmmusic\catplayer\extension`
+4. 工具栏上出现橙色猫头图标即安装成功（可以点拼图图标把它固定到工具栏）
+
+## 安装（Edge）
+
+1. 打开 `edge://extensions/`
+2. 左下角打开「开发人员模式」
+3. 点「加载解压缩的扩展」，选择同一个目录 `D:\work\mmmusic\catplayer\extension`
+4. 同样可以固定到工具栏
+
+Chrome / Edge 用的是同一份 MV3 代码，改一处两边都生效；Edge 内核会直接识别 `chrome.*` 接口。
+
+## 用法
+
+- **点图标**：弹窗里显示当前页面标题和站点名，点「加入歌单」；已在歌单里的会直接显示「已在歌单里」，不会重复加。
+- **不弹窗**：`Alt+Shift+A`，图标角标闪一下 ✓（失败闪 !）。
+- 加进去后猫那边会浮出一句「已加入歌单 · 标题」，如果当前没在播放，会直接开始播。
+
+## 给新站点做支持：录制一次就行
+
+遇到猫还不支持的站（既不是内置的抖音/快手/优酷/B站，yt-dlp 也解不了），不用等我们更新：
+
+1. 在这个站上打开视频页，点插件图标
+2. 点「录制本站点（自动生成插件）」，浏览器会问是否允许「查看网页请求」——必须点允许，不然看不到视频流地址
+3. 到页面上点一下播放，等 30 秒（想快点收尾就再点一次按钮）
+4. 插件把抓到的流地址、标题、referer、cookie 发给猫，猫生成 `recorded_<域名>.py` 放进 `%LOCALAPPDATA%\CatPlayer\plugins\`，并当场校验这个地址能不能读
+
+之后这个站就归这个插件管：直链有时效，过期后插件会自动让浏览器重新嗅一遍，所以站点改版也不用改插件。
+
+内置站点（抖音/快手/优酷/B站）点录制会被直接拒绝——它们已经有专用实现，不用录。
+
+## 前提
+
+猫播放器要在运行。它在本机开了一个只监听 `127.0.0.1:8765` 的小接口：
+
+- `POST /add`，body `{"url": "...", "title": "...", "ctx": {...}}`
+- `POST /classify`，判断链接类型
+- `POST /record`，录制生成的插件（body 带 `url/media/title/ctx`）
+- `GET /list`，返回歌单数组
+
+插件只发这几个请求，不出本机、不上传任何东西。「查看网页请求」的权限只在录制时申请，
+不录的时候不记录任何请求。
+
+## 已知限制
+
+- YouTube 需要本机网络能访问；被墙时报「解析失败」，链接本身仍会进歌单。
+- 需要登录态的站点（B 站高码率、抖音无水印），插件只传链接，cookie 由本机 yt-dlp 处理；
+  之前验证过 Chrome 156 的 cookie 库拿不出来，所以这类一律走公开页面链接。
+- 链接里的 `spm_id_from`、`vd_source`、`si` 等追踪参数会自动清掉，只留有效参数（B 站的 `p=` 分段会保留）。

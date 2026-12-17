@@ -1,1 +1,58 @@
-ewogICJtYW5pZmVzdF92ZXJzaW9uIjogMywKICAibmFtZSI6ICLnjKvnjKvmkq3mlL7lmaggwrcg5Yqg5YWl5q2M5Y2VIiwKICAidmVyc2lvbiI6ICIxLjUuNyIsCiAgImRlc2NyaXB0aW9uIjogIuWcqCBCIOermSAvIFlvdVR1YmUgLyDnvZHmmJPkupHnrYnpobXpnaLngrnkuIDkuIvvvIzlsLHmiorlvZPliY3op4bpopHmiJbpn7PkuZDliqDlhaXmoYzpnaLnjKvnjKvmkq3mlL7lmajvvJvmsqHlhoXnva7mlK/mjIHnmoTnq5nngrnlj6/ku6XjgIzlvZXkuIDmrKHjgI3vvIzlvIDkuIDkuKrni6znq4vlsI/nqpflvZXliLbvvIzoh6rliqjnlJ/miJDmlbTnq5npgJrnlKjnmoTlj5bmtYHmj5Lku7bjgILmlK/mjIEgQ2hyb21lIOS4jiBFZGdl44CCIiwKICAicGVybWlzc2lvbnMiOiBbImFjdGl2ZVRhYiIsICJ0YWJzIiwgImNvb2tpZXMiLCAid2ViUmVxdWVzdCIsICJzdG9yYWdlIiwgInNjcmlwdGluZyJdLAogICJvcHRpb25hbF9ob3N0X3Blcm1pc3Npb25zIjogWyJodHRwOi8vKi8qIiwgImh0dHBzOi8vKi8qIl0sCiAgImhvc3RfcGVybWlzc2lvbnMiOiBbCiAgICAiaHR0cDovLzEyNy4wLjAuMTo4NzY1LyoiLAogICAgImh0dHBzOi8vKi5iaWxpYmlsaS5jb20vKiIsCiAgICAiaHR0cHM6Ly9iMjMudHYvKiIsCiAgICAiaHR0cHM6Ly8qLnlvdXR1YmUuY29tLyoiLAogICAgImh0dHBzOi8veW91dHUuYmUvKiIsCiAgICAiaHR0cHM6Ly8qLmRvdXlpbi5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLmllc2RvdXlpbi5jb20vKiIsCiAgICAiaHR0cHM6Ly9tdXNpYy4xNjMuY29tLyoiLAogICAgImh0dHBzOi8vKi5xcS5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLmt1YWlzaG91LmNvbS8qIiwKICAgICJodHRwczovLyoueGlhb2hvbmdzaHUuY29tLyoiLAogICAgImh0dHBzOi8vKi53ZWliby5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLml4aWd1YS5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLnZpbWVvLmNvbS8qIiwKICAgICJodHRwczovLyouc291bmRjbG91ZC5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLnR3aXRjaC50di8qIiwKICAgICJodHRwczovL211c2ljLmFwcGxlLmNvbS8qIiwKICAgICJodHRwczovLyoua3V3by5jbi8qIiwKICAgICJodHRwczovLyoubWlndS5jb20vKiIsCiAgICAiaHR0cHM6Ly8qLmlxaXlpLmNvbS8qIiwKICAgICJodHRwczovLyoueW91a3UuY29tLyoiCiAgXSwKICAiYWN0aW9uIjogewogICAgImRlZmF1bHRfdGl0bGUiOiAi5Yqg5YWl54yr54yr5q2M5Y2V77yIQWx0K1NoaWZ0K0Eg5YWN5by556qX55u05o6l5Yqg77yJIiwKICAgICJkZWZhdWx0X3BvcHVwIjogInBvcHVwLmh0bWwiLAogICAgImRlZmF1bHRfaWNvbiI6IHsKICAgICAgIjE2IjogImljb25zL2ljb24xNi5wbmciLAogICAgICAiMzIiOiAiaWNvbnMvaWNvbjMyLnBuZyIsCiAgICAgICI0OCI6ICJpY29ucy9pY29uNDgucG5nIiwKICAgICAgIjEyOCI6ICJpY29ucy9pY29uMTI4LnBuZyIKICAgIH0KICB9LAogICJpY29ucyI6IHsKICAgICIxNiI6ICJpY29ucy9pY29uMTYucG5nIiwKICAgICIzMiI6ICJpY29ucy9pY29uMzIucG5nIiwKICAgICI0OCI6ICJpY29ucy9pY29uNDgucG5nIiwKICAgICIxMjgiOiAiaWNvbnMvaWNvbjEyOC5wbmciCiAgfSwKICAiYmFja2dyb3VuZCI6IHsKICAgICJzZXJ2aWNlX3dvcmtlciI6ICJiYWNrZ3JvdW5kLmpzIgogIH0sCiAgImNvbW1hbmRzIjogewogICAgImFkZC1jdXJyZW50LXBhZ2UiOiB7CiAgICAgICJzdWdnZXN0ZWRfa2V5IjogewogICAgICAgICJkZWZhdWx0IjogIkFsdCtTaGlmdCtBIgogICAgICB9LAogICAgICAiZGVzY3JpcHRpb24iOiAi5oqK5b2T5YmN6aG16Z2i5Yqg5YWl54yr54yr5q2M5Y2V77yI5LiN5by556qX77yJIgogICAgfQogIH0KfQ==
+{
+  "manifest_version": 3,
+  "name": "猫猫播放器 · 加入歌单",
+  "version": "1.5.7",
+  "description": "在 B 站 / YouTube / 网易云等页面点一下，就把当前视频或音乐加入桌面猫猫播放器；没内置支持的站点可以「录一次」，开一个独立小窗录制，自动生成整站通用的取流插件。支持 Chrome 与 Edge。",
+  "permissions": ["activeTab", "tabs", "cookies", "webRequest", "storage", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://*.bilibili.com/*",
+    "https://b23.tv/*",
+    "https://*.youtube.com/*",
+    "https://youtu.be/*",
+    "https://*.douyin.com/*",
+    "https://*.iesdouyin.com/*",
+    "https://music.163.com/*",
+    "https://*.qq.com/*",
+    "https://*.kuaishou.com/*",
+    "https://*.xiaohongshu.com/*",
+    "https://*.weibo.com/*",
+    "https://*.ixigua.com/*",
+    "https://*.vimeo.com/*",
+    "https://*.soundcloud.com/*",
+    "https://*.twitch.tv/*",
+    "https://music.apple.com/*",
+    "https://*.kuwo.cn/*",
+    "https://*.migu.com/*",
+    "https://*.iqiyi.com/*",
+    "https://*.youku.com/*"
+  ],
+  "action": {
+    "default_title": "加入猫猫歌单（Alt+Shift+A 免弹窗直接加）",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "add-current-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "把当前页面加入猫猫歌单（不弹窗）"
+    }
+  }
+}

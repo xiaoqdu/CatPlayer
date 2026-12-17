@@ -1,1 +1,53 @@
-IiIi5oqW6Z+z77yaeXQtZGxwIOi/h+S4jeS6hiB3ZWIg5o6l5Y+j55qE562+5ZCN5qCh6aqM77yM6K6p55yf5rWP6KeI5Zmo6LeR5LiA6YGN44CB5oiqIGF3ZW1lL2RldGFpbCDmi78gcGxheV9hZGRy44CCIiIiCmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN5cwoKX1BLRyA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5hYnNwYXRoKF9fZmlsZV9fKSkpCmlmIF9QS0cgbm90IGluIHN5cy5wYXRoOgogICAgc3lzLnBhdGguaW5zZXJ0KDAsIF9QS0cpCgpOQU1FID0gJ+aKlumfsycKU0lURVMgPSBbJ2RvdXlpbi5jb20nLCAnaWVzZG91eWluLmNvbSddCkFQSSA9IDEKT1JERVIgPSAxMApFWENMVVNJVkUgPSBUcnVlCgoKZGVmIF9hd2VtZV9pZCh1KToKICAgIHMgPSBzdHIodSBvciAnJykKICAgIGZvciBwYXQgaW4gKHInbW9kYWxfaWQ9KFxkezE1LDI1fSknLCByJy92aWRlby8oXGR7MTUsMjV9KScsIHInL25vdGUvKFxkezE1LDI1fSknLAogICAgICAgICAgICAgICAgcidbPyZddmlkPShcZHsxNSwyNX0pJywgcidpdGVtX2lkcz0oXGR7MTUsMjV9KScpOgogICAgICAgIG0gPSByZS5zZWFyY2gocGF0LCBzKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHJldHVybiBtLmdyb3VwKDEpCiAgICBpZiByZS5mdWxsbWF0Y2gocidcZHsxNSwyNX0nLCBzLnN0cmlwKCkpOgogICAgICAgIHJldHVybiBzLnN0cmlwKCkKICAgIHJldHVybiAnJwoKCmRlZiBtYXRjaCh1cmwpOgogICAgbG93ID0gc3RyKHVybCBvciAnJykubG93ZXIoKQogICAgcmV0dXJuICdkb3V5aW4uY29tJyBpbiBsb3cgb3IgJ2llc2RvdXlpbicgaW4gbG93CgoKZGVmIHJlc29sdmUodXJsLCBjdHgpOgogICAgdHJ5OgogICAgICAgIGltcG9ydCBkeV9wcm9iZQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBmcm9tIC4gaW1wb3J0IGR5X3Byb2JlICAgICAgICAgICAgICAgICAgICAgICAgICAjIG5vcWE6IEY0MDEKICAgIHZpZCA9IF9hd2VtZV9pZCh1cmwpCiAgICBpZiBub3QgdmlkOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcign6L+Z5p2h5oqW6Z+z6ZO+5o6l6YeM5rKh5pyJ6KeG6aKRIElEJykKICAgIGN0eC5sb2coZifmipbpn7PkuJPnlKjpgJrpgZPvvJrml6DlpLTmtY/op4jlmajmiZPlvIAgL3ZpZGVvL3t2aWR9IOaIquaSreaUvuWcsOWdgCcpCiAgICByID0gZHlfcHJvYmUuZG91eWluX3BsYXlfdXJsKHZpZCkKICAgIGN0eC5sb2coZifmiKrliLDnm7Tpk77vvJp7clsidXJsIl0uc3BsaXQoIj8iKVswXVs6NzhdfScpCiAgICByZXR1cm4geyd1cmwnOiByWyd1cmwnXSwgJ3JlZmVyZXInOiByLmdldCgncmVmZXJlcicpIG9yICdodHRwczovL3d3dy5kb3V5aW4uY29tLycsCiAgICAgICAgICAgICd1YSc6IHIuZ2V0KCd1YScpIG9yIGN0eC51YSwgJ3RpdGxlJzogKHIuZ2V0KCd0aXRsZScpIG9yICcnKS5zdHJpcCgpLAogICAgICAgICAgICAnZHVyYXRpb24nOiByLmdldCgnZHVyYXRpb24nKSBvciAwLCAnaWQnOiByLmdldCgnaWQnKSBvciB2aWQsCiAgICAgICAgICAgICdwcm90b2NvbCc6ICdodHRwcycsICdmb3JtYXRfaWQnOiAnZG91eWluLWNkcCcsICdsYWJlbCc6ICfmipbpn7MgQ0RQIOebtOmTvid9CgoKZGVmIHByb2JlKHVybCwgY3R4KToKICAgIHIgPSByZXNvbHZlKHVybCwgY3R4KQogICAgcmV0dXJuIFRydWUsIChyLmdldCgndGl0bGUnKSBvciAnJykuc3RyaXAoKQ==
+"""抖音：yt-dlp 过不了 web 接口的签名校验，让真浏览器跑一遍、截 aweme/detail 拿 play_addr。"""
+import os
+import re
+import sys
+
+_PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PKG not in sys.path:
+    sys.path.insert(0, _PKG)
+
+NAME = '抖音'
+SITES = ['douyin.com', 'iesdouyin.com']
+API = 1
+ORDER = 10
+EXCLUSIVE = True
+
+
+def _aweme_id(u):
+    s = str(u or '')
+    for pat in (r'modal_id=(\d{15,25})', r'/video/(\d{15,25})', r'/note/(\d{15,25})',
+                r'[?&]vid=(\d{15,25})', r'item_ids=(\d{15,25})'):
+        m = re.search(pat, s)
+        if m:
+            return m.group(1)
+    if re.fullmatch(r'\d{15,25}', s.strip()):
+        return s.strip()
+    return ''
+
+
+def match(url):
+    low = str(url or '').lower()
+    return 'douyin.com' in low or 'iesdouyin' in low
+
+
+def resolve(url, ctx):
+    try:
+        import dy_probe
+    except Exception:
+        from . import dy_probe                          # noqa: F401
+    vid = _aweme_id(url)
+    if not vid:
+        raise RuntimeError('这条抖音链接里没有视频 ID')
+    ctx.log(f'抖音专用通道：无头浏览器打开 /video/{vid} 截播放地址')
+    r = dy_probe.douyin_play_url(vid)
+    ctx.log(f'截到直链：{r["url"].split("?")[0][:78]}')
+    return {'url': r['url'], 'referer': r.get('referer') or 'https://www.douyin.com/',
+            'ua': r.get('ua') or ctx.ua, 'title': (r.get('title') or '').strip(),
+            'duration': r.get('duration') or 0, 'id': r.get('id') or vid,
+            'protocol': 'https', 'format_id': 'douyin-cdp', 'label': '抖音 CDP 直链'}
+
+
+def probe(url, ctx):
+    r = resolve(url, ctx)
+    return True, (r.get('title') or '').strip()

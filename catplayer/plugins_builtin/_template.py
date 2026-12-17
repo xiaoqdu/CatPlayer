@@ -1,1 +1,66 @@
-IiIi5o+S5Lu25qih5p2/IOKAlOKAlCDlpI3liLbliLAgJUxPQ0FMQVBQREFUQSVcXENhdFBsYXllclxccGx1Z2luc1xcIOS4i+aUueWQjeWwseiDveeUqOOAggoK5LiA5Liq5o+S5Lu25bCx5piv5LiA5LiqIC5weSDmlofku7bvvIzkuLvnqIvluo/mjInkuIvpnaLnmoTop4TliJnliqDovb3vvJoKICBOQU1FICAgICAgICDmmL7npLrlkI0KICBTSVRFUyAgICAgICDnq5nngrnliJfooajvvIjnlYzpnaLlsZXnpLrjgIHpk77mjqXlvZLnsbvnlKjvvIkKICBBUEkgICAgICAgICDmjqXlj6PniYjmnKzvvIzlvZPliY3lhpkgMQogIE9SREVSICAgICAgIOi2iuWwj+i2iuWFiOiiq+Wwneivle+8muWGhee9riAxMH40MO+8jHl0LWRscCAxMDDvvIzoh6rlt7HlhpnnmoTlu7rorq4gNjB+OTAg5oiWIDIwMAogIEVYQ0xVU0lWRSAgIFRydWUg6KGo56S6Iui/meS4quermeWPquW9kuaIkeeuoSLvvIzlvZXliLblmajkuI3kvJrlho3nu5nlroPnlJ/miJDmj5Lku7YKICBQUk9CRV9NT0RFICAnc3RyaWN0JyDmjqLmtLvlpLHotKXlsLHkuI3orrjlhaXlupPvvJsnc29mdCcg5aSx6LSl5Lmf5YWI5pS25LiL77yI5Y+W5rWB6LS144CB5pyJ6aKR5o6n55qE56uZ55So77yJCgogIG1hdGNoKHVybCkgLT4gYm9vbCAgICAgICAgICAgICAg6L+Z5Liq6ZO+5o6l5b2S5LiN5b2S5oiRCiAgcmVzb2x2ZSh1cmwsIGN0eCkgLT4gZGljdCAgICAgICDopoHkuYjov5Tlm57nroDljJbmtYHvvIzopoHkuYjnm7TmjqUgcmV0dXJuIGN0eC55dGRscCh1cmwpCiAgcHJvYmUodXJsLCBjdHgpIC0+IChib29sLCBzdHIpICDlj6/pgInvvIzkuI3lhpnlsLHnlKggcmVzb2x2ZSDmjqLmtLsKCmN0eCDog73nlKjnmoTkuJzopb/vvIjkuI3nlKggaW1wb3J0IOS4u+eoi+W6j++8ie+8mgogIGN0eC51YSAgICAgICAgICAgICAgICAgICAgICAgICAgIFVBIOWtl+espuS4sgogIGN0eC5odHRwX2dldCh1cmwsIGhlYWRlcnM9Tm9uZSwgdGltZW91dD0xMCkgLT4gYnl0ZXMKICBjdHguaHR0cF9qc29uKHVybCwgaGVhZGVycz1Ob25lLCBkYXRhPU5vbmUsIHRpbWVvdXQ9MTApIC0+IGRpY3QKICBjdHguc25pZmZfbWVkaWEodXJsLCBwYXR0ZXJucz0oJy5tM3U4JywpLCB0aW1lb3V0PTI1KSAtPiDlqpLkvZPlnLDlnYDvvIjlvIDnnJ/mtY/op4jlmajmiKrvvIkKICBjdHguY29va2llKCkgICAgICAgICAgICAgICAgICAgIOaPkuS7tuWFpeW6k+aXtuaKk+WIsOeahCBjb29raWUKICBjdHguaGVhZGVycygpICAgICAgICAgICAgICAgICAgIHsnQ29va2llJywnUmVmZXJlcicsJ1VzZXItQWdlbnQnfQogIGN0eC55dGRscCh1cmwpICAgICAgICAgICAgICAgICAgeXQtZGxwIOeahOWujOaVtCBpbmZv77yI6Ieq5Yqo5oyJ5q2M5Y2V55m75b2V5oCB6K+V5Yeg6L2u77yJCiAgY3R4LmNhY2hlX2dldChrZXkpIC8gY3R4LmNhY2hlX3NldChrZXksIHZhbHVlLCB0dGw9MTgwMDApCiAgY3R4LmxvZyh0ZXh0KSAgICAgICAgICAgICAgICAgICDlhpnov5vjgIzmkq3mlL7mjqLmtYvml6Xlv5fjgI3nqpcKCueugOWMlua1gSBkaWN0IOeahOWtl+aute+8mgogIHVybO+8iOW/heWhq++8ieOAgXJlZmVyZXLjgIF1YeOAgXRpdGxl44CBZHVyYXRpb27jgIFpZOOAgQogIHByb3RvY29s77yIJ2h0dHBzJyDmiJYgJ20zdThfbmF0aXZlJ++8ieOAgWZvcm1hdF9pZOOAgWxhYmVsCiIiIgoKTkFNRSA9ICfnpLrkvovnq5nngrknClNJVEVTID0gWydleGFtcGxlLmNvbSddCkFQSSA9IDEKT1JERVIgPSA2MApFWENMVVNJVkUgPSBGYWxzZQpQUk9CRV9NT0RFID0gJ3NvZnQnCgoKZGVmIG1hdGNoKHVybCk6CiAgICBmcm9tIHVybGxpYi5wYXJzZSBpbXBvcnQgdXJsc3BsaXQKICAgIHRyeToKICAgICAgICBoID0gKHVybHNwbGl0KHVybCkuaG9zdG5hbWUgb3IgJycpLmxvd2VyKCkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICByZXR1cm4gaCA9PSAnZXhhbXBsZS5jb20nIG9yIGguZW5kc3dpdGgoJy5leGFtcGxlLmNvbScpCgoKZGVmIHJlc29sdmUodXJsLCBjdHgpOgogICAgIyAxKSDnm7Tpk77mnInnvJPlrZjlsLHlhYjnlKjvvIjms6jmhI/nq5nngrnnm7Tpk77pgJrluLjluKYgZXhwaXJl77yM57yT5a2Y5pyf5Yir57uZ5aSq6ZW/77yJCiAgICBtID0gY3R4LmNhY2hlX2dldCgnbWVkaWEnKQogICAgaWYgbToKICAgICAgICByZXR1cm4geyd1cmwnOiBtLCAncmVmZXJlcic6IHVybCwgJ3VhJzogY3R4LnVhLCAnZHVyYXRpb24nOiAwLAogICAgICAgICAgICAgICAgJ3Byb3RvY29sJzogJ20zdThfbmF0aXZlJywgJ2xhYmVsJzogJ+e8k+WtmOebtOmTvid9CgogICAgIyAyKSDlhYnnnIsgSFRNTCAvIOaOpeWPo+aLv+S4jeWIsO+8jOWwseiuqeecn+a1j+iniOWZqOi3keS4gOmBje+8jOS7jue9kee7nOWxguaIqgogICAgbSA9IGN0eC5zbmlmZl9tZWRpYSh1cmwsIHBhdHRlcm5zPSgnLm0zdTgnLCAnLm1wNCcpLCB0aW1lb3V0PTI1KQogICAgY3R4LmNhY2hlX3NldCgnbWVkaWEnLCBtLCB0dGw9MTgwMDApCiAgICByZXR1cm4geyd1cmwnOiBtLCAncmVmZXJlcic6IHVybCwgJ3VhJzogY3R4LnVhLCAnZHVyYXRpb24nOiAwLAogICAgICAgICAgICAncHJvdG9jb2wnOiAnbTN1OF9uYXRpdmUnIGlmICcubTN1OCcgaW4gbS5sb3dlcigpIGVsc2UgJ2h0dHBzJywKICAgICAgICAgICAgJ2xhYmVsJzogJ+a1j+iniOWZqOWXheaOoid9CgoKZGVmIHByb2JlKHVybCwgY3R4KToKICAgICMgJ3NvZnQnIOaooeW8j+S4i+i/lOWbnuWAvOS4jeW9seWTjeWFpeW6k++8jOi/memHjOWPqueUqOadpeaPkOWJjeaLv+agh+mimAogICAgaGl0ID0gY3R4LmNhY2hlX2dldCgnbWVkaWEnKQogICAgcmV0dXJuIFRydWUsICcnIGlmIG5vdCBoaXQgZWxzZSAnJw==
+"""插件模板 —— 复制到 %LOCALAPPDATA%\\CatPlayer\\plugins\\ 下改名就能用。
+
+一个插件就是一个 .py 文件，主程序按下面的规则加载：
+  NAME        显示名
+  SITES       站点列表（界面展示、链接归类用）
+  API         接口版本，当前写 1
+  ORDER       越小越先被尝试：内置 10~40，yt-dlp 100，自己写的建议 60~90 或 200
+  EXCLUSIVE   True 表示"这个站只归我管"，录制器不会再给它生成插件
+  PROBE_MODE  'strict' 探活失败就不许入库；'soft' 失败也先收下（取流贵、有频控的站用）
+
+  match(url) -> bool              这个链接归不归我
+  resolve(url, ctx) -> dict       要么返回简化流，要么直接 return ctx.ytdlp(url)
+  probe(url, ctx) -> (bool, str)  可选，不写就用 resolve 探活
+
+ctx 能用的东西（不用 import 主程序）：
+  ctx.ua                           UA 字符串
+  ctx.http_get(url, headers=None, timeout=10) -> bytes
+  ctx.http_json(url, headers=None, data=None, timeout=10) -> dict
+  ctx.sniff_media(url, patterns=('.m3u8',), timeout=25) -> 媒体地址（开真浏览器截）
+  ctx.cookie()                    插件入库时抓到的 cookie
+  ctx.headers()                   {'Cookie','Referer','User-Agent'}
+  ctx.ytdlp(url)                  yt-dlp 的完整 info（自动按歌单登录态试几轮）
+  ctx.cache_get(key) / ctx.cache_set(key, value, ttl=18000)
+  ctx.log(text)                   写进「播放探测日志」窗
+
+简化流 dict 的字段：
+  url（必填）、referer、ua、title、duration、id、
+  protocol（'https' 或 'm3u8_native'）、format_id、label
+"""
+
+NAME = '示例站点'
+SITES = ['example.com']
+API = 1
+ORDER = 60
+EXCLUSIVE = False
+PROBE_MODE = 'soft'
+
+
+def match(url):
+    from urllib.parse import urlsplit
+    try:
+        h = (urlsplit(url).hostname or '').lower()
+    except Exception:
+        return False
+    return h == 'example.com' or h.endswith('.example.com')
+
+
+def resolve(url, ctx):
+    # 1) 直链有缓存就先用（注意站点直链通常带 expire，缓存期别给太长）
+    m = ctx.cache_get('media')
+    if m:
+        return {'url': m, 'referer': url, 'ua': ctx.ua, 'duration': 0,
+                'protocol': 'm3u8_native', 'label': '缓存直链'}
+
+    # 2) 光看 HTML / 接口拿不到，就让真浏览器跑一遍，从网络层截
+    m = ctx.sniff_media(url, patterns=('.m3u8', '.mp4'), timeout=25)
+    ctx.cache_set('media', m, ttl=18000)
+    return {'url': m, 'referer': url, 'ua': ctx.ua, 'duration': 0,
+            'protocol': 'm3u8_native' if '.m3u8' in m.lower() else 'https',
+            'label': '浏览器嗅探'}
+
+
+def probe(url, ctx):
+    # 'soft' 模式下返回值不影响入库，这里只用来提前拿标题
+    hit = ctx.cache_get('media')
+    return True, '' if not hit else ''

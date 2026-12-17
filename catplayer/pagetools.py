@@ -1,1 +1,250 @@
-IiIi6aG16Z2i6ZO+5o6l5o6i5rWL77ya5LuO5LiA5byg5Ymn6ZuG6aG1L+WIl+ihqOmhtemHjO+8jOaKiuOAjOWQjOS4gOmDqOWJp+eahOavj+S4gOmbhuOAjeaJvuWHuuadpeOAggoK5YiG5bel77ya5omp5bGV6LSf6LSj5oqK6aG16Z2i5LiK55qEIDxhPiDmlLbpm4bkuIrmnaXvvIjpgqPmmK8gSlMg5riy5p+T5LmL5ZCO55qE55yf5a6eIERPTe+8jOmdmeaAgeaKk+mhtemdouaLv+S4jeWIsO+8ie+8jArlkI7nq6/lj6rlgZrlvZLnsbvigJTigJTmiorpk77mjqXmjInjgIzot6/lvoTmqKHmnb/jgI3ogZrlkIjvvIzlkIzkuIDkuKrmqKHmnb/kuIvmnInkuIDkuLLlj6rmnInnvJblj7fkuI3lkIznmoTpk77mjqXvvIwK5Z+65pys5bCx5piv6L+Z5Liq5Ymn55qE5Ymn6ZuG6KGo44CC6L+Z5qC35LiN55So57uZ5q+P5Liq56uZ54K55YaZ6KeE5YiZ77yM6YCa55So5oCn5aSf55So44CCCiIiIgppbXBvcnQgcmUKZnJvbSB1cmxsaWIucGFyc2UgaW1wb3J0IHVybHNwbGl0CgpKVU5LX1EgPSByZS5jb21waWxlKHInXih1dG1ffHNwbXxmcm9tPXxzaGFyZXx2ZF98YmJpZHx0cz18c2k9fGZlYXR1cmV8d3hmaWR8bXNvdXJjZXwnCiAgICAgICAgICAgICAgICAgICAgcidwa2dfaWR8c2VpZHx1bmlxdWVfa3x0cmFja2lkfGlzX3N0b3J5KScsIHJlLkkpCgpfVFhUX0pVTksgPSAoJ+S4i+S4gOmhtScsICfkuIrkuIDpobUnLCAn6aaW6aG1JywgJ+eZu+W9lScsICfms6jlhownLCAn5LiL6L29JywgJ+WuouaIt+errycsICfmm7TlpJonLAogICAgICAgICAgICAgJ+aOkuihjOamnCcsICfluK7liqknLCAn5YWz5LqO5oiR5LusJywgJ+makOengScsICflj43ppognLCAn5bm/5ZGKJywgJ+S4vuaKpScsICfniYjmnYMnLAogICAgICAgICAgICAgJ+i/lOWbnumhtumDqCcsICflsZXlvIAnLCAn5pS26LW3JywgJ+S4iuS4gOmbhuS4i+S4gOmbhicpCgpfRVBfUEFUVEVSTlMgPSAoCiAgICByZS5jb21waWxlKHIn56ysXHMqKFxkezEsNH0pXHMqW+mbhuivneipseacn+Wbnl0nKSwgICAgICAgICMg56ysMTLpm4YgLyDnrKwz6K+dCiAgICByZS5jb21waWxlKHInXGJFUD9ccypbLu+8jjrvvJpdP1xzKihcZHsxLDR9KVxiJywgcmUuSSksICAjIEVQMTIgLyBFMTIgLyBlcC4xMgogICAgcmUuY29tcGlsZShyJ14oXGR7MSw0fSkkJyksICAgICAgICAgICAgICAgICAgICAgICAgICAjIOe6r+aVsOWtlyAiMTIiCiAgICAjICIy6ZmQ5YWNIiAiM+S8muWRmCIgIjEy5q2j54mHIu+8muaVsOWtl+WQjumdouaMguS6huS4quadg+mZkOagh+etvu+8jOS5n+aYr+mbhuWPtwogICAgcmUuY29tcGlsZShyJ14oXGR7MSw0fSlccyooPzrpmZDlhY186ZmQ5a6afOS8muWRmHxWSVB85YWN6LS5fOato+eJh3zpooTlkYp8UFZ8SER86auY5riFKSQnLCByZS5JKSwKICAgIHJlLmNvbXBpbGUocidbXFtcKOOAkF1ccyooXGR7MSw0fSlccypbXF1cKeOAkV0nKSwgICAgICAgICMgWzEyXQopCgpfVElUTEVfVEFJTCA9IHJlLmNvbXBpbGUocidccyooPzrpmZDlhY186ZmQ5a6afOS8muWRmHxWSVB85YWN6LS5fOato+eJh3zpooTlkYp854us5a62fOmrmOa4hSlccyokJywgcmUuSSkKCl9OQVZfSElOVCA9ICgnL2xvZ2luJywgJy9yZWdpc3RlcicsICcvaGVscCcsICcvYWJvdXQnLCAnL3ByaXZhY3knLCAnL2Rvd25sb2FkJywKICAgICAgICAgICAgICcvc2VhcmNoJywgJy91c2VyLycsICcvbWVtYmVyLycsICcvc3BhY2UvJywgJy9AJykKCiMg44CM5pu05paw6Iez56ysMTLor53jgI3jgIzlhbEyNOmbhuOAjei/meexu+aYr+e0r+iuoeS/oeaBr++8jOS4jeaYr+i/meS4gOadoeeahOmbhuWPt++8jOWIpOmbhuaVsOWJjeWFiOaKueaOiQpfVE9UQUxfUkUgPSByZS5jb21waWxlKHInKD865pu05paw6IezfOW3suabtOaWsOiHs3zmm7TmlrDliLB85YWofOWFsSlccypcZHsxLDR9XHMqW+mbhuivneipseacn+Wbnl0nKQoKCmRlZiBfY2xlYW5fcXVlcnkocSk6CiAgICAiIiLlj6rnlZnog73ljLrliIblhoXlrrnjgIHkuJTluKbmlbDlrZfnmoTlj4LmlbDvvIzmiorov73ouKrlj4LmlbDmiZTmjonjgIIiIiIKICAgIGtlZXAgPSBbXQogICAgZm9yIHBhcnQgaW4gKHEgb3IgJycpLnNwbGl0KCcmJyk6CiAgICAgICAgaWYgbm90IHBhcnQgb3IgJz0nIG5vdCBpbiBwYXJ0OgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGssIF8sIHYgPSBwYXJ0LnBhcnRpdGlvbignPScpCiAgICAgICAgaWYgSlVOS19RLm1hdGNoKGsgKyAnPScpOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGtlZXAuYXBwZW5kKChrLCB2KSkKICAgIHJldHVybiBrZWVwCgoKZGVmIF90cGwoc2VnKToKICAgICIiIuaKiui3r+W+hC/lj4LmlbDph4znmoTnvJblj7fmir3osaHmjonvvJplcDEyMzQ1NiAtPiBlcCrvvIznrKwgMyDmrrXmlbDlrZcgLT4gKuOAgiIiIgogICAgcyA9IHJlLnN1YihyJ1swLTldKycsICcqJywgc2VnKQogICAgcyA9IHJlLnN1YihyJ1swLTlhLWZBLUZdezEyLH0nLCAnKicsIHMpCiAgICByZXR1cm4gcwoKCmRlZiBfa2V5KHUpOgogICAgIiIi5ZCM5peP6ZO+5o6l55qE5oyH57q577yaaG9zdCArIOWOu+aOiee8luWPt+eahOi3r+W+hCArIOW4puaVsOWtl+eahOafpeivouWPguaVsOOAgiIiIgogICAgdHJ5OgogICAgICAgIHAgPSB1cmxzcGxpdCh1KQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICByZXR1cm4gJycKICAgIGhvc3QgPSAocC5uZXRsb2Mgb3IgJycpLmxvd2VyKCkKICAgIHBhdGggPSBfdHBsKHAucGF0aCBvciAnLycpCiAgICBxayA9IFtdCiAgICBmb3IgaywgdiBpbiBfY2xlYW5fcXVlcnkocC5xdWVyeSk6CiAgICAgICAgaWYgcmUuc2VhcmNoKHInXGQnLCB2IG9yICcnKToKICAgICAgICAgICAgcWsuYXBwZW5kKGsgKyAnPScgKyBfdHBsKHYpKQogICAgcWsuc29ydCgpCiAgICByZXR1cm4gaG9zdCArIHBhdGggKyAoJz8nICsgJyYnLmpvaW4ocWspIGlmIHFrIGVsc2UgJycpCgoKZGVmIF9lcF9vZih0ZXh0LCBocmVmKToKICAgICIiIuS7jumTvuaOpeaWh+Wtl+aIluWcsOWdgOmHjOeMnOmbhuaVsO+8jOeMnOS4jeWIsOi/lOWbniAw44CCIiIiCiAgICB0ID0gX1RPVEFMX1JFLnN1YignICcsICh0ZXh0IG9yICcnKSkuc3RyaXAoKQogICAgZm9yIHBhdCBpbiBfRVBfUEFUVEVSTlM6CiAgICAgICAgbSA9IHBhdC5zZWFyY2godCkKICAgICAgICBpZiBtOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICByZXR1cm4gaW50KG0uZ3JvdXAoMSkpCiAgICAgICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgICAgICBwYXNzCiAgICAjIOWcsOWdgOmHjOacgOWQjuS4gOautee6r+aVsOWtl++8iC9lcC8xMuOAgS9wbGF5LzEyLmh0bWzvvIkKICAgIHRhaWwgPSByZS5zcGxpdChyJ1svPyMmPV0nLCAoaHJlZiBvciAnJykucnN0cmlwKCcvJykpCiAgICBmb3Igc2VnIGluIHJldmVyc2VkKHRhaWwpOgogICAgICAgIHNlZyA9IHJlLnN1YihyJ1wuXHcrJCcsICcnLCBzZWcpCiAgICAgICAgaWYgc2VnLmlzZGlnaXQoKSBhbmQgbGVuKHNlZykgPD0gNDoKICAgICAgICAgICAgcmV0dXJuIGludChzZWcpCiAgICByZXR1cm4gMAoKCmRlZiBfaG9zdF9vZih1KToKICAgIHRyeToKICAgICAgICBoID0gKHVybHNwbGl0KHUpLmhvc3RuYW1lIG9yICcnKS5sb3dlcigpCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiAnJwogICAgcmV0dXJuIGhbNDpdIGlmIGguc3RhcnRzd2l0aCgnd3d3LicpIGVsc2UgaAoKCmRlZiBfc2FtZV9zaXRlKGEsIGIpOgogICAgdHJ5OgogICAgICAgIGhhID0gKHVybHNwbGl0KGEpLmhvc3RuYW1lIG9yICcnKS5sb3dlcigpCiAgICAgICAgaGIgPSAodXJsc3BsaXQoYikuaG9zdG5hbWUgb3IgJycpLmxvd2VyKCkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICBpZiBub3QgaGEgb3Igbm90IGhiOgogICAgICAgIHJldHVybiBGYWxzZQogICAgaWYgaGEgPT0gaGI6CiAgICAgICAgcmV0dXJuIFRydWUKICAgIHN0cmlwID0gbGFtYmRhIGg6ICcuJy5qb2luKGguc3BsaXQoJy4nKVstMjpdKSAgICAgICAgICAjIG5vcWE6IEU3MzEKICAgIHJldHVybiBzdHJpcChoYSkgPT0gc3RyaXAoaGIpCgoKZGVmIF90aXRsZV9vZihyYXcsIHUpOgogICAgdCA9IHJlLnN1YihyJ1xzKycsICcgJywgKHJhdyBvciAnJykpLnN0cmlwKCkKICAgIHQgPSBfVElUTEVfVEFJTC5zdWIoJycsIHQpLnN0cmlwKCkKICAgIGlmIG5vdCB0OgogICAgICAgIHQgPSB1LnJzdHJpcCgnLycpLnJzcGxpdCgnLycsIDEpWy0xXSBvciB1CiAgICByZXR1cm4gdFs6NjBdCgoKZGVmIGZpbmRfZXBpc29kZXMocGFnZV91cmwsIGxpbmtzLCBtYXhfaXRlbXM9MjAwLCBtaW5fZ3JvdXA9Mik6CiAgICAiIiJsaW5rczogW3snaHJlZic6ICdodHRwczovLy4uLicsICd0ZXh0JzogJ+esrDAx6ZuGJ30sIC4uLl3vvIjmianlsZXku44gRE9NIOaUtuS4iuadpeeahO+8iQoKICAgIOi/lOWbnu+8mgogICAgICAgIHtvaywgZm91bmQsIHNlcmllczpbe3VybCwgdGl0bGUsIGVwfV0sIHBhdHRlcm4sIG5vdGV9CiAgICAiIiIKICAgIHNlZW4sIGJ1Y2tldHMgPSB7fSwge30KICAgIGZvciBpdCBpbiAobGlua3Mgb3IgW10pOgogICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKGl0LCBkaWN0KToKICAgICAgICAgICAgY29udGludWUKICAgICAgICB1ID0gc3RyKGl0LmdldCgnaHJlZicpIG9yICcnKS5zdHJpcCgpCiAgICAgICAgcmF3ID0gc3RyKGl0LmdldCgndGV4dCcpIG9yICcnKQogICAgICAgIGlmIG5vdCB1Lmxvd2VyKCkuc3RhcnRzd2l0aCgoJ2h0dHA6Ly8nLCAnaHR0cHM6Ly8nKSk6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgaWYgdSA9PSBwYWdlX3VybDoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBsb3cgPSB1Lmxvd2VyKCkKICAgICAgICBpZiBhbnkoaCBpbiBsb3cgZm9yIGggaW4gX05BVl9ISU5UKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBhbnkoaiBpbiByYXcgZm9yIGogaW4gX1RYVF9KVU5LKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBsZW4ocmF3KSA+IDgwOiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDnroDku4vjgIHmraPmlofph4zmt7fov5vmnaXnmoTpk77mjqUKICAgICAgICAgICAgY29udGludWUKICAgICAgICBrID0gX2tleSh1KQogICAgICAgIGlmIG5vdCBrOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGVwID0gX2VwX29mKHJhdywgdSkKICAgICAgICBpZiB1IGluIHNlZW46CiAgICAgICAgICAgICMg5ZCM5LiA5Liq5Zyw5Z2A5Zyo6aG16Z2i5LiK5bi45Ye6546w5Lik5qyh77ya6aG26YOo44CM56uL5Y2z5pKt5pS+44CN5oyJ6ZKu77yI5rKh6ZuG5Y+377yJKyDkuIvpnaLnmoTpm4blj7fmjInpkq7jgIIKICAgICAgICAgICAgIyDlhYjliLDnmoTpgqPkuKrlj6/og73mraPmmK/msqHpm4blj7fnmoTvvIzov5nph4znlKjlkI7pnaLnmoTnnJ/pm4blj7fooaXlm57ljrvvvIzlkKbliJnnrKwgMSDpm4bkvJrooqvkuKLmjonjgIIKICAgICAgICAgICAgb2xkID0gc2Vlblt1XQogICAgICAgICAgICBpZiBvbGRbJ2VwJ10gPT0gMCBhbmQgZXAgPiAwOgogICAgICAgICAgICAgICAgb2xkWydlcCddID0gZXAKICAgICAgICAgICAgICAgIG9sZFsndGl0bGUnXSA9IF90aXRsZV9vZihyYXcsIHUpCiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgaXRlbSA9IHsndXJsJzogdSwgJ3RpdGxlJzogX3RpdGxlX29mKHJhdywgdSksICdlcCc6IGVwLAogICAgICAgICAgICAgICAgJ2ZvcmVpZ24nOiBub3QgX3NhbWVfc2l0ZSh1LCBwYWdlX3VybCl9CiAgICAgICAgc2Vlblt1XSA9IGl0ZW0KICAgICAgICBidWNrZXRzLnNldGRlZmF1bHQoaywgW10pLmFwcGVuZChpdGVtKQoKICAgIGdyb3VwcyA9IFtdCiAgICBmb3IgaywgaXRlbXMgaW4gYnVja2V0cy5pdGVtcygpOgogICAgICAgIGlmIGxlbihpdGVtcykgPCBtaW5fZ3JvdXA6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgd2l0aF9lcCA9IHN1bSgxIGZvciB4IGluIGl0ZW1zIGlmIHhbJ2VwJ10gPiAwKQogICAgICAgIGVwX3dvcmQgPSBzdW0oMSBmb3IgeCBpbiBpdGVtcyBpZiByZS5zZWFyY2gocidb6ZuG6K+d6Kmx5pyf5ZueXXxFUCcsIHhbJ3RpdGxlJ10sIHJlLkkpKQogICAgICAgIHNjb3JlID0gd2l0aF9lcCAqIDYgKyBlcF93b3JkICogMiArIGxlbihpdGVtcykgKiAwLjUKICAgICAgICBpZiB3aXRoX2VwID09IDA6CiAgICAgICAgICAgIHNjb3JlICo9IDAuMiAgICAgICAgIyDkuIDmnaHpm4blj7fpg73msqHmnInnmoTnu4TvvIzlpJrljYrmmK/mjqjojZDkvY0v5a+86Iiq77yM5LiN5b2T5L2c5Ymn6ZuG6KGoCiAgICAgICAgaWYgYWxsKHguZ2V0KCdmb3JlaWduJykgZm9yIHggaW4gaXRlbXMpOgogICAgICAgICAgICBzY29yZSAqPSAwLjQgICAgICAgICMg5pW057uE6YO95Zyo56uZ5aSW77yI5bm/5ZGKL+WklumTvu+8ie+8jOWPquW9k+Wkh+eUqOe6v+i3r+eahOWAmemAiQogICAgICAgIGdyb3Vwcy5hcHBlbmQoeydrZXknOiBrLCAnY291bnQnOiBsZW4oaXRlbXMpLCAnaXRlbXMnOiBpdGVtcywgJ3Njb3JlJzogc2NvcmUsCiAgICAgICAgICAgICAgICAgICAgICAgJ2Vwcyc6IHt4WydlcCddIGZvciB4IGluIGl0ZW1zIGlmIHhbJ2VwJ10gPiAwfX0pCgogICAgaWYgbm90IGdyb3VwczoKICAgICAgICByZXR1cm4geydvayc6IFRydWUsICdmb3VuZCc6IDAsICdzZXJpZXMnOiBbXSwgJ3BhdHRlcm4nOiAnJywKICAgICAgICAgICAgICAgICdub3RlJzogJ+i/meS4qumhtemdoumHjOayoeaJvuWIsOaIkOe7hOeahOWJp+mbhumTvuaOpe+8iOWPr+iDveaYr+aXoOmZkOa7muWKqOi/mOayoeWKoOi9veWujO+8jCcKICAgICAgICAgICAgICAgICAgICAgICAgJ+aIluiAheWJp+mbhuaYr+mdoOiEmuacrOW8guatpeaLieWPlueahO+8iSd9CgogICAgZ3JvdXBzLnNvcnQoa2V5PWxhbWJkYSBnOiBnWydzY29yZSddLCByZXZlcnNlPVRydWUpCiAgICBiZXN0ID0gZ3JvdXBzWzBdCiAgICBpdGVtcyA9IGJlc3RbJ2l0ZW1zJ10KICAgICMg5ZCM5LiA6ZuG6YeN5aSN5Ye6546w77yI5bCB6Z2iICsg5qCH6aKY5ZCE5LiA5Liq6ZO+5o6l77yJ5oyJ6ZuG5pWw5Y676YeNCiAgICBpZiBhbnkoeFsnZXAnXSBmb3IgeCBpbiBpdGVtcyk6CiAgICAgICAgdW5pcSwgc2Vlbl9lcCA9IFtdLCBzZXQoKQogICAgICAgIGZvciB4IGluIHNvcnRlZChpdGVtcywga2V5PWxhbWJkYSB5OiAoeVsnZXAnXSBvciA5OTk5KSk6CiAgICAgICAgICAgIGlmIHhbJ2VwJ10gYW5kIHhbJ2VwJ10gaW4gc2Vlbl9lcDoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGlmIHhbJ2VwJ106CiAgICAgICAgICAgICAgICBzZWVuX2VwLmFkZCh4WydlcCddKQogICAgICAgICAgICB1bmlxLmFwcGVuZCh4KQogICAgICAgIGl0ZW1zID0gdW5pcQogICAgIyDnu4Tph4zlpKfljYrmnaHnm67pg73luKbpm4blj7fml7bvvIzmiormsqHpm4blj7fnmoTjgIzoirHnta4v5ZGo5bm05Zue6aG+L+a3t+WJquOAjeS7juWJp+mbhuihqOmHjOWJlOaOiQogICAgaWYgc3VtKDEgZm9yIHggaW4gaXRlbXMgaWYgeFsnZXAnXSA+IDApID49IG1heCgzLCBpbnQobGVuKGl0ZW1zKSAqIDAuNSkpOgogICAgICAgIGl0ZW1zID0gW3ggZm9yIHggaW4gaXRlbXMgaWYgeFsnZXAnXSA+IDBdCiAgICBpZiBsZW4oaXRlbXMpID4gbWF4X2l0ZW1zOgogICAgICAgIGl0ZW1zID0gaXRlbXNbOm1heF9pdGVtc10KCiAgICBmb3IgeCBpbiBpdGVtczoKICAgICAgICB4WydsaW5lcyddID0gW10KCiAgICAjIOWIq+eahOe7hOmHjOWHuueOsOeahOOAjOWQjOS4gOmbhuOAjT0g5Y+m5LiA5p2h57q/6Lev77yM5oyC5Yiw6L+Z5p2h6K6w5b2V5LiK77yI5LiA5p2h6K6w5b2V5aSa6ZO+5o6l77yJCiAgICBtYWluX2VwcyA9IHt4WydlcCddIGZvciB4IGluIGl0ZW1zIGlmIHhbJ2VwJ10gPiAwfQogICAgaWYgbGVuKG1haW5fZXBzKSA+PSAyOgogICAgICAgIGRvbmUgPSBzZXQoKQogICAgICAgIGZvciBnIGluIGdyb3Vwc1sxOl06CiAgICAgICAgICAgIGlmIGxlbihtYWluX2VwcyAmIGdbJ2VwcyddKSA8IDI6CiAgICAgICAgICAgICAgICBjb250aW51ZSAgICAgICAgICAgICAgICAgICAgICMg6ZuG5Y+35a+55LiN5LiK5Lik6YOo5oiP77yM5Yir5re36L+b5p2lCiAgICAgICAgICAgIGZvciB4IGluIGdbJ2l0ZW1zJ106CiAgICAgICAgICAgICAgICBpZiBub3QgeFsnZXAnXSBvciB4WydlcCddIG5vdCBpbiBtYWluX2VwczoKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgZm9yIG0gaW4gaXRlbXM6CiAgICAgICAgICAgICAgICAgICAgaWYgbVsnZXAnXSAhPSB4WydlcCddIG9yIHhbJ3VybCddID09IG1bJ3VybCddOgogICAgICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgICAgIGlmICh4Wyd1cmwnXSwgbVsndXJsJ10pIGluIGRvbmU6CiAgICAgICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICAgICAgaWYgeFsndXJsJ10gaW4gW2xbJ3VybCddIGZvciBsIGluIG1bJ2xpbmVzJ11dOgogICAgICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgICAgIGRvbmUuYWRkKCh4Wyd1cmwnXSwgbVsndXJsJ10pKQogICAgICAgICAgICAgICAgICAgIG1bJ2xpbmVzJ10uYXBwZW5kKHsndXJsJzogeFsndXJsJ10sICdzb3VyY2UnOiBfaG9zdF9vZih4Wyd1cmwnXSl9KQoKICAgIHNlcmllcyA9IFt7J3VybCc6IHhbJ3VybCddLCAndGl0bGUnOiB4Wyd0aXRsZSddLCAnZXAnOiB4WydlcCddLAogICAgICAgICAgICAgICAnc291cmNlJzogX2hvc3Rfb2YoeFsndXJsJ10pLCAnbGluZXMnOiB4WydsaW5lcyddfSBmb3IgeCBpbiBpdGVtc10KICAgIGxpbmVzX24gPSBzdW0obGVuKHhbJ2xpbmVzJ10pIGZvciB4IGluIGl0ZW1zKQogICAgbm90ZSA9ICcnCiAgICBpZiBsZW4oc2VyaWVzKSA8IDM6CiAgICAgICAgbm90ZSA9IChmJ+WPquiupOWHuiB7bGVuKHNlcmllcyl9IOadoe+8jOWPr+iDvemhtemdoui/mOayoeWKoOi9veWujOaVtOKAlOKAlCcKICAgICAgICAgICAgICAgIGYn5YWI5b6A5LiL5rua5LiA5rua6K6p5Ymn6ZuG5YiX6KGo5Ye65p2l77yM5YaN54K55LiA5qyh5o6i5rWLJykKICAgIGVsaWYgbGluZXNfbjoKICAgICAgICBub3RlID0gZid7bGVuKHNlcmllcyl9IOmbhu+8jOWPpuaciSB7bGluZXNfbn0g5p2h5aSH55So57q/6Lev77yI5ZCM5LiA6ZuG55qE5LiN5ZCM5p2l5rqQ77yJJwogICAgZ3JvdXBzX291dCA9IFt7J2NvdW50JzogZ1snY291bnQnXSwgJ3BhdHRlcm4nOiBnWydrZXknXX0gZm9yIGcgaW4gZ3JvdXBzWzozXV0KICAgIHJldHVybiB7J29rJzogVHJ1ZSwgJ2ZvdW5kJzogbGVuKHNlcmllcyksICdzZXJpZXMnOiBzZXJpZXMsICdsaW5lcyc6IGxpbmVzX24sCiAgICAgICAgICAgICdwYXR0ZXJuJzogYmVzdFsna2V5J10sICdvdGhlcl9ncm91cHMnOiBncm91cHNfb3V0LCAnbm90ZSc6IG5vdGV9CgoKX0FfVEFHID0gcmUuY29tcGlsZShyJzxhXGJbXj5dKj9ocmVmXHMqPVxzKlsiXCddKFteIlwnXSspWyJcJ11bXj5dKj4oLio/KTwvYT4nLAogICAgICAgICAgICAgICAgICAgIHJlLkkgfCByZS5TKQoKCmRlZiBsaW5rc19mcm9tX2h0bWwoaHRtbCwgYmFzZV91cmwpOgogICAgIiIi5YWc5bqV77ya5ZCO56uv6Ieq5bex5ouJ5LiA5qyhIEhUTUwg6KejIDxhPu+8iOaJqeWxleaLv+S4jeWIsCBET00g5pe255So77yJ44CCIiIiCiAgICBmcm9tIHVybGxpYi5wYXJzZSBpbXBvcnQgdXJsam9pbgogICAgb3V0ID0gW10KICAgIGZvciBocmVmLCBpbm5lciBpbiBfQV9UQUcuZmluZGFsbChodG1sIG9yICcnKToKICAgICAgICBocmVmID0gaHJlZi5zdHJpcCgpCiAgICAgICAgaWYgbm90IGhyZWYgb3IgaHJlZi5zdGFydHN3aXRoKCgnIycsICdqYXZhc2NyaXB0OicsICdtYWlsdG86JykpOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIHRleHQgPSByZS5zdWIocic8W14+XSs+JywgJyAnLCBpbm5lcikKICAgICAgICB0ZXh0ID0gcmUuc3ViKHInJm5ic3A7PycsICcgJywgdGV4dCkKICAgICAgICBvdXQuYXBwZW5kKHsnaHJlZic6IHVybGpvaW4oYmFzZV91cmwsIGhyZWYpLCAndGV4dCc6IHRleHR9KQogICAgcmV0dXJuIG91dA==
+"""页面链接探测：从一张剧集页/列表页里，把「同一部剧的每一集」找出来。
+
+分工：扩展负责把页面上的 <a> 收集上来（那是 JS 渲染之后的真实 DOM，静态抓页面拿不到），
+后端只做归类——把链接按「路径模板」聚合，同一个模板下有一串只有编号不同的链接，
+基本就是这个剧的剧集表。这样不用给每个站点写规则，通用性够用。
+"""
+import re
+from urllib.parse import urlsplit
+
+JUNK_Q = re.compile(r'^(utm_|spm|from=|share|vd_|bbid|ts=|si=|feature|wxfid|msource|'
+                    r'pkg_id|seid|unique_k|trackid|is_story)', re.I)
+
+_TXT_JUNK = ('下一页', '上一页', '首页', '登录', '注册', '下载', '客户端', '更多',
+             '排行榜', '帮助', '关于我们', '隐私', '反馈', '广告', '举报', '版权',
+             '返回顶部', '展开', '收起', '上一集下一集')
+
+_EP_PATTERNS = (
+    re.compile(r'第\s*(\d{1,4})\s*[集话話期回]'),        # 第12集 / 第3话
+    re.compile(r'\bEP?\s*[.．:：]?\s*(\d{1,4})\b', re.I),  # EP12 / E12 / ep.12
+    re.compile(r'^(\d{1,4})$'),                          # 纯数字 "12"
+    # "2限免" "3会员" "12正片"：数字后面挂了个权限标签，也是集号
+    re.compile(r'^(\d{1,4})\s*(?:限免|限定|会员|VIP|免费|正片|预告|PV|HD|高清)$', re.I),
+    re.compile(r'[\[\(【]\s*(\d{1,4})\s*[\]\)】]'),        # [12]
+)
+
+_TITLE_TAIL = re.compile(r'\s*(?:限免|限定|会员|VIP|免费|正片|预告|独家|高清)\s*$', re.I)
+
+_NAV_HINT = ('/login', '/register', '/help', '/about', '/privacy', '/download',
+             '/search', '/user/', '/member/', '/space/', '/@')
+
+# 「更新至第12话」「共24集」这类是累计信息，不是这一条的集号，判集数前先抹掉
+_TOTAL_RE = re.compile(r'(?:更新至|已更新至|更新到|全|共)\s*\d{1,4}\s*[集话話期回]')
+
+
+def _clean_query(q):
+    """只留能区分内容、且带数字的参数，把追踪参数扔掉。"""
+    keep = []
+    for part in (q or '').split('&'):
+        if not part or '=' not in part:
+            continue
+        k, _, v = part.partition('=')
+        if JUNK_Q.match(k + '='):
+            continue
+        keep.append((k, v))
+    return keep
+
+
+def _tpl(seg):
+    """把路径/参数里的编号抽象掉：ep123456 -> ep*，第 3 段数字 -> *。"""
+    s = re.sub(r'[0-9]+', '*', seg)
+    s = re.sub(r'[0-9a-fA-F]{12,}', '*', s)
+    return s
+
+
+def _key(u):
+    """同族链接的指纹：host + 去掉编号的路径 + 带数字的查询参数。"""
+    try:
+        p = urlsplit(u)
+    except Exception:
+        return ''
+    host = (p.netloc or '').lower()
+    path = _tpl(p.path or '/')
+    qk = []
+    for k, v in _clean_query(p.query):
+        if re.search(r'\d', v or ''):
+            qk.append(k + '=' + _tpl(v))
+    qk.sort()
+    return host + path + ('?' + '&'.join(qk) if qk else '')
+
+
+def _ep_of(text, href):
+    """从链接文字或地址里猜集数，猜不到返回 0。"""
+    t = _TOTAL_RE.sub(' ', (text or '')).strip()
+    for pat in _EP_PATTERNS:
+        m = pat.search(t)
+        if m:
+            try:
+                return int(m.group(1))
+            except Exception:
+                pass
+    # 地址里最后一段纯数字（/ep/12、/play/12.html）
+    tail = re.split(r'[/?#&=]', (href or '').rstrip('/'))
+    for seg in reversed(tail):
+        seg = re.sub(r'\.\w+$', '', seg)
+        if seg.isdigit() and len(seg) <= 4:
+            return int(seg)
+    return 0
+
+
+def _host_of(u):
+    try:
+        h = (urlsplit(u).hostname or '').lower()
+    except Exception:
+        return ''
+    return h[4:] if h.startswith('www.') else h
+
+
+def _same_site(a, b):
+    try:
+        ha = (urlsplit(a).hostname or '').lower()
+        hb = (urlsplit(b).hostname or '').lower()
+    except Exception:
+        return False
+    if not ha or not hb:
+        return False
+    if ha == hb:
+        return True
+    strip = lambda h: '.'.join(h.split('.')[-2:])          # noqa: E731
+    return strip(ha) == strip(hb)
+
+
+def _title_of(raw, u):
+    t = re.sub(r'\s+', ' ', (raw or '')).strip()
+    t = _TITLE_TAIL.sub('', t).strip()
+    if not t:
+        t = u.rstrip('/').rsplit('/', 1)[-1] or u
+    return t[:60]
+
+
+def find_episodes(page_url, links, max_items=200, min_group=2):
+    """links: [{'href': 'https://...', 'text': '第01集'}, ...]（扩展从 DOM 收上来的）
+
+    返回：
+        {ok, found, series:[{url, title, ep}], pattern, note}
+    """
+    seen, buckets = {}, {}
+    for it in (links or []):
+        if not isinstance(it, dict):
+            continue
+        u = str(it.get('href') or '').strip()
+        raw = str(it.get('text') or '')
+        if not u.lower().startswith(('http://', 'https://')):
+            continue
+        if u == page_url:
+            continue
+        low = u.lower()
+        if any(h in low for h in _NAV_HINT):
+            continue
+        if any(j in raw for j in _TXT_JUNK):
+            continue
+        if len(raw) > 80:                                   # 简介、正文里混进来的链接
+            continue
+        k = _key(u)
+        if not k:
+            continue
+        ep = _ep_of(raw, u)
+        if u in seen:
+            # 同一个地址在页面上常出现两次：顶部「立即播放」按钮（没集号）+ 下面的集号按钮。
+            # 先到的那个可能正是没集号的，这里用后面的真集号补回去，否则第 1 集会被丢掉。
+            old = seen[u]
+            if old['ep'] == 0 and ep > 0:
+                old['ep'] = ep
+                old['title'] = _title_of(raw, u)
+            continue
+        item = {'url': u, 'title': _title_of(raw, u), 'ep': ep,
+                'foreign': not _same_site(u, page_url)}
+        seen[u] = item
+        buckets.setdefault(k, []).append(item)
+
+    groups = []
+    for k, items in buckets.items():
+        if len(items) < min_group:
+            continue
+        with_ep = sum(1 for x in items if x['ep'] > 0)
+        ep_word = sum(1 for x in items if re.search(r'[集话話期回]|EP', x['title'], re.I))
+        score = with_ep * 6 + ep_word * 2 + len(items) * 0.5
+        if with_ep == 0:
+            score *= 0.2        # 一条集号都没有的组，多半是推荐位/导航，不当作剧集表
+        if all(x.get('foreign') for x in items):
+            score *= 0.4        # 整组都在站外（广告/外链），只当备用线路的候选
+        groups.append({'key': k, 'count': len(items), 'items': items, 'score': score,
+                       'eps': {x['ep'] for x in items if x['ep'] > 0}})
+
+    if not groups:
+        return {'ok': True, 'found': 0, 'series': [], 'pattern': '',
+                'note': '这个页面里没找到成组的剧集链接（可能是无限滚动还没加载完，'
+                        '或者剧集是靠脚本异步拉取的）'}
+
+    groups.sort(key=lambda g: g['score'], reverse=True)
+    best = groups[0]
+    items = best['items']
+    # 同一集重复出现（封面 + 标题各一个链接）按集数去重
+    if any(x['ep'] for x in items):
+        uniq, seen_ep = [], set()
+        for x in sorted(items, key=lambda y: (y['ep'] or 9999)):
+            if x['ep'] and x['ep'] in seen_ep:
+                continue
+            if x['ep']:
+                seen_ep.add(x['ep'])
+            uniq.append(x)
+        items = uniq
+    # 组里大半条目都带集号时，把没集号的「花絮/周年回顾/混剪」从剧集表里剔掉
+    if sum(1 for x in items if x['ep'] > 0) >= max(3, int(len(items) * 0.5)):
+        items = [x for x in items if x['ep'] > 0]
+    if len(items) > max_items:
+        items = items[:max_items]
+
+    for x in items:
+        x['lines'] = []
+
+    # 别的组里出现的「同一集」= 另一条线路，挂到这条记录上（一条记录多链接）
+    main_eps = {x['ep'] for x in items if x['ep'] > 0}
+    if len(main_eps) >= 2:
+        done = set()
+        for g in groups[1:]:
+            if len(main_eps & g['eps']) < 2:
+                continue                     # 集号对不上两部戏，别混进来
+            for x in g['items']:
+                if not x['ep'] or x['ep'] not in main_eps:
+                    continue
+                for m in items:
+                    if m['ep'] != x['ep'] or x['url'] == m['url']:
+                        continue
+                    if (x['url'], m['url']) in done:
+                        continue
+                    if x['url'] in [l['url'] for l in m['lines']]:
+                        continue
+                    done.add((x['url'], m['url']))
+                    m['lines'].append({'url': x['url'], 'source': _host_of(x['url'])})
+
+    series = [{'url': x['url'], 'title': x['title'], 'ep': x['ep'],
+               'source': _host_of(x['url']), 'lines': x['lines']} for x in items]
+    lines_n = sum(len(x['lines']) for x in items)
+    note = ''
+    if len(series) < 3:
+        note = (f'只认出 {len(series)} 条，可能页面还没加载完整——'
+                f'先往下滚一滚让剧集列表出来，再点一次探测')
+    elif lines_n:
+        note = f'{len(series)} 集，另有 {lines_n} 条备用线路（同一集的不同来源）'
+    groups_out = [{'count': g['count'], 'pattern': g['key']} for g in groups[:3]]
+    return {'ok': True, 'found': len(series), 'series': series, 'lines': lines_n,
+            'pattern': best['key'], 'other_groups': groups_out, 'note': note}
+
+
+_A_TAG = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+                    re.I | re.S)
+
+
+def links_from_html(html, base_url):
+    """兜底：后端自己拉一次 HTML 解 <a>（扩展拿不到 DOM 时用）。"""
+    from urllib.parse import urljoin
+    out = []
+    for href, inner in _A_TAG.findall(html or ''):
+        href = href.strip()
+        if not href or href.startswith(('#', 'javascript:', 'mailto:')):
+            continue
+        text = re.sub(r'<[^>]+>', ' ', inner)
+        text = re.sub(r'&nbsp;?', ' ', text)
+        out.append({'href': urljoin(base_url, href), 'text': text})
+    return out

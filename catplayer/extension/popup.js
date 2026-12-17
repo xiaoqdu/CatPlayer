@@ -1,1 +1,340 @@
-Ly8g5by556qX77ya5pi+56S65b2T5YmN6aG16Z2i5L+h5oGvICsg5LiA6ZSu5Yqg5YWl54yr54yr5q2M5Y2V77yIQ2hyb21lIC8gRWRnZSDpgJrnlKjvvIkKY29uc3QgQVBJID0gJ2h0dHA6Ly8xMjcuMC4wLjE6ODc2NSc7CmNvbnN0IFNJVEVTID0gWwogIFsvYmlsaWJpbGlcLmNvbS9pLCAn5ZOU5ZOp5ZOU5ZOpJ10sCiAgWy95b3V0dWJlXC5jb218eW91dHVcLmJlL2ksICdZb3VUdWJlJ10sCiAgWy9tdXNpY1wuMTYzXC5jb20vaSwgJ+e9keaYk+S6kemfs+S5kCddLAogIFsveVwucXFcLmNvbS9pLCAnUVEg6Z+z5LmQJ10sCiAgWy9kb3V5aW5cLmNvbS9pLCAn5oqW6Z+zJ10sCiAgWy9rdWFpc2hvdVwuY29tL2ksICflv6vmiYsnXSwKICBbL2l4aWd1YVwuY29tL2ksICfopb/nk5zop4bpopEnXSwKICBbL211c2ljXC5hcHBsZVwuY29tL2ksICdBcHBsZSBNdXNpYyddLAogIFsvdmltZW9cLmNvbS9pLCAnVmltZW8nXSwKICBbL3dlaWJvXC5jb20vaSwgJ+W+ruWNmiddLAogIFsveGlhb2hvbmdzaHVcLmNvbS9pLCAn5bCP57qi5LmmJ10KXTsKCmxldCBjdXJyZW50ID0gbnVsbDsKbGV0IGluTGlzdCA9IGZhbHNlOwpsZXQga2luZEluZm8gPSBudWxsOyAgIC8vIOWQjuerryAvY2xhc3NpZnkg55qE57uT6K66CgovLyDmnKzlnLDlhYjnspfliKTkuIDmrKHvvIjmsqHov57kuIrnjKvml7bkuZ/og73nu5nkuKrmj5DnpLrvvIkKZnVuY3Rpb24gcXVpY2tLaW5kKHUpIHsKICBjb25zdCBsb3cgPSAodSB8fCAnJykudG9Mb3dlckNhc2UoKTsKICBpZiAoIS9eaHR0cHM/Oi8udGVzdChsb3cpKSByZXR1cm4geyBsYWJlbDogJ+S4jeaYr+e9kemhtemTvuaOpScsIGFkZGFibGU6IGZhbHNlLCBoaW50OiAn5Y+q6IO95Zyo6KeG6aKRL+mfs+S5kOe9kemhteS4iueUqOi/meS4quaPkuS7ticgfTsKICBpZiAobG93LmluY2x1ZGVzKCcvbGl2ZS8nKSB8fCBsb3cuaW5jbHVkZXMoJ2xpdmUuYmlsaWJpbGknKSkgcmV0dXJuIHsgbGFiZWw6ICfnm7Tmkq3pobUnLCBhZGRhYmxlOiBmYWxzZSwgaGludDogJ+ebtOaSrea1geayoeazleaMiemmluaSreaUvicgfTsKICBpZiAobG93LmluY2x1ZGVzKCdtb2RhbF9pZD0nKSB8fCBsb3cuaW5jbHVkZXMoJy92aWRlby8nKSB8fCBsb3cuaW5jbHVkZXMoJ3dhdGNoP3Y9JykgfHwgbG93LmluY2x1ZGVzKCcvbm90ZS8nKSkKICAgIHJldHVybiB7IGxhYmVsOiAn5Y2V5p2h6KeG6aKRL+mfs+mikScsIGFkZGFibGU6IHRydWUsIGhpbnQ6ICflj6/ku6XliqDvvIznjKvkvJrlhYjor5XnnYDop6PmnpAnIH07CiAgaWYgKGxvdy5pbmNsdWRlcygnL3NlYXJjaCcpIHx8IGxvdy5pbmNsdWRlcygnL3Jlc3VsdHMnKSkgcmV0dXJuIHsgbGFiZWw6ICfmkJzntKIv5Y+R546w6aG1JywgYWRkYWJsZTogZmFsc2UsIGhpbnQ6ICfov5nmmK/liJfooajpobXvvIzkuI3mmK/mn5DkuIDmnaHlhoXlrrknIH07CiAgaWYgKGxvdy5pbmNsdWRlcygnL3VzZXIvJykgfHwgbG93LmluY2x1ZGVzKCcvQCcpIHx8IGxvdy5pbmNsdWRlcygnL3NwYWNlLycpKSByZXR1cm4geyBsYWJlbDogJ+eUqOaIt+S4u+mhtScsIGFkZGFibGU6IGZhbHNlLCBoaW50OiAn5Li76aG16YeM5pyJ5b6I5aSa5p2h77yM6K+354K55byA5YW35L2T5p+Q5LiA6ZuG5YaN5YqgJyB9OwogIGlmIChsb3cuaW5jbHVkZXMoJy9wbGF5bGlzdCcpIHx8IGxvdy5pbmNsdWRlcygnbGlzdD0nKSkgcmV0dXJuIHsgbGFiZWw6ICfmkq3mlL7liJfooagv5ZCI6ZuGJywgYWRkYWJsZTogdHJ1ZSwgaGludDogJ+S8muaKiuesrOS4gOadoeWKoOi/m+adpScgfTsKICByZXR1cm4geyBsYWJlbDogJ+W+heWIpOWumicsIGFkZGFibGU6IHRydWUsIGhpbnQ6ICfnjKvkvJrlhYjop6PmnpDkuIDmrKHlho3lhrPlrponIH07Cn0KCmZ1bmN0aW9uIHNob3dLaW5kKGluZm8sIHN0YXRlKSB7CiAgY29uc3QgY2hpcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjaGlwJyk7CiAgY29uc3QgaGludCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdoaW50Jyk7CiAgY2hpcC50ZXh0Q29udGVudCA9IGluZm8ubGFiZWwgfHwgJ+acquefpeexu+Weiyc7CiAgY2hpcC5jbGFzc05hbWUgPSAnY2hpcCAnICsgKHN0YXRlIHx8IChpbmZvLmFkZGFibGUgPyAnb2snIDogJ25vJykpOwogIGhpbnQudGV4dENvbnRlbnQgPSBpbmZvLmhpbnQgfHwgJyc7CiAga2luZEluZm8gPSBpbmZvOwogIGNvbnN0IGJ0biA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhZGQnKTsKICBpZiAoIWluZm8uYWRkYWJsZSAmJiAhaW5MaXN0KSB7CiAgICBidG4uZGlzYWJsZWQgPSB0cnVlOwogICAgYnRuLnRleHRDb250ZW50ID0gJ+i/meS4qumhtemdouWKoOS4jeS6hic7CiAgfSBlbHNlIGlmIChpbmZvLmFkZGFibGUgJiYgIWluTGlzdCkgewogICAgYnRuLmRpc2FibGVkID0gZmFsc2U7CiAgICBidG4udGV4dENvbnRlbnQgPSAn5Yqg5YWl5q2M5Y2VJzsKICB9Cn0KCi8vIOWOu+aOieermeWGhei/vei4quWPguaVsO+8iHNwbV9pZF9mcm9t44CBdmRfc291cmNl44CBc2kg5LmL57G777yJ77yMeXQtZGxwIOino+aekOabtOeoswpjb25zdCBKVU5LX1BBUkFNUyA9IFsnc3BtX2lkX2Zyb20nLCAndmRfc291cmNlJywgJ2Zyb20nLCAnc2VpZCcsICdzaGFyZV9zb3VyY2UnLCAnc2hhcmVfbWVkaXVtJywKICAnc2hhcmVfcGxhdCcsICdzaGFyZV9zZXNzaW9uX2lkJywgJ3NoYXJlX3RhZycsICdzaGFyZV90aW1lcycsICdiYmlkJywgJ3RzJywgJ3RpbWVzdGFtcCcsCiAgJ3VuaXF1ZV9rJywgJ3NwbScsICdtc291cmNlJywgJ3BrZ19pZCcsICdzaScsICdmZWF0dXJlJywgJ3V0bV9zb3VyY2UnLCAndXRtX21lZGl1bScsCiAgJ3V0bV9jYW1wYWlnbicsICd3eGZpZCcsICd0cmFja2lkJywgJ3NoYXJlX3Rva2VuJywgJ2lzX3N0b3J5X2g1JywgJ2FwcF9pZCcsCiAgJ3NwbV9pZF9mcm9tX2xhc3QnLCAnc2hhcmVfZnJvbSddOwoKZnVuY3Rpb24gY2xlYW5VcmwodSkgewogIHRyeSB7CiAgICBjb25zdCB4ID0gbmV3IFVSTCh1KTsKICAgIEpVTktfUEFSQU1TLmZvckVhY2goayA9PiB4LnNlYXJjaFBhcmFtcy5kZWxldGUoaykpOwogICAgcmV0dXJuIHgudG9TdHJpbmcoKTsKICB9IGNhdGNoIChlKSB7CiAgICByZXR1cm4gdTsKICB9Cn0KCmZ1bmN0aW9uIHNpdGVPZih1cmwpIHsKICB0cnkgewogICAgY29uc3QgaG9zdCA9IG5ldyBVUkwodXJsKS5ob3N0bmFtZS5yZXBsYWNlKC9ed3d3XC4vLCAnJyk7CiAgICBmb3IgKGNvbnN0IFtyZSwgbmFtZV0gb2YgU0lURVMpIGlmIChyZS50ZXN0KHVybCkpIHJldHVybiBuYW1lOwogICAgcmV0dXJuIGhvc3Q7CiAgfSBjYXRjaCAoZSkgewogICAgcmV0dXJuICcnOwogIH0KfQoKZnVuY3Rpb24gbXNnKHRleHQsIGlzRXJyKSB7CiAgY29uc3QgZWwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbXNnJyk7CiAgZWwudGV4dENvbnRlbnQgPSB0ZXh0OwogIGVsLmNsYXNzTmFtZSA9IGlzRXJyID8gJ2VycicgOiAnJzsKfQoKLy8g5oqT5b2T5YmN6aG155qE55m75b2V5oCB77yaY29va2ll77yI5ZCrIEh0dHBPbmx577yJ44CBcmVmZXJlcuOAgVVB44CC5Y+q5Y+R57uZ5pys5py654yr77yM5a2Y6L+b5q2M5Y2V5L6b5Lul5ZCO5pKt5pS+55So44CCCmFzeW5jIGZ1bmN0aW9uIGdhdGhlckN0eCh0YWIpIHsKICBjb25zdCBjdHggPSB7IHJlZmVyZXI6IHRhYi51cmwsIHVhOiBuYXZpZ2F0b3IudXNlckFnZW50LCBjb29raWVzOiBbXSB9OwogIHRyeSB7CiAgICBjb25zdCBob3N0ID0gbmV3IFVSTCh0YWIudXJsKS5ob3N0bmFtZTsKICAgIGNvbnN0IHNlZW4gPSBuZXcgU2V0KCk7CiAgICBjb25zdCBwdXNoID0gKGFycikgPT4gewogICAgICBmb3IgKGNvbnN0IGMgb2YgKGFyciB8fCBbXSkpIHsKICAgICAgICBjb25zdCBrID0gYy5uYW1lICsgJ3wnICsgYy5kb21haW4gKyAnfCcgKyBjLnBhdGg7CiAgICAgICAgaWYgKHNlZW4uaGFzKGspKSBjb250aW51ZTsKICAgICAgICBzZWVuLmFkZChrKTsKICAgICAgICBjdHguY29va2llcy5wdXNoKHsKICAgICAgICAgIG5hbWU6IGMubmFtZSwgdmFsdWU6IGMudmFsdWUsIGRvbWFpbjogYy5kb21haW4sIHBhdGg6IGMucGF0aCwKICAgICAgICAgIGV4cGlyZXM6IGMuZXhwaXJhdGlvbkRhdGUgPyBNYXRoLnJvdW5kKGMuZXhwaXJhdGlvbkRhdGUpIDogMCwKICAgICAgICAgIHNlY3VyZTogISFjLnNlY3VyZSwgaHR0cE9ubHk6ICEhYy5odHRwT25seQogICAgICAgIH0pOwogICAgICB9CiAgICB9OwogICAgcHVzaChhd2FpdCBjaHJvbWUuY29va2llcy5nZXRBbGwoeyB1cmw6IHRhYi51cmwgfSkpOwogICAgdHJ5IHsgcHVzaChhd2FpdCBjaHJvbWUuY29va2llcy5nZXRBbGwoeyBkb21haW46IGhvc3QgfSkpOyB9IGNhdGNoIChlKSB7fQogIH0gY2F0Y2ggKGUpIHsKICAgIC8qIOayoee7meermeeCueadg+mZkOWwseWPquWPkSByZWZlcmVy77yM54yr54Wn5qC36IO96K+V552A6Kej5p6QICovCiAgfQogIHJldHVybiBjdHg7Cn0KCmFzeW5jIGZ1bmN0aW9uIGxvYWRUYXBlcygpIHsKICBjb25zdCBzZWwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGFwZScpOwogIGlmICghc2VsKSByZXR1cm47CiAgdHJ5IHsKICAgIGNvbnN0IHIgPSBhd2FpdCBmZXRjaChgJHtBUEl9L3RhcGVzYCwgeyBjYWNoZTogJ25vLXN0b3JlJyB9KTsKICAgIGNvbnN0IGQgPSBhd2FpdCByLmpzb24oKTsKICAgIGNvbnN0IHRhcGVzID0gKGQgJiYgZC50YXBlcykgfHwgW107CiAgICBjb25zdCBrZWVwID0gc2VsLnZhbHVlIHx8IChhd2FpdCBjaHJvbWUuc3RvcmFnZS5sb2NhbC5nZXQoJ3RhcGUnKSkudGFwZSB8fCAnJzsKICAgIHNlbC5pbm5lckhUTUwgPSAnJzsKICAgIGNvbnN0IHplcm8gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdvcHRpb24nKTsKICAgIHplcm8udmFsdWUgPSAnJzsKICAgIHplcm8udGV4dENvbnRlbnQgPSAn77yI5pyq5ZG95ZCN56OB5bimIMK3IOiHquWKqO+8iSc7CiAgICBzZWwuYXBwZW5kQ2hpbGQoemVybyk7CiAgICB0YXBlcy5mb3JFYWNoKCh0KSA9PiB7CiAgICAgIGNvbnN0IG8gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdvcHRpb24nKTsKICAgICAgby52YWx1ZSA9IHQuaWQ7CiAgICAgIG8udGV4dENvbnRlbnQgPSBgJHt0Lm5hbWV977yIJHt0LmNvdW50fe+8iWA7CiAgICAgIHNlbC5hcHBlbmRDaGlsZChvKTsKICAgIH0pOwogICAgaWYgKGtlZXAgJiYgWy4uLnNlbC5vcHRpb25zXS5zb21lKChvKSA9PiBvLnZhbHVlID09PSBrZWVwKSkgc2VsLnZhbHVlID0ga2VlcDsKICAgIHNlbC5vbmNoYW5nZSA9ICgpID0+IGNocm9tZS5zdG9yYWdlLmxvY2FsLnNldCh7IHRhcGU6IHNlbC52YWx1ZSB9KTsKICB9IGNhdGNoIChlKSB7IC8qIOeMq+ayoeW8gOWwseS/neaMgem7mOiupCAqLyB9Cn0KCmFzeW5jIGZ1bmN0aW9uIGluaXQoKSB7CiAgbG9hZFRhcGVzKCk7CiAgY29uc3QgW3RhYl0gPSBhd2FpdCBjaHJvbWUudGFicy5xdWVyeSh7IGFjdGl2ZTogdHJ1ZSwgY3VycmVudFdpbmRvdzogdHJ1ZSB9KTsKICBjdXJyZW50ID0gdGFiOwogIHRhYi51cmwgPSBjbGVhblVybCh0YWIudXJsIHx8ICcnKTsKICBjb25zdCB0aXRsZSA9IHRhYi50aXRsZSB8fCB0YWIudXJsIHx8ICcnOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0aXRsZScpLnRleHRDb250ZW50ID0gdGl0bGU7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NpdGUnKS50ZXh0Q29udGVudCA9IHNpdGVPZih0YWIudXJsIHx8ICcnKTsKICBzaG93S2luZChxdWlja0tpbmQodGFiLnVybCB8fCAnJyksICd3YWl0Jyk7ICAgICAvLyDlhYjnu5nkuKrmnKzlnLDliKTmlq3vvIzliKvorqnlvLnnqpfnqbrnnYAKICB0cnkgewogICAgY29uc3QgciA9IGF3YWl0IGZldGNoKGAke0FQSX0vbGlzdGAsIHsgY2FjaGU6ICduby1zdG9yZScgfSk7CiAgICBjb25zdCBsaXN0ID0gYXdhaXQgci5qc29uKCk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RhdHVzJykudGV4dENvbnRlbnQgPSAn5bey6L+e5o6lJzsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzdGF0dXMnKS5jbGFzc0xpc3QuYWRkKCdvbicpOwogICAgaW5MaXN0ID0gbGlzdC5zb21lKHggPT4geC51cmwgPT09IHRhYi51cmwpOwogICAgaWYgKGluTGlzdCkgewogICAgICBjb25zdCBidG4gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYWRkJyk7CiAgICAgIGJ0bi5kaXNhYmxlZCA9IHRydWU7CiAgICAgIGJ0bi50ZXh0Q29udGVudCA9ICflt7LlnKjmrYzljZXph4wnOwogICAgICBtc2coJ+WPr+S7peebtOaOpeWcqOeMq+mCo+mHjOeCueW8gOWQrCcpOwogICAgfQogIH0gY2F0Y2ggKGUpIHsKICAgIG1zZygn54yr54yr5rKh5ZCv5Yqo77yM5oiW5pys5Zyw56uv5Y+jIDg3NjUg5rKh6YCaJywgdHJ1ZSk7CiAgICByZXR1cm47CiAgfQogIC8vIOeMq+WcqOe6v++8muaLv+Wug+eahOadg+WogeWIpOaWre+8iOermeeCueWQjSAvIOexu+WeiyAvIOiDveS4jeiDveWKoO+8iQogIHRyeSB7CiAgICBjb25zdCByID0gYXdhaXQgZmV0Y2goYCR7QVBJfS9jbGFzc2lmeWAsIHsKICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAogICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IHVybDogdGFiLnVybCB9KQogICAgfSk7CiAgICBjb25zdCBpbmZvID0gYXdhaXQgci5qc29uKCk7CiAgICBpZiAoaW5mbyAmJiBpbmZvLmxhYmVsKSB7CiAgICAgIGlmIChpbmZvLnNpdGUpIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzaXRlJykudGV4dENvbnRlbnQgPSBpbmZvLnNpdGU7CiAgICAgIGNvbnN0IG1lcmdlZCA9IE9iamVjdC5hc3NpZ24ocXVpY2tLaW5kKHRhYi51cmwgfHwgJycpLCBpbmZvKTsKICAgICAgc2hvd0tpbmQobWVyZ2VkLCBpbkxpc3QgPyAnd2FpdCcgOiAoaW5mby5hZGRhYmxlID8gJ29rJyA6ICdubycpKTsKICAgICAgaWYgKGluTGlzdCkgeyBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYWRkJykudGV4dENvbnRlbnQgPSAn5bey5Zyo5q2M5Y2V6YeMJzsgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2FkZCcpLmRpc2FibGVkID0gdHJ1ZTsgfQogICAgICBtc2coaW5mby5hZGRhYmxlID8gJycgOiAn6L+Z5Liq6aG16Z2i5Yqg5LiN5LqG77yaJyArIGluZm8uaGludCwgIWluZm8uYWRkYWJsZSk7CiAgICB9CiAgfSBjYXRjaCAoZSkgewogICAgLyog5ou/5LiN5Yiw5bCx55So5pys5Zyw57KX5Yik77yM5oyJ6ZKu54Wn5pen6IO954K5ICovCiAgfQp9Cgpkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYWRkJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBhc3luYyAoZXYpID0+IHsKICBpZiAoIWN1cnJlbnQgfHwgaW5MaXN0KSByZXR1cm47CiAgY29uc3QgYnRuID0gZXYuY3VycmVudFRhcmdldDsKICBidG4uZGlzYWJsZWQgPSB0cnVlOwogIGNvbnN0IG9sZCA9IGJ0bi50ZXh0Q29udGVudDsKICBidG4udGV4dENvbnRlbnQgPSAn5qOA5rWL6IO95LiN6IO95pKt5pS+4oCmJzsKICBtc2coJ+ato+WcqOivleino+aekOi/meS4qumTvuaOpe+8jOWPr+iDveimgeWHoOenku+8iOS8muW4puS4iuW9k+WJjeeZu+W9leaAge+8iScpOwogIHRyeSB7CiAgICBjb25zdCBjdHggPSBhd2FpdCBnYXRoZXJDdHgoY3VycmVudCk7CiAgICBjb25zdCB0YXBlU2VsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3RhcGUnKTsKICAgIGNvbnN0IHIgPSBhd2FpdCBmZXRjaChgJHtBUEl9L2FkZGAsIHsKICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAogICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IHVybDogY3VycmVudC51cmwsIHRpdGxlOiBjdXJyZW50LnRpdGxlIHx8IGN1cnJlbnQudXJsLCBjdHgsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdGFwZTogKHRhcGVTZWwgJiYgdGFwZVNlbC52YWx1ZSkgfHwgJycgfSkKICAgIH0pOwogICAgY29uc3QgZGF0YSA9IGF3YWl0IHIuanNvbigpLmNhdGNoKCgpID0+ICh7fSkpOwogICAgaWYgKHIub2sgJiYgZGF0YS5vayAhPT0gZmFsc2UpIHsKICAgICAgY29uc3QgbiA9IChjdHguY29va2llcyB8fCBbXSkubGVuZ3RoOwogICAgICBtc2cobiA/IGDlt7LliqDlhaXmrYzljZXvvIzov57lkIwgJHtufSDmnaHnmbvlvZUgY29va2llIOS4gOi1t+WtmOWlveS6hmAgOiAn5bey5Yqg5YWl5q2M5Y2V77yM54yr6YKj6L655Lya5o+Q56S65LiA5LiLJyk7CiAgICAgIGJ0bi50ZXh0Q29udGVudCA9ICflt7LlnKjmrYzljZXph4wnOwogICAgICBpbkxpc3QgPSB0cnVlOwogICAgfSBlbHNlIHsKICAgICAgYnRuLmRpc2FibGVkID0gZmFsc2U7CiAgICAgIGJ0bi50ZXh0Q29udGVudCA9IG9sZDsKICAgICAgbXNnKCfmkq3kuI3kuobvvIzmsqHliqDov5vmrYzljZXvvJonICsgKGRhdGEuZXJyb3IgfHwgJ+WPluS4jeWIsOaSreaUvua1gScpLCB0cnVlKTsKICAgIH0KICB9IGNhdGNoIChlKSB7CiAgICBidG4uZGlzYWJsZWQgPSBmYWxzZTsKICAgIGJ0bi50ZXh0Q29udGVudCA9IG9sZDsKICAgIG1zZygn54yr54yr5rKh5ZCv5Yqo77yM5oiW5pys5Zyw56uv5Y+jIDg3NjUg5rKh6YCaJywgdHJ1ZSk7CiAgfQp9KTsKCmluaXQoKTsKCi8vIC0tLS0tLS0tLS0tLS0tLS0g5b2V5Yi25pys56uZ54K5IOKGkiDnlLHnjKvnlJ/miJDkuIDkuKrjgIznq5nngrnmj5Lku7bjgI0gLS0tLS0tLS0tLS0tLS0tLQovLyDlvZXliLbkuI3lnKjlvLnnqpfph4zlgZrvvJphY3Rpb24g5by556qX5Y+q6KaB5aSx54Sm5bCx6KKr6ZSA5q+B77yM55So5oi35Zue6aG16Z2i54K55pKt5pS+55qE556s6Ze0Ci8vIOW9leWItueKtuaAgeacuui/nuWQjOWumuaXtuWZqOS4gOi1t+ayoeS6hu+8jOi/meaYr+S5i+WJjSLngrnmkq3mlL7lvZXliLbnqpflsLHlhbPmjoki55qE5qC55Zug44CCCi8vIOi/memHjOWPquWBmuS4pOS7tuS6i++8mueUs+ivt+OAjOafpeeci+e9kemhteivt+axguOAjeadg+mZkO+8jOeEtuWQjueUqOeLrOeri+Wwj+eql+aJk+W8gCByZWNvcmRlci5odG1s44CCCmZ1bmN0aW9uIHJlY01zZyh0ZXh0LCBpc0VycikgewogIGNvbnN0IGVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3JlY21zZycpOwogIGVsLnRleHRDb250ZW50ID0gdGV4dDsKICBlbC5jbGFzc05hbWUgPSBpc0VyciA/ICdlcnInIDogJyc7Cn0KCmNvbnN0IFJFQ19JRExFX1RFWFQgPSAn5b2V5Yi25pys56uZ54K577yI6Ieq5Yqo55Sf5oiQ5o+S5Lu277yJJzsKCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyZWMnKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGFzeW5jIChldikgPT4gewogIGNvbnN0IGJ0biA9IGV2LmN1cnJlbnRUYXJnZXQ7CiAgaWYgKCFjdXJyZW50IHx8ICEvXmh0dHBzPzovaS50ZXN0KGN1cnJlbnQudXJsIHx8ICcnKSkgewogICAgcmVjTXNnKCfov5nkuKrpobXpnaLkuI3mmK/mma7pgJrnvZHpobXvvIzmsqHms5XlvZUnLCB0cnVlKTsKICAgIHJldHVybjsKICB9CiAgYnRuLmRpc2FibGVkID0gdHJ1ZTsKICBidG4udGV4dENvbnRlbnQgPSAn5q2j5Zyo5byA5b2V5Yi256qX4oCmJzsKICBsZXQgZ3JhbnRlZCA9IGZhbHNlOwogIHRyeSB7CiAgICBncmFudGVkID0gYXdhaXQgY2hyb21lLnBlcm1pc3Npb25zLnJlcXVlc3QoeyBvcmlnaW5zOiBbJ2h0dHA6Ly8qLyonLCAnaHR0cHM6Ly8qLyonXSB9KTsKICB9IGNhdGNoIChlKSB7IGdyYW50ZWQgPSBmYWxzZTsgfQogIGlmICghZ3JhbnRlZCkgewogICAgcmVjTXNnKCfpnIDopoHjgIzmn6XnnIvnvZHpobXor7fmsYLjgI3mnYPpmZDmiY3og73nnIvliLDop4bpopHmtYHlnLDlnYDvvIzngrnkuoblj5bmtojlsLHlvZXkuI3kuoYnLCB0cnVlKTsKICAgIGJ0bi5kaXNhYmxlZCA9IGZhbHNlOwogICAgYnRuLnRleHRDb250ZW50ID0gUkVDX0lETEVfVEVYVDsKICAgIHJldHVybjsKICB9CiAgdHJ5IHsKICAgIGF3YWl0IGNocm9tZS5ydW50aW1lLnNlbmRNZXNzYWdlKHsKICAgICAgdHlwZTogJ3JlYy1vcGVuJywKICAgICAgdGFiSWQ6IGN1cnJlbnQuaWQsCiAgICAgIHBhZ2VVcmw6IGN1cnJlbnQudXJsLAogICAgICB0aXRsZTogY3VycmVudC50aXRsZSB8fCAnJwogICAgfSk7CiAgICB3aW5kb3cuY2xvc2UoKTsgICAgICAgICAgLy8g5b2V5Yi256qX5bey57uP5o6l5LiK5LqG77yM5by556qX5Y+v5Lul6YCA5Zy6CiAgfSBjYXRjaCAoZSkgewogICAgcmVjTXNnKCfmiZPkuI3lvIDlvZXliLbnqpfvvIzph43lvIDov5nkuKrlvLnnqpflho3or5XkuIDmrKEnLCB0cnVlKTsKICAgIGJ0bi5kaXNhYmxlZCA9IGZhbHNlOwogICAgYnRuLnRleHRDb250ZW50ID0gUkVDX0lETEVfVEVYVDsKICB9Cn0pOwoKLy8gLS0tLS0tLS0tLS0tLS0tLSDmjqLmtYvmnKzpobXliafpm4bvvJrkuIDmrKHmiormlbTpg6jliafnmoTpk77mjqXmipPmiJDliJfooaggLS0tLS0tLS0tLS0tLS0tLQovLyDmnInkupvnq5nkuIDpm4bkuIDpm4bmjpLkuIvmnaXvvIjnlLXop4bliafjgIHnlarliafjgIHkuJPovpEgTVbvvInvvIzov5npobXkuIrlsLHmnInlhajpg6jliafpm4bpk77mjqXjgIIKLy8g6L+Z6YeM5oqKIERPTSDph4znmoQgPGE+IOWFqOaUtuS4iuadpeS6pOe7meeMq+W9kuexu++8jOeMq+WGjeW8gOS4gOS4quaMkemAieeql+iuqeS9oOS4gOasoeWKoOWujOOAggpjb25zdCBQUk9CRV9JRExFX1RFWFQgPSAn5o6i5rWL5pys6aG15Ymn6ZuG77yI5pW06YOo5LiA5qyh5Yqg77yJJzsKCmFzeW5jIGZ1bmN0aW9uIGNvbGxlY3RQYWdlTGlua3ModGFiSWQpIHsKICAvLyDogIHniYjmnKzmianlsZXmuIXljZXph4zmsqHmnIkgc2NyaXB0aW5nIOadg+mZkO+8jOi/meaXtuWwseWIq+ehrOadpeKAlOKAlOS6pOe7meeMq+eUqOa1j+iniOWZqOa4suafk+aKk+mhtemdogogIGlmICghY2hyb21lLnNjcmlwdGluZyB8fCAhY2hyb21lLnNjcmlwdGluZy5leGVjdXRlU2NyaXB0KSByZXR1cm4gW107CiAgY29uc3QgZ3JhYiA9ICgpID0+IEFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnYVtocmVmXScpKS5tYXAoCiAgICAoYSkgPT4gKHsKICAgICAgaHJlZjogYS5ocmVmLAogICAgICB0ZXh0OiAoYS50ZXh0Q29udGVudCB8fCAnJykucmVwbGFjZSgvXHMrL2csICcgJykudHJpbSgpLnNsaWNlKDAsIDgwKQogICAgfSkKICApOwogIHRyeSB7CiAgICBjb25zdCBbcmVzXSA9IGF3YWl0IGNocm9tZS5zY3JpcHRpbmcuZXhlY3V0ZVNjcmlwdCh7IHRhcmdldDogeyB0YWJJZCB9LCBmdW5jOiBncmFiIH0pOwogICAgcmV0dXJuIChyZXMgJiYgcmVzLnJlc3VsdCkgfHwgW107CiAgfSBjYXRjaCAoZSkgewogICAgLy8gcG9wdXAg55qEIGFjdGl2ZVRhYiDkuI3lpJ/ml7bvvIznlLPor7fkuIDmrKHjgIzor7vlj5bnvZHpobXlhoXlrrnjgI3lho3or5UKICAgIGxldCBncmFudGVkID0gZmFsc2U7CiAgICB0cnkgewogICAgICBncmFudGVkID0gYXdhaXQgY2hyb21lLnBlcm1pc3Npb25zLnJlcXVlc3QoeyBvcmlnaW5zOiBbJ2h0dHA6Ly8qLyonLCAnaHR0cHM6Ly8qLyonXSB9KTsKICAgIH0gY2F0Y2ggKGUyKSB7IGdyYW50ZWQgPSBmYWxzZTsgfQogICAgaWYgKCFncmFudGVkKSByZXR1cm4gW107ICAgICAgICAgICAgICAgICAvLyDmi7/kuI3liLDlsLHpgIDlm57lkI7nq6/muLLmn5PvvIzliKvmiormlbTmnaHot6/loLXmrbsKICAgIHRyeSB7CiAgICAgIGNvbnN0IFtyZXNdID0gYXdhaXQgY2hyb21lLnNjcmlwdGluZy5leGVjdXRlU2NyaXB0KHsgdGFyZ2V0OiB7IHRhYklkIH0sIGZ1bmM6IGdyYWIgfSk7CiAgICAgIHJldHVybiAocmVzICYmIHJlcy5yZXN1bHQpIHx8IFtdOwogICAgfSBjYXRjaCAoZTMpIHsgcmV0dXJuIFtdOyB9CiAgfQp9Cgpkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJvYmUnKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGFzeW5jIChldikgPT4gewogIGNvbnN0IGJ0biA9IGV2LmN1cnJlbnRUYXJnZXQ7CiAgaWYgKCFjdXJyZW50IHx8ICEvXmh0dHBzPzovaS50ZXN0KGN1cnJlbnQudXJsIHx8ICcnKSkgewogICAgcmVjTXNnKCfov5nkuKrpobXpnaLkuI3mmK/mma7pgJrnvZHpobXvvIzmsqHms5XmjqLmtYsnLCB0cnVlKTsKICAgIHJldHVybjsKICB9CiAgYnRuLmRpc2FibGVkID0gdHJ1ZTsKICBidG4udGV4dENvbnRlbnQgPSAn5q2j5Zyo5omr5pys6aG16ZO+5o6l4oCmJzsKICBsZXQgbGlua3MgPSBbXTsKICB0cnkgewogICAgbGlua3MgPSBhd2FpdCBjb2xsZWN0UGFnZUxpbmtzKGN1cnJlbnQuaWQpOwogIH0gY2F0Y2ggKGUpIHsKICAgIHJlY01zZygn5omr6aG16Z2i5aSx6LSl77yaJyArIChlLm1lc3NhZ2UgfHwgZSksIHRydWUpOwogICAgYnRuLmRpc2FibGVkID0gZmFsc2U7CiAgICBidG4udGV4dENvbnRlbnQgPSBQUk9CRV9JRExFX1RFWFQ7CiAgICByZXR1cm47CiAgfQogIGJ0bi50ZXh0Q29udGVudCA9IGxpbmtzLmxlbmd0aAogICAgPyBg5omr5YiwICR7bGlua3MubGVuZ3RofSDmnaHvvIzmraPlnKjlvZLnsbvigKZgCiAgICA6ICfpobXpnaLph4zmipPkuI3liLDpk77mjqXvvIzmlLnnlKjmtY/op4jlmajmuLLmn5PvvIjopoHljYHlh6Dnp5LvvInigKYnOwogIHRyeSB7CiAgICBjb25zdCByID0gYXdhaXQgZmV0Y2goYCR7QVBJfS9wcm9iZV9saW5rc2AsIHsKICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAogICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IHVybDogY3VycmVudC51cmwsIGxpbmtzIH0pCiAgICB9KTsKICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByLmpzb24oKS5jYXRjaCgoKSA9PiAoe30pKTsKICAgIGlmICghZGF0YSB8fCAhZGF0YS5mb3VuZCkgewogICAgICByZWNNc2coKGRhdGEgJiYgZGF0YS5ub3RlKSB8fCAn6L+Z5Liq6aG16Z2i6YeM5rKh5om+5Yiw5oiQ57uE55qE5Ymn6ZuG6ZO+5o6lJywgdHJ1ZSk7CiAgICAgIGJ0bi5kaXNhYmxlZCA9IGZhbHNlOwogICAgICBidG4udGV4dENvbnRlbnQgPSBQUk9CRV9JRExFX1RFWFQ7CiAgICAgIHJldHVybjsKICAgIH0KICAgIGF3YWl0IGNocm9tZS5zdG9yYWdlLnNlc3Npb24uc2V0KHsKICAgICAgcHJvYmVfcmVzdWx0OiB7CiAgICAgICAgcGFnZVVybDogY3VycmVudC51cmwsCiAgICAgICAgcGFnZVRpdGxlOiBjdXJyZW50LnRpdGxlIHx8ICcnLAogICAgICAgIHNpdGU6IHNpdGVPZihjdXJyZW50LnVybCksCiAgICAgICAgc2VyaWVzOiBkYXRhLnNlcmllcywKICAgICAgICBub3RlOiBkYXRhLm5vdGUgfHwgJycKICAgICAgfQogICAgfSk7CiAgICBhd2FpdCBjaHJvbWUucnVudGltZS5zZW5kTWVzc2FnZSh7IHR5cGU6ICdwaWNrLW9wZW4nIH0pOwogICAgd2luZG93LmNsb3NlKCk7CiAgfSBjYXRjaCAoZSkgewogICAgcmVjTXNnKCfnjKvnjKvmsqHlkK/liqjvvIzmiJbmnKzlnLDnq6/lj6MgODc2NSDmsqHpgJonLCB0cnVlKTsKICAgIGJ0bi5kaXNhYmxlZCA9IGZhbHNlOwogICAgYnRuLnRleHRDb250ZW50ID0gUFJPQkVfSURMRV9URVhUOwogIH0KfSk7Cg==
+// 弹窗：显示当前页面信息 + 一键加入猫猫歌单（Chrome / Edge 通用）
+const API = 'http://127.0.0.1:8765';
+const SITES = [
+  [/bilibili\.com/i, '哔哩哔哩'],
+  [/youtube\.com|youtu\.be/i, 'YouTube'],
+  [/music\.163\.com/i, '网易云音乐'],
+  [/y\.qq\.com/i, 'QQ 音乐'],
+  [/douyin\.com/i, '抖音'],
+  [/kuaishou\.com/i, '快手'],
+  [/ixigua\.com/i, '西瓜视频'],
+  [/music\.apple\.com/i, 'Apple Music'],
+  [/vimeo\.com/i, 'Vimeo'],
+  [/weibo\.com/i, '微博'],
+  [/xiaohongshu\.com/i, '小红书']
+];
+
+let current = null;
+let inList = false;
+let kindInfo = null;   // 后端 /classify 的结论
+
+// 本地先粗判一次（没连上猫时也能给个提示）
+function quickKind(u) {
+  const low = (u || '').toLowerCase();
+  if (!/^https?:/.test(low)) return { label: '不是网页链接', addable: false, hint: '只能在视频/音乐网页上用这个插件' };
+  if (low.includes('/live/') || low.includes('live.bilibili')) return { label: '直播页', addable: false, hint: '直播流没法按首播放' };
+  if (low.includes('modal_id=') || low.includes('/video/') || low.includes('watch?v=') || low.includes('/note/'))
+    return { label: '单条视频/音频', addable: true, hint: '可以加，猫会先试着解析' };
+  if (low.includes('/search') || low.includes('/results')) return { label: '搜索/发现页', addable: false, hint: '这是列表页，不是某一条内容' };
+  if (low.includes('/user/') || low.includes('/@') || low.includes('/space/')) return { label: '用户主页', addable: false, hint: '主页里有很多条，请点开具体某一集再加' };
+  if (low.includes('/playlist') || low.includes('list=')) return { label: '播放列表/合集', addable: true, hint: '会把第一条加进来' };
+  return { label: '待判定', addable: true, hint: '猫会先解析一次再决定' };
+}
+
+function showKind(info, state) {
+  const chip = document.getElementById('chip');
+  const hint = document.getElementById('hint');
+  chip.textContent = info.label || '未知类型';
+  chip.className = 'chip ' + (state || (info.addable ? 'ok' : 'no'));
+  hint.textContent = info.hint || '';
+  kindInfo = info;
+  const btn = document.getElementById('add');
+  if (!info.addable && !inList) {
+    btn.disabled = true;
+    btn.textContent = '这个页面加不了';
+  } else if (info.addable && !inList) {
+    btn.disabled = false;
+    btn.textContent = '加入歌单';
+  }
+}
+
+// 去掉站内追踪参数（spm_id_from、vd_source、si 之类），yt-dlp 解析更稳
+const JUNK_PARAMS = ['spm_id_from', 'vd_source', 'from', 'seid', 'share_source', 'share_medium',
+  'share_plat', 'share_session_id', 'share_tag', 'share_times', 'bbid', 'ts', 'timestamp',
+  'unique_k', 'spm', 'msource', 'pkg_id', 'si', 'feature', 'utm_source', 'utm_medium',
+  'utm_campaign', 'wxfid', 'trackid', 'share_token', 'is_story_h5', 'app_id',
+  'spm_id_from_last', 'share_from'];
+
+function cleanUrl(u) {
+  try {
+    const x = new URL(u);
+    JUNK_PARAMS.forEach(k => x.searchParams.delete(k));
+    return x.toString();
+  } catch (e) {
+    return u;
+  }
+}
+
+function siteOf(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    for (const [re, name] of SITES) if (re.test(url)) return name;
+    return host;
+  } catch (e) {
+    return '';
+  }
+}
+
+function msg(text, isErr) {
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.className = isErr ? 'err' : '';
+}
+
+// 抓当前页的登录态：cookie（含 HttpOnly）、referer、UA。只发给本机猫，存进歌单供以后播放用。
+async function gatherCtx(tab) {
+  const ctx = { referer: tab.url, ua: navigator.userAgent, cookies: [] };
+  try {
+    const host = new URL(tab.url).hostname;
+    const seen = new Set();
+    const push = (arr) => {
+      for (const c of (arr || [])) {
+        const k = c.name + '|' + c.domain + '|' + c.path;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        ctx.cookies.push({
+          name: c.name, value: c.value, domain: c.domain, path: c.path,
+          expires: c.expirationDate ? Math.round(c.expirationDate) : 0,
+          secure: !!c.secure, httpOnly: !!c.httpOnly
+        });
+      }
+    };
+    push(await chrome.cookies.getAll({ url: tab.url }));
+    try { push(await chrome.cookies.getAll({ domain: host })); } catch (e) {}
+  } catch (e) {
+    /* 没给站点权限就只发 referer，猫照样能试着解析 */
+  }
+  return ctx;
+}
+
+async function loadTapes() {
+  const sel = document.getElementById('tape');
+  if (!sel) return;
+  try {
+    const r = await fetch(`${API}/tapes`, { cache: 'no-store' });
+    const d = await r.json();
+    const tapes = (d && d.tapes) || [];
+    const keep = sel.value || (await chrome.storage.local.get('tape')).tape || '';
+    sel.innerHTML = '';
+    const zero = document.createElement('option');
+    zero.value = '';
+    zero.textContent = '（未命名磁带 · 自动）';
+    sel.appendChild(zero);
+    tapes.forEach((t) => {
+      const o = document.createElement('option');
+      o.value = t.id;
+      o.textContent = `${t.name}（${t.count}）`;
+      sel.appendChild(o);
+    });
+    if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    sel.onchange = () => chrome.storage.local.set({ tape: sel.value });
+  } catch (e) { /* 猫没开就保持默认 */ }
+}
+
+async function init() {
+  loadTapes();
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  current = tab;
+  tab.url = cleanUrl(tab.url || '');
+  const title = tab.title || tab.url || '';
+  document.getElementById('title').textContent = title;
+  document.getElementById('site').textContent = siteOf(tab.url || '');
+  showKind(quickKind(tab.url || ''), 'wait');     // 先给个本地判断，别让弹窗空着
+  try {
+    const r = await fetch(`${API}/list`, { cache: 'no-store' });
+    const list = await r.json();
+    document.getElementById('status').textContent = '已连接';
+    document.getElementById('status').classList.add('on');
+    inList = list.some(x => x.url === tab.url);
+    if (inList) {
+      const btn = document.getElementById('add');
+      btn.disabled = true;
+      btn.textContent = '已在歌单里';
+      msg('可以直接在猫那里点开听');
+    }
+  } catch (e) {
+    msg('猫猫没启动，或本地端口 8765 没通', true);
+    return;
+  }
+  // 猫在线：拿它的权威判断（站点名 / 类型 / 能不能加）
+  try {
+    const r = await fetch(`${API}/classify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: tab.url })
+    });
+    const info = await r.json();
+    if (info && info.label) {
+      if (info.site) document.getElementById('site').textContent = info.site;
+      const merged = Object.assign(quickKind(tab.url || ''), info);
+      showKind(merged, inList ? 'wait' : (info.addable ? 'ok' : 'no'));
+      if (inList) { document.getElementById('add').textContent = '已在歌单里'; document.getElementById('add').disabled = true; }
+      msg(info.addable ? '' : '这个页面加不了：' + info.hint, !info.addable);
+    }
+  } catch (e) {
+    /* 拿不到就用本地粗判，按钮照旧能点 */
+  }
+}
+
+document.getElementById('add').addEventListener('click', async (ev) => {
+  if (!current || inList) return;
+  const btn = ev.currentTarget;
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '检测能不能播放…';
+  msg('正在试解析这个链接，可能要几秒（会带上当前登录态）');
+  try {
+    const ctx = await gatherCtx(current);
+    const tapeSel = document.getElementById('tape');
+    const r = await fetch(`${API}/add`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: current.url, title: current.title || current.url, ctx,
+                             tape: (tapeSel && tapeSel.value) || '' })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.ok !== false) {
+      const n = (ctx.cookies || []).length;
+      msg(n ? `已加入歌单，连同 ${n} 条登录 cookie 一起存好了` : '已加入歌单，猫那边会提示一下');
+      btn.textContent = '已在歌单里';
+      inList = true;
+    } else {
+      btn.disabled = false;
+      btn.textContent = old;
+      msg('播不了，没加进歌单：' + (data.error || '取不到播放流'), true);
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = old;
+    msg('猫猫没启动，或本地端口 8765 没通', true);
+  }
+});
+
+init();
+
+// ---------------- 录制本站点 → 由猫生成一个「站点插件」 ----------------
+// 录制不在弹窗里做：action 弹窗只要失焦就被销毁，用户回页面点播放的瞬间
+// 录制状态机连同定时器一起没了，这是之前"点播放录制窗就关掉"的根因。
+// 这里只做两件事：申请「查看网页请求」权限，然后用独立小窗打开 recorder.html。
+function recMsg(text, isErr) {
+  const el = document.getElementById('recmsg');
+  el.textContent = text;
+  el.className = isErr ? 'err' : '';
+}
+
+const REC_IDLE_TEXT = '录制本站点（自动生成插件）';
+
+document.getElementById('rec').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget;
+  if (!current || !/^https?:/i.test(current.url || '')) {
+    recMsg('这个页面不是普通网页，没法录', true);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = '正在开录制窗…';
+  let granted = false;
+  try {
+    granted = await chrome.permissions.request({ origins: ['http://*/*', 'https://*/*'] });
+  } catch (e) { granted = false; }
+  if (!granted) {
+    recMsg('需要「查看网页请求」权限才能看到视频流地址，点了取消就录不了', true);
+    btn.disabled = false;
+    btn.textContent = REC_IDLE_TEXT;
+    return;
+  }
+  try {
+    await chrome.runtime.sendMessage({
+      type: 'rec-open',
+      tabId: current.id,
+      pageUrl: current.url,
+      title: current.title || ''
+    });
+    window.close();          // 录制窗已经接上了，弹窗可以退场
+  } catch (e) {
+    recMsg('打不开录制窗，重开这个弹窗再试一次', true);
+    btn.disabled = false;
+    btn.textContent = REC_IDLE_TEXT;
+  }
+});
+
+// ---------------- 探测本页剧集：一次把整部剧的链接抓成列表 ----------------
+// 有些站一集一集排下来（电视剧、番剧、专辑 MV），这页上就有全部剧集链接。
+// 这里把 DOM 里的 <a> 全收上来交给猫归类，猫再开一个挑选窗让你一次加完。
+const PROBE_IDLE_TEXT = '探测本页剧集（整部一次加）';
+
+async function collectPageLinks(tabId) {
+  // 老版本扩展清单里没有 scripting 权限，这时就别硬来——交给猫用浏览器渲染抓页面
+  if (!chrome.scripting || !chrome.scripting.executeScript) return [];
+  const grab = () => Array.from(document.querySelectorAll('a[href]')).map(
+    (a) => ({
+      href: a.href,
+      text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+    })
+  );
+  try {
+    const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: grab });
+    return (res && res.result) || [];
+  } catch (e) {
+    // popup 的 activeTab 不够时，申请一次「读取网页内容」再试
+    let granted = false;
+    try {
+      granted = await chrome.permissions.request({ origins: ['http://*/*', 'https://*/*'] });
+    } catch (e2) { granted = false; }
+    if (!granted) return [];                 // 拿不到就退回后端渲染，别把整条路堵死
+    try {
+      const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: grab });
+      return (res && res.result) || [];
+    } catch (e3) { return []; }
+  }
+}
+
+document.getElementById('probe').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget;
+  if (!current || !/^https?:/i.test(current.url || '')) {
+    recMsg('这个页面不是普通网页，没法探测', true);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = '正在扫本页链接…';
+  let links = [];
+  try {
+    links = await collectPageLinks(current.id);
+  } catch (e) {
+    recMsg('扫页面失败：' + (e.message || e), true);
+    btn.disabled = false;
+    btn.textContent = PROBE_IDLE_TEXT;
+    return;
+  }
+  btn.textContent = links.length
+    ? `扫到 ${links.length} 条，正在归类…`
+    : '页面里抓不到链接，改用浏览器渲染（要十几秒）…';
+  try {
+    const r = await fetch(`${API}/probe_links`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: current.url, links })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!data || !data.found) {
+      recMsg((data && data.note) || '这个页面里没找到成组的剧集链接', true);
+      btn.disabled = false;
+      btn.textContent = PROBE_IDLE_TEXT;
+      return;
+    }
+    await chrome.storage.session.set({
+      probe_result: {
+        pageUrl: current.url,
+        pageTitle: current.title || '',
+        site: siteOf(current.url),
+        series: data.series,
+        note: data.note || ''
+      }
+    });
+    await chrome.runtime.sendMessage({ type: 'pick-open' });
+    window.close();
+  } catch (e) {
+    recMsg('猫猫没启动，或本地端口 8765 没通', true);
+    btn.disabled = false;
+    btn.textContent = PROBE_IDLE_TEXT;
+  }
+});

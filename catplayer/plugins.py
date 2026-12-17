@@ -1,1 +1,541 @@
-IiIi5o+S5Lu25omr5o+P44CB5o6S5bqP44CB5omn6KGM44CCCgrmj5Lku7blsLHmmK/kuIDkuKogLnB5IOaWh+S7tu+8iOS5n+WPr+S7peaYr+S4gOS4quebruW9leW4piBfX2luaXRfXy5wee+8ie+8jOmHjOmdouaYr+aooeWdl+e6p+W4uOmHjyArIOS4ieS4quWHveaVsO+8mgoKICAgIE5BTUUgICAgPSAn5p+Q5p+Q6KeG6aKRJyAgICAgICAgICAg5pi+56S65ZCNCiAgICBTSVRFUyAgID0gWydleGFtcGxlLmNvbSddICAgICDnq5nngrnliJfooajvvIjnlYzpnaLlsZXnpLrjgIHlnLDlnYDlvZLnsbvnlKjvvIkKICAgIEFQSSAgICAgPSAxICAgICAgICAgICAgICAgICAgIOaOpeWPo+eJiOacrAogICAgT1JERVIgICA9IDUwICAgICAgICAgICAgICAgICAg6LaK5bCP6LaK5YWI77yM5YaF572u56uZ54K5IDEwfjMw77yMeXQtZGxwIDEwMO+8jOW9leWItiAyMDAKICAgIEVYQ0xVU0lWRSA9IEZhbHNlICAgICAgICAgICAgIFRydWUg6KGo56S66L+Z5Liq56uZ5Y+q6LWw5pys5o+S5Lu277yM5b2V5Yi25Zmo5LiN6K645YaN55Sf5oiQCiAgICBQUk9CRV9NT0RFID0gJ3N0cmljdCd8J3NvZnQnICDlhaXlupPmjqLmtLvvvJpzdHJpY3Qg5aSx6LSl5Y2z5ouS77yMc29mdCDlpLHotKXkuZ/mlL7ooYwKCiAgICBkZWYgbWF0Y2godXJsKSAtPiBib29sCiAgICBkZWYgcmVzb2x2ZSh1cmwsIGN0eCkgLT4gZGljdCAgICAg77yI6L+U5Zue566A5YyW5rWBIGRpY3TvvIzmiJbogIXnm7TmjqXlm54gY3R4Lnl0ZGxwKCkg55qEIGluZm/vvIkKICAgIGRlZiBwcm9iZSh1cmwsIGN0eCkgLT4gKGJvb2wsIHN0cikgIOWPr+mAiQoK5Lik5Liq55uu5b2V77ya5YaF572u77yI6ZqP5a6J6KOF5YyF77yM5Y+q6K+777yJKyDnlKjmiLfvvIglTE9DQUxBUFBEQVRBJVxcQ2F0UGxheWVyXFxwbHVnaW5z77yJ44CCCueUqOaIt+aPkuS7tuWQjOWQjeS8muimhuebluWGhee9ruaPkuS7tu+8jOaWueS+v+eUqOaIt+aUueWGhee9ruihjOS4uuOAggoiIiIKaW1wb3J0IGltcG9ydGxpYi51dGlsCmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN5cwppbXBvcnQgdGltZQoKX0RJUiA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKQpCQVNFID0gb3MucGF0aC5kaXJuYW1lKF9ESVIpCkJVSUxUSU5fRElSID0gb3MucGF0aC5qb2luKF9ESVIsICdwbHVnaW5zX2J1aWx0aW4nKQoKX0RBVEEgPSBvcy5wYXRoLmpvaW4ob3MuZW52aXJvbi5nZXQoJ0xPQ0FMQVBQREFUQScpIG9yIG9zLnBhdGguZXhwYW5kdXNlcignficpLCAnQ2F0UGxheWVyJykKVVNFUl9ESVIgPSBvcy5wYXRoLmpvaW4oX0RBVEEsICdwbHVnaW5zJykKU0VUVElOR1NfUEFUSCA9IG9zLnBhdGguam9pbihfREFUQSwgJ3NldHRpbmdzLmpzb24nKQoKQVBJID0gMQpERUZBVUxUX1RJTUVPVVQgPSAzMAoKCmNsYXNzIFBsdWdpblRpbWVvdXQoUnVudGltZUVycm9yKToKICAgIHBhc3MKCgpjbGFzcyBQbHVnaW46CiAgICBkZWYgX19pbml0X18oc2VsZiwgbW9kLCBwYXRoLCBidWlsdGluKToKICAgICAgICBzZWxmLm1vZCA9IG1vZAogICAgICAgIHNlbGYucGF0aCA9IHBhdGgKICAgICAgICBzZWxmLmJ1aWx0aW4gPSBidWlsdGluCiAgICAgICAgc2VsZi5uYW1lID0gc3RyKGdldGF0dHIobW9kLCAnTkFNRScsIG9zLnBhdGguc3BsaXRleHQob3MucGF0aC5iYXNlbmFtZShwYXRoKSlbMF0pKQogICAgICAgIHNlbGYuc2l0ZXMgPSBbc3RyKHMpIGZvciBzIGluIChnZXRhdHRyKG1vZCwgJ1NJVEVTJywgW10pIG9yIFtdKV0KICAgICAgICBzZWxmLmFwaSA9IGludChnZXRhdHRyKG1vZCwgJ0FQSScsIDEpIG9yIDEpCiAgICAgICAgc2VsZi5vcmRlciA9IGludChnZXRhdHRyKG1vZCwgJ09SREVSJywgNTApIG9yIDUwKQogICAgICAgIHNlbGYuZXhjbHVzaXZlID0gYm9vbChnZXRhdHRyKG1vZCwgJ0VYQ0xVU0lWRScsIEZhbHNlKSkKICAgICAgICBzZWxmLnByb2JlX21vZGUgPSBzdHIoZ2V0YXR0cihtb2QsICdQUk9CRV9NT0RFJywgJ3N0cmljdCcpIG9yICdzdHJpY3QnKQogICAgICAgIHNlbGYuZXJyb3IgPSAnJwogICAgICAgIHNlbGYuX21hdGNoID0gZ2V0YXR0cihtb2QsICdtYXRjaCcsIE5vbmUpCiAgICAgICAgc2VsZi5fcmVzb2x2ZSA9IGdldGF0dHIobW9kLCAncmVzb2x2ZScsIE5vbmUpCiAgICAgICAgc2VsZi5fcHJvYmUgPSBnZXRhdHRyKG1vZCwgJ3Byb2JlJywgTm9uZSkKCiAgICBAcHJvcGVydHkKICAgIGRlZiBrZXkoc2VsZik6CiAgICAgICAgcmV0dXJuIG9zLnBhdGguc3BsaXRleHQob3MucGF0aC5iYXNlbmFtZShzZWxmLnBhdGgpKVswXQoKICAgIGRlZiBtYXRjaChzZWxmLCB1cmwpOgogICAgICAgIGlmIG5vdCBjYWxsYWJsZShzZWxmLl9tYXRjaCk6CiAgICAgICAgICAgIHJldHVybiBGYWxzZQogICAgICAgIHRyeToKICAgICAgICAgICAgcmV0dXJuIGJvb2woc2VsZi5fbWF0Y2godXJsKSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICByZXR1cm4gRmFsc2UKCiAgICBkZWYgaGFzKHNlbGYsIGZ1bmMpOgogICAgICAgIHJldHVybiBjYWxsYWJsZShnZXRhdHRyKHNlbGYsICdfJyArIGZ1bmMsIE5vbmUpKQoKICAgIGRlZiBfX3JlcHJfXyhzZWxmKToKICAgICAgICByZXR1cm4gZic8UGx1Z2luIHtzZWxmLm5hbWV9IG9yZGVyPXtzZWxmLm9yZGVyfSBidWlsdGluPXtzZWxmLmJ1aWx0aW59PicKCgpkZWYgX3NldHRpbmdzKCk6CiAgICB0cnk6CiAgICAgICAgaW1wb3J0IGpzb24KICAgICAgICB3aXRoIG9wZW4oU0VUVElOR1NfUEFUSCwgJ3InLCBlbmNvZGluZz0ndXRmLTgnKSBhcyBmOgogICAgICAgICAgICBkID0ganNvbi5sb2FkKGYpCiAgICAgICAgcmV0dXJuIGQgaWYgaXNpbnN0YW5jZShkLCBkaWN0KSBlbHNlIHt9CiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiB7fQoKCmRlZiBkaXNhYmxlZF9rZXlzKCk6CiAgICB2ID0gX3NldHRpbmdzKCkuZ2V0KCdwbHVnaW5zX2Rpc2FibGVkJykKICAgIHJldHVybiBzZXQoc3RyKHgpIGZvciB4IGluICh2IG9yIFtdKSkKCgpkZWYgX2xvYWRfZmlsZShwYXRoLCBidWlsdGluKToKICAgIG5hbWUgPSAnY2F0cGxheWVyX3BsdWdpbl8nICsgcmUuc3ViKHInW14wLTlBLVphLXpfXScsICdfJywgb3MucGF0aC5zcGxpdGV4dChvcy5wYXRoLmJhc2VuYW1lKHBhdGgpKVswXSkKICAgIHRyeToKICAgICAgICBzcGVjID0gaW1wb3J0bGliLnV0aWwuc3BlY19mcm9tX2ZpbGVfbG9jYXRpb24obmFtZSwgcGF0aCkKICAgICAgICBtb2QgPSBpbXBvcnRsaWIudXRpbC5tb2R1bGVfZnJvbV9zcGVjKHNwZWMpCiAgICAgICAgc3lzLm1vZHVsZXNbbmFtZV0gPSBtb2QKICAgICAgICBzcGVjLmxvYWRlci5leGVjX21vZHVsZShtb2QpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6ICAgICAgICAgICAgICAgICAgICAgICAgICAgIyBub3FhOiBCTEUwMDEKICAgICAgICBwID0gUGx1Z2luLl9fbmV3X18oUGx1Z2luKQogICAgICAgIHAubW9kID0gTm9uZQogICAgICAgIHAucGF0aCA9IHBhdGgKICAgICAgICBwLmJ1aWx0aW4gPSBidWlsdGluCiAgICAgICAgcC5uYW1lID0gb3MucGF0aC5zcGxpdGV4dChvcy5wYXRoLmJhc2VuYW1lKHBhdGgpKVswXQogICAgICAgIHAuc2l0ZXMsIHAuYXBpLCBwLm9yZGVyID0gW10sIDAsIDk5OQogICAgICAgIHAuZXhjbHVzaXZlLCBwLnByb2JlX21vZGUgPSBGYWxzZSwgJ3N0cmljdCcKICAgICAgICBwLl9tYXRjaCA9IHAuX3Jlc29sdmUgPSBwLl9wcm9iZSA9IE5vbmUKICAgICAgICBwLmVycm9yID0gZid7dHlwZShlKS5fX25hbWVfX306IHtzdHIoZSlbOjE2MF19JwogICAgICAgIHJldHVybiBwCiAgICByZXR1cm4gUGx1Z2luKG1vZCwgcGF0aCwgYnVpbHRpbikKCgpkZWYgX3NjYW5fZGlyKGQsIGJ1aWx0aW4sIG91dCwgc2Vlbik6CiAgICBpZiBub3Qgb3MucGF0aC5pc2RpcihkKToKICAgICAgICByZXR1cm4KICAgIGZvciBlbnQgaW4gc29ydGVkKG9zLmxpc3RkaXIoZCkpOgogICAgICAgIGlmIGVudC5zdGFydHN3aXRoKCdfJykgb3IgZW50LnN0YXJ0c3dpdGgoJy4nKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBwID0gb3MucGF0aC5qb2luKGQsIGVudCkKICAgICAgICBpZiBvcy5wYXRoLmlzZGlyKHApOgogICAgICAgICAgICBpbml0ID0gb3MucGF0aC5qb2luKHAsICdfX2luaXRfXy5weScpCiAgICAgICAgICAgIGlmIG9zLnBhdGguaXNmaWxlKGluaXQpOgogICAgICAgICAgICAgICAga2V5ID0gZW50CiAgICAgICAgICAgICAgICBpZiBrZXkgaW4gc2VlbjoKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgc2Vlbi5hZGQoa2V5KQogICAgICAgICAgICAgICAgb3V0LmFwcGVuZChfbG9hZF9maWxlKGluaXQsIGJ1aWx0aW4pKQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIG5vdCBlbnQubG93ZXIoKS5lbmRzd2l0aCgnLnB5Jyk6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAga2V5ID0gb3MucGF0aC5zcGxpdGV4dChlbnQpWzBdCiAgICAgICAgaWYga2V5IGluIHNlZW46CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgc2Vlbi5hZGQoa2V5KQogICAgICAgIG91dC5hcHBlbmQoX2xvYWRfZmlsZShwLCBidWlsdGluKSkKCgpfQ0FDSEUgPSB7fQoKCmRlZiBkaXNjb3Zlcihmb3JjZT1GYWxzZSk6CiAgICAiIiLmiavkuIDpgY3kuKTkuKrnm67lvZXjgILnlKjmiLfmj5Lku7blkIzlkI3opobnm5blhoXnva7vvIjlhYjmiavlhoXnva7vvIzlkI7miavnlKjmiLflubbmiorlkIzlkI3pobbmjonvvInjgIIiIiIKICAgIGlmIF9DQUNIRS5nZXQoJ2xpc3QnKSBpcyBub3QgTm9uZSBhbmQgbm90IGZvcmNlOgogICAgICAgIHJldHVybiBfQ0FDSEVbJ2xpc3QnXQogICAgdHJ5OgogICAgICAgIG9zLm1ha2VkaXJzKFVTRVJfRElSLCBleGlzdF9vaz1UcnVlKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwYXNzCiAgICByZXMsIHNlZW4gPSBbXSwgc2V0KCkKICAgIF9zY2FuX2RpcihCVUlMVElOX0RJUiwgVHJ1ZSwgcmVzLCBzZWVuKQogICAgX3NjYW5fZGlyKFVTRVJfRElSLCBGYWxzZSwgcmVzLCBzZWVuKQogICAgb2ZmID0gZGlzYWJsZWRfa2V5cygpCiAgICBmb3IgcCBpbiByZXM6CiAgICAgICAgcC5lbmFibGVkID0gKHAua2V5IG5vdCBpbiBvZmYpIGFuZCAoMCA8IHAuYXBpIDw9IEFQSSkgYW5kIG5vdCBwLmVycm9yCiAgICByZXMuc29ydChrZXk9bGFtYmRhIHA6IChwLm9yZGVyLCBwLm5hbWUpKQogICAgX0NBQ0hFWydsaXN0J10gPSByZXMKICAgIHJldHVybiByZXMKCgpkZWYgYWxsX3BsdWdpbnMoKToKICAgIHJldHVybiBkaXNjb3ZlcigpCgoKZGVmIG1hdGNoZWQodXJsKToKICAgICIiIuaMiSBPUkRFUiDov5Tlm57miYDmnInog73lpITnkIbov5nkuKrpk77mjqXjgIHkuJTlkK/nlKjnnYDnmoTmj5Lku7bvvIhnZW5lcmljIOS4gOWumuWcqOacgOWQju+8ieOAgiIiIgogICAgcmV0dXJuIFtwIGZvciBwIGluIGRpc2NvdmVyKCkgaWYgcC5lbmFibGVkIGFuZCBwLm1hdGNoKHVybCldCgoKZGVmIGNhbGwocGx1Z2luLCBmdW5jLCB1cmwsIGN0eCwgdGltZW91dD1ERUZBVUxUX1RJTUVPVVQpOgogICAgIiIi6LeR5o+S5Lu26YeM55qE5LiA5Liq5Ye95pWw77yM5bim6LaF5pe244CC5o+S5Lu25YaZ6ZSZ5Y+q5b2x5ZON6L+Z5LiA5qyh77yM5LiN5Lya5bim5bSp5Li756iL5bqP44CCIiIiCiAgICBpbXBvcnQgY29uY3VycmVudC5mdXR1cmVzIGFzIGNmCiAgICBmbiA9IGdldGF0dHIocGx1Z2luLm1vZCwgZnVuYywgTm9uZSkKICAgIGlmIG5vdCBjYWxsYWJsZShmbik6CiAgICAgICAgcmFpc2UgQXR0cmlidXRlRXJyb3IoZid7cGx1Z2luLm5hbWV9IOayoeacieWunueOsCB7ZnVuY30oKScpCiAgICBleCA9IGNmLlRocmVhZFBvb2xFeGVjdXRvcihtYXhfd29ya2Vycz0xKQogICAgdHJ5OgogICAgICAgIHJldHVybiBleC5zdWJtaXQoZm4sIHVybCwgY3R4KS5yZXN1bHQodGltZW91dD10aW1lb3V0KQogICAgZXhjZXB0IGNmLlRpbWVvdXRFcnJvcjoKICAgICAgICByYWlzZSBQbHVnaW5UaW1lb3V0KGYne3BsdWdpbi5uYW1lfSB7ZnVuY30g6LaF5pe277yIPnt0aW1lb3V0fXPvvIknKSBmcm9tIE5vbmUKICAgIGZpbmFsbHk6CiAgICAgICAgZXguc2h1dGRvd24od2FpdD1GYWxzZSkKCgpkZWYgb3duZXJfb2YodXJsKToKICAgICIiIui/meS4quWfn+WQjeaYr+S4jeaYr+W3sue7j+iiq+afkOS4quWQr+eUqOedgOeahCBFWENMVVNJVkUg5YaF572u5o+S5Lu25YyF5LqG77yI5b2V5Yi25Zmo5o2u5q2k5ouS57ud55Sf5oiQ77yJ44CCCgogICAg5rOo5oSP5Y+q55yL5ZCv55So55qE77ya55So5oi35Zyo6K6+572u6YeM5YGc5o6J5YaF572u5o+S5Lu25ZCO77yM5bqU6K+l5YWB6K645b2V5Yi25o6l566h6L+Z5Liq56uZ44CCCiAgICAiIiIKICAgIGZvciBwIGluIGRpc2NvdmVyKCk6CiAgICAgICAgaWYgcC5leGNsdXNpdmUgYW5kIGdldGF0dHIocCwgJ2VuYWJsZWQnLCBUcnVlKSBhbmQgcC5tYXRjaCh1cmwpOgogICAgICAgICAgICByZXR1cm4gcAogICAgcmV0dXJuIE5vbmUKCgojIC0tLS0tLS0tLS0tLS0tLS0g5b2V5Yi255Sf5oiQ55qE5o+S5Lu2IC0tLS0tLS0tLS0tLS0tLS0KIyDkuIDkuKrnq5nngrnkuIDkuKrmj5Lku7bjgILmj5Lku7bmnKzouqvmmK/jgIzmqKHmnb/jgI3vvJrmjInln5/lkI3mjqXnrqHmlbTkuKrnq5nvvIzmjInmr4/mnaHpk77mjqXlkIToh6rnvJPlrZjnm7Tpk77vvIwKIyDnvJPlrZjmsqHmnIkv6L+H5pyf5bCx6YeN5paw55So55yf5rWP6KeI5Zmo5ZeF5o6i5LiA5qyh44CC5omA5Lul5b2V6L+H5LiA5qyh5LmL5ZCO77yM6L+Z5Liq56uZ55qE5paw6KeG6aKR5LiN55So5YaN5b2V44CCCgpfVEVNUExBVEUgPSAnJyciIiJ7bmFtZX0g4oCU4oCUIOeUsSBDYXRQbGF5ZXIg5b2V5Yi255Sf5oiQ77yI56uZ54K55qih5p2/77yM5LiA5Liq56uZ5LiA5Liq5o+S5Lu277yJ44CCCgrov5nku73mj5Lku7bkuI3mmK8i5Y+q6K6k5b2V5Yi26YKj5LiA5p2h6KeG6aKRIu+8mgogICAgKiBtYXRjaCgpICDmjInln5/lkI3mjqXnrqHmlbTkuKrnq5nvvIhQQVRURVJOUyDnlZnnqbrlsLHmmK/mlbTnq5nvvJvmg7PmlLbnqoTlsLHloavmraPliJnvvIkKICAgICogcmVzb2x2ZSgpIOavj+adoemTvuaOpeWIhuWIq+e8k+WtmOebtOmTvu+8jOe8k+WtmOayoeacieaIlui/h+acn+WwsemHjeaWsOWXheaOogrmiYDku6XlkIzkuIDkuKrnq5nnmoTmlrDop4bpopHkuI3nlKjlho3lvZXvvIznm7TmjqXliqDov5vmrYzljZXlsLHog73mkq3jgIIKCntub3RlfQoiIiIKTkFNRSA9IHtuYW1lIXJ9ClNJVEVTID0ge3NpdGVzIXJ9ClBBVFRFUk5TID0ge3BhdHRlcm5zIXJ9ICAgICAgICMg55WZ56m6ID0g5pW056uZ5o6l566h77yb5aGr5q2j5YiZID0g5Y+q566h6L+Z5Lqb6aG16Z2iCkFQSSA9IDEKT1JERVIgPSB7b3JkZXJ9ClBST0JFX01PREUgPSAnc29mdCcgICAgICAgICAgICMg5YWl5bqT5LiN6Zi75aGe77yM54K55pKt5pS+6YKj5LiA5Yi75omN55yf5Y+W5rWBClNOSUZGX0hPU1RTID0ge2hvc3RzIXJ9ICAgICAgICMg5aqS5L2T5rWB5Y+v6IO95p2l6Ieq6L+Z5Lqb5Z+f77yI5b2V5Yi25pe26KeB6L+H55qE77yJClNOSUZGX0VYVFMgPSB7ZXh0cyFyfSAgICAgICAgICMg5oOz5oiq5LuA5LmI5ZCO57yACldBUk1fSE9NRSA9IFRydWUgICAgICAgICAgICAgICMg5YWI5byA56uZ54K56aaW6aG15YGcIDMg56eS5YW7IGNvb2tpZe+8jOWGjeWOu+ivpuaDhemhtQpDTElDS19QTEFZID0gVHJ1ZSAgICAgICAgICAgICAjIOesrCA1LzkvMTMg56eS5pu/55So5oi354K55LiA5LiL5pKt5pS+Cl9NRURJQV9UVEwgPSB7dHRsfQpfU0VFRCA9IHtzZWVkIXJ9ICAgICAgICAgICAgICAjIOW9leWItuW9k+aXtuaKk+WIsOeahOebtOmTvu+8jOi/h+acn+iHquWKqOS9nOW6nwoKaW1wb3J0IHJlIGFzIF9yZQppbXBvcnQgdXJsbGliLnBhcnNlIGFzIF91cAoKIyDpobXpnaLmupDnoIHph4znm7TmjqXlhpnnnYDnmoTmkq3mlL7lnLDlnYDvvIh6YW5waWFuY21zIC8gbWFjY21zIOmCo+Wll+aooeadv+mDveaYr+WGheiBlCBwbGF5ZXIg6YWN572u77yJCl9NRURJQV9SRSA9IF9yZS5jb21waWxlKHInaHR0cHM/Oi8vWyEtfl0rP1suXSg/Om0zdTh8bXA0KScsIF9yZS5JKQpfU1RPUCA9ICgnICcsIGNocig5KSwgY2hyKDEwKSwgY2hyKDEzKSwgY2hyKDM0KSwgY2hyKDM5KSwgJzwnLCAnPicsICcpJykKCgpkZWYgX2hvc3QodSk6CiAgICB0cnk6CiAgICAgICAgcmV0dXJuIChfdXAudXJsc3BsaXQodSkuaG9zdG5hbWUgb3IgJycpLmxvd2VyKCkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcmV0dXJuICcnCgoKZGVmIG1hdGNoKHVybCk6CiAgICBoID0gX2hvc3QodXJsKQogICAgaWYgbm90IGFueShoID09IHMgb3IgaC5lbmRzd2l0aCgnLicgKyBzKSBmb3IgcyBpbiBTSVRFUyk6CiAgICAgICAgcmV0dXJuIEZhbHNlCiAgICBpZiBub3QgUEFUVEVSTlM6CiAgICAgICAgcmV0dXJuIFRydWUKICAgIHJldHVybiBhbnkoX3JlLnNlYXJjaChwLCB1cmwpIGZvciBwIGluIFBBVFRFUk5TKQoKCmRlZiBfd3JhcChtZWRpYSwgdmlhKToKICAgIHJldHVybiB7eyd1cmwnOiBtZWRpYSwgJ3JlZmVyZXInOiAnJywgJ2R1cmF0aW9uJzogMCwKICAgICAgICAgICAgJ3Byb3RvY29sJzogJ20zdThfbmF0aXZlJyBpZiAnLm0zdTgnIGluIG1lZGlhLmxvd2VyKCkgZWxzZSAnaHR0cHMnLAogICAgICAgICAgICAnZm9ybWF0X2lkJzogJ3JlY29yZGVkLScgKyB2aWEsCiAgICAgICAgICAgICdsYWJlbCc6ICflvZXliLbnm7Tpk74nIGlmIHZpYSBpbiAoJ3NlZWQnLCAnY2FjaGUnKSBlbHNlCiAgICAgICAgICAgICAgICAgICAgICgn6aG16Z2i55u06ZO+JyBpZiB2aWEgPT0gJ3N0YXRpYycgZWxzZSAn5rWP6KeI5Zmo5ZeF5o6iJyl9fQoKCmRlZiBfc3RhdGljX21lZGlhKHVybCwgY3R4KToKICAgICIiIuWFiOS4jeWKqOa1j+iniOWZqO+8mua6kOeggemHjOWwseWGmeedgOaSreaUvuWcsOWdgOeahOerme+8jOebtOaOpeaKoOWHuuadpe+8jOecgeaOiSAyMCDlpJrnp5Lll4XmjqLjgIIiIiIKICAgIHRyeToKICAgICAgICByYXcgPSBjdHguaHR0cF9nZXQodXJsLCB0aW1lb3V0PTEyKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICByZXR1cm4gJycKICAgIGlmIGlzaW5zdGFuY2UocmF3LCAoYnl0ZXMsIGJ5dGVhcnJheSkpOgogICAgICAgIHJhdyA9IHJhdy5kZWNvZGUoJ3V0Zi04JywgJ2lnbm9yZScpCiAgICB0ZXh0ID0gc3RyKHJhdyBvciAnJykucmVwbGFjZShjaHIoOTIpICsgJy8nLCAnLycpCiAgICBtID0gX01FRElBX1JFLnNlYXJjaCh0ZXh0KQogICAgaWYgbm90IG06CiAgICAgICAgcmV0dXJuICcnCiAgICBvdXQgPSBtLmdyb3VwKDApCiAgICByZXN0ID0gdGV4dFttLmVuZCgpOl0KICAgIGlmIHJlc3Quc3RhcnRzd2l0aCgnPycpOiAgICAgICAgICAgICAgICAgICAgICAjIOacieS6m+ermeaKiiB0b2tlbiDmlL7lnKggcXVlcnkg6YeMCiAgICAgICAgaiA9IDAKICAgICAgICB3aGlsZSBqIDwgbGVuKHJlc3QpIGFuZCBqIDwgMTYwIGFuZCByZXN0W2pdIG5vdCBpbiBfU1RPUDoKICAgICAgICAgICAgaiArPSAxCiAgICAgICAgb3V0ICs9IHJlc3RbOmpdCiAgICByZXR1cm4gb3V0CgoKZGVmIHJlc29sdmUodXJsLCBjdHgpOgogICAga2V5ID0gJ21lZGlhfCcgKyB1cmwKICAgIGhpdCA9IGN0eC5jYWNoZV9nZXQoa2V5KQogICAgaWYgaGl0OgogICAgICAgIGN0eC5sb2coJ3t7fX3vvJrlkb3kuK3ov5nmnaHpk77mjqXnmoTnm7Tpk77nvJPlrZgnLmZvcm1hdChOQU1FKSkKICAgICAgICByZXR1cm4gX3dyYXAoaGl0LCAnY2FjaGUnKQogICAgc2VlZCA9IF9TRUVELmdldCh1cmwpIG9yICcnCiAgICBpZiBzZWVkOgogICAgICAgIGN0eC5jYWNoZV9zZXQoa2V5LCBzZWVkLCB0dGw9X01FRElBX1RUTCkKICAgICAgICBjdHgubG9nKCd7e31977ya55So5b2V5Yi25pe255WZ5LiL55qE55u06ZO+Jy5mb3JtYXQoTkFNRSkpCiAgICAgICAgcmV0dXJuIF93cmFwKHNlZWQsICdzZWVkJykKICAgIG0gPSBfc3RhdGljX21lZGlhKHVybCwgY3R4KQogICAgaWYgbToKICAgICAgICBjdHguY2FjaGVfc2V0KGtleSwgbSwgdHRsPV9NRURJQV9UVEwpCiAgICAgICAgY3R4LmxvZygne3t9fe+8mumhtemdoua6kOeggemHjOebtOaOpeaLv+WIsOebtOmTvicuZm9ybWF0KE5BTUUpKQogICAgICAgIHJldHVybiBfd3JhcChtLCAnc3RhdGljJykKICAgIGN0eC5sb2coJ3t7fX3vvJrmsqHmnInnvJPlrZjvvIzlvIDmtY/op4jlmajll4XmjqLvvIjln5/lkI3ml48ge3t9fSDkuKrvvIknLmZvcm1hdChOQU1FLCBsZW4oU05JRkZfSE9TVFMpKSkKICAgIG0gPSBjdHguc25pZmZfbWVkaWEodXJsLCBwYXR0ZXJucz1TTklGRl9FWFRTLCB0aW1lb3V0PTI4LAogICAgICAgICAgICAgICAgICAgICAgICBob3N0cz1TTklGRl9IT1NUUywgd2FybV9ob21lPVdBUk1fSE9NRSwgY2xpY2tfcGxheT1DTElDS19QTEFZKQogICAgY3R4LmNhY2hlX3NldChrZXksIG0sIHR0bD1fTUVESUFfVFRMKQogICAgY3R4LmxvZygne3t9fe+8muWXheaOouaLv+WIsOa1gScuZm9ybWF0KE5BTUUpKQogICAgcmV0dXJuIF93cmFwKG0sICdzbmlmZicpCgoKZGVmIHByb2JlKHVybCwgY3R4KToKICAgICMg5b2V5Yi25Z6L56uZ54K55LiA5b6L5pS+6KGM5YWl5bqT77ya55yf5q2j6IO95LiN6IO95pKt77yM54K55pKt5pS+6YKj5LiA5Yi75omN55+l6YGTCiAgICByZXR1cm4gVHJ1ZSwgJycKJycnCgpfU0VFRF9MSU1JVCA9IDQwICAgICAgICAgICMg5q+P5Liq5o+S5Lu25pyA5aSa6K6w5L2P5aSa5bCR5p2h5b2V5Yi255u06ZO+Cl9KVU5LX0hPU1RTID0gKCdtbXN0YXQuY29tJywgJ2RvdWJsZWNsaWNrLm5ldCcsICdnb29nbGUtYW5hbHl0aWNzLmNvbScsCiAgICAgICAgICAgICAgICdnb29nbGVzeW5kaWNhdGlvbi5jb20nLCAnZ29vZ2xlYWRzZXJ2aWNlcy5jb20nKQpfSlVOS19VUkxfQklUUyA9ICgnL2xvZy8nLCAnYmVhY29uJywgJ21tc3RhdCcsICcuZ2lmJywgJ2FuYWx5dGljcycsICcvdHJhY2snKQojIOi/meS6m+S6jOe6p+WQjue8gOS4jeiDveW9k+aIkCLms6jlhozln58i77yM5ZCm5YiZIGV4YW1wbGUuY29tLmNuIOS8muaKiuaVtOS4qiAuY29tLmNuIOmDveWQnui/m+adpQpfUFVCTElDX1NVRkZJWDIgPSB7J2NvbS5jbicsICduZXQuY24nLCAnb3JnLmNuJywgJ2dvdi5jbicsICdlZHUuY24nLCAnY28udWsnLCAnb3JnLnVrJywKICAgICAgICAgICAgICAgICAgICdjb20uaGsnLCAnY29tLnR3JywgJ2NvbS5zZycsICdjb20ubXknLCAnY28uanAnLCAnY28ua3InLCAnY29tLmF1J30KCgpkZWYgX3JlZ2lzdHJhYmxlKGhvc3QpOgogICAgIiIi5Y+W5LiA5Liq56uZ54K555qE5rOo5YaM5Z+f77yad3d3LmV4YW1wbGUuY29tIC0+IGV4YW1wbGUuY29t44CCIiIiCiAgICBwYXJ0cyA9IChob3N0IG9yICcnKS5zcGxpdCgnLicpCiAgICBpZiBsZW4ocGFydHMpIDwgMjoKICAgICAgICByZXR1cm4gaG9zdCBvciAnJwogICAgdGFpbDIgPSAnLicuam9pbihwYXJ0c1stMjpdKQogICAgaWYgdGFpbDIgaW4gX1BVQkxJQ19TVUZGSVgyIGFuZCBsZW4ocGFydHMpID49IDM6CiAgICAgICAgcmV0dXJuICcuJy5qb2luKHBhcnRzWy0zOl0pCiAgICByZXR1cm4gdGFpbDIKCgpfU1VCX0xBQkVMUyA9ICgnd3d3JywgJ20nLCAndicsICdrJywgJ3dhcCcsICczZycsICdtaXAnLCAnbXVzaWMnLCAndmlkZW8nLCAnbXFxJykKCgpkZWYgX2JyYW5kKGhvc3QpOgogICAgIiIi56uZ54K55ZOB54mM5qCH6K6w77yM55So5p2l5Yaz5a6a5o+S5Lu25paH5Lu25ZCN77yaay5zaW5hLmNuIOWSjCBrLnNpbmEuY29tLmNuIOmDveW9kuWIsCBzaW5h44CCIiIiCiAgICBwYXJ0cyA9IChob3N0IG9yICcnKS5sb3dlcigpLnNwbGl0KCcuJykKICAgIGlmIGxlbihwYXJ0cykgPiAyIGFuZCBwYXJ0c1swXSBpbiBfU1VCX0xBQkVMUzoKICAgICAgICBwYXJ0cyA9IHBhcnRzWzE6XQogICAgcmVnID0gX3JlZ2lzdHJhYmxlKCcuJy5qb2luKHBhcnRzKSkKICAgIHJldHVybiAocmVnLnNwbGl0KCcuJylbMF0gaWYgcmVnIGVsc2UgJycpIG9yIHJlLnN1YihyJ1teMC05QS1aYS16Xy1dJywgJycsIGhvc3Qgb3IgJycpCgoKZGVmIF9tZWRpYV9ob3N0cyh1cmxzKToKICAgICIiIuS7juaKk+WIsOeahOWqkuS9k+WcsOWdgOmHjOaPkOeCvOWfn+WQjeaXj++8muWFiOe7meazqOWGjOWfn++8iGNpYm50di5uZXTvvInvvIzlho3nu5nlrozmlbQgaG9zdOOAgiIiIgogICAgZmFtLCBmdWxsID0gW10sIFtdCiAgICBmb3IgdSBpbiB1cmxzIG9yIFtdOgogICAgICAgIGxvdyA9IHN0cih1KS5sb3dlcigpCiAgICAgICAgaWYgYW55KGIgaW4gbG93IGZvciBiIGluIF9KVU5LX1VSTF9CSVRTKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBoID0gKHVybGxpYl9wYXJzZV9ob3N0KHUpIG9yICcnKS5sb3dlcigpCiAgICAgICAgaWYgbm90IGggb3IgYW55KGogaW4gaCBmb3IgaiBpbiBfSlVOS19IT1NUUyk6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgZnVsbC5hcHBlbmQoaCkKICAgICAgICBmYW0uYXBwZW5kKF9yZWdpc3RyYWJsZShoKSkKICAgIG91dCA9IFtdCiAgICBmb3IgeCBpbiBmYW0gKyBmdWxsOgogICAgICAgIGlmIHggYW5kIHggbm90IGluIG91dDoKICAgICAgICAgICAgb3V0LmFwcGVuZCh4KQogICAgcmV0dXJuIG91dFs6MTJdCgoKZGVmIF9yZWFkX3JlY29yZGVkKHBhdGgpOgogICAgIiIi6K+75pen5o+S5Lu255qE5YWD5pWw5o2u77yI5Y+q5YGa5a2X6Z2i6YeP6Kej5p6Q77yM57ud5LiN5omn6KGM5paH5Lu277yJ44CCIiIiCiAgICB0cnk6CiAgICAgICAgaW1wb3J0IGFzdAogICAgICAgIHdpdGggb3BlbihwYXRoLCAncicsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgICAgIHRyZWUgPSBhc3QucGFyc2UoZi5yZWFkKCkpCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiB7fQogICAgZ290ID0ge30KICAgIGZvciBub2RlIGluIHRyZWUuYm9keToKICAgICAgICBpZiBub3QgaXNpbnN0YW5jZShub2RlLCBhc3QuQXNzaWduKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBmb3IgdCBpbiBub2RlLnRhcmdldHM6CiAgICAgICAgICAgIGlmIGlzaW5zdGFuY2UodCwgYXN0Lk5hbWUpIGFuZCB0LmlkIGluICgnTkFNRScsICdTSVRFUycsICdQQVRURVJOUycsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAnU05JRkZfSE9TVFMnLCAnX1NFRUQnKToKICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBnb3RbdC5pZF0gPSBhc3QubGl0ZXJhbF9ldmFsKG5vZGUudmFsdWUpCiAgICAgICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgICAgIHBhc3MKICAgIHJldHVybiB7J25hbWUnOiBnb3QuZ2V0KCdOQU1FJyksICdzaXRlcyc6IGdvdC5nZXQoJ1NJVEVTJyksCiAgICAgICAgICAgICdwYXR0ZXJucyc6IGdvdC5nZXQoJ1BBVFRFUk5TJyksICdob3N0cyc6IGdvdC5nZXQoJ1NOSUZGX0hPU1RTJyksCiAgICAgICAgICAgICdzZWVkJzogZ290LmdldCgnX1NFRUQnKSBpZiBpc2luc3RhbmNlKGdvdC5nZXQoJ19TRUVEJyksIGRpY3QpIGVsc2Uge319CgoKZGVmIHJlY29yZGVkX3BhdGgoaG9zdCk6CiAgICAiIiLlkIzkuIDkuKrlk4HniYzmsLjov5zlj6rmnInov5nkuIDkuKrmj5Lku7bmlofku7bvvIhrLnNpbmEuY24g5ZKMIGsuc2luYS5jb20uY24g6YO9566XIHNpbmHvvInjgIIiIiIKICAgIGJyYW5kID0gX2JyYW5kKGhvc3QpIG9yIF9yZWdpc3RyYWJsZShob3N0KSBvciBob3N0CiAgICByZXR1cm4gb3MucGF0aC5qb2luKFVTRVJfRElSLCAncmVjb3JkZWRfJyArIHJlLnN1YihyJ1teMC05QS1aYS16Xy4tXScsICdfJywgYnJhbmQpICsgJy5weScpCgoKZGVmIF93cml0ZV9wbHVnaW4ocGF0aCwgbmFtZSwgc2l0ZXMsIHBhdHRlcm5zLCBob3N0cywgZXh0cywgc2VlZCwgdHRsLCBvcmRlciwgbm90ZSk6CiAgICBzcmMgPSBfVEVNUExBVEUuZm9ybWF0KG5hbWU9bmFtZSwgc2l0ZXM9bGlzdChzaXRlcyksIHBhdHRlcm5zPWxpc3QocGF0dGVybnMpLAogICAgICAgICAgICAgICAgICAgICAgICAgICBvcmRlcj1pbnQob3JkZXIpLCBob3N0cz1saXN0KGhvc3RzKSwgZXh0cz10dXBsZShleHRzKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgdHRsPWludCh0dGwpLCBzZWVkPWRpY3Qoc2VlZCksIG5vdGU9bm90ZSkKICAgIHdpdGggb3BlbihwYXRoLCAndycsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgZi53cml0ZShzcmMpCiAgICByZXR1cm4gcGF0aAoKCmRlZiBzYXZlX3JlY29yZGVkKHVybCwgbWVkaWFfdXJsPScnLCB0aXRsZT0nJywgdHRsPTE4MDAwLCBvcmRlcj0yMDAsIGhpdHM9Tm9uZSk6CiAgICAiIiLmiorkuIDmrKHlvZXliLbokL3miJDjgIznq5nngrnmj5Lku7bjgI3vvIzov5Tlm54gKOi3r+W+hCwg56uZ54K55Z+f5ZCNLCDmmK/lkKblkIjlubbkuobml6fnmoQp44CCCgogICAg5ZCM5LiA5a6256uZ54K55bey57uP5b2V6L+H5bCx5ZCI5bm277yI6KGl5Z+f5ZCN5peP44CB6KGl55u06ZO+44CB5pu05paw5pi+56S65ZCN77yJ77yM5LiN5Lya55Sf5oiQ56ys5LqM5Liq5paH5Lu244CCCiAgICAiIiIKICAgIGhvc3QgPSAnJwogICAgdHJ5OgogICAgICAgIGhvc3QgPSAodXJsbGliX3BhcnNlX2hvc3QodXJsKSBvciAnJykubG93ZXIoKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBob3N0ID0gJycKICAgIGlmIG5vdCBob3N0OgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ+i/meS4qumTvuaOpeWPluS4jeWIsOWfn+WQje+8jOayoeazleeUn+aIkOaPkuS7ticpCgogICAgb3MubWFrZWRpcnMoVVNFUl9ESVIsIGV4aXN0X29rPVRydWUpCiAgICBwYXRoID0gcmVjb3JkZWRfcGF0aChob3N0KQogICAgZXhpc3RlZCA9IG9zLnBhdGguaXNmaWxlKHBhdGgpCiAgICBvbGQgPSBfcmVhZF9yZWNvcmRlZChwYXRoKSBpZiBleGlzdGVkIGVsc2Uge30KCiAgICBzaXRlcyA9IFtzdHIocykgZm9yIHMgaW4gKG9sZC5nZXQoJ3NpdGVzJykgb3IgW10pXSBvciBbaG9zdF0KICAgICMg5ZCM5pe26K6w5a6M5pW0IGhvc3Qg5ZKM5rOo5YaM5Z+f77yad3d3Li9tLi92LiDov5nkupvlrZDln5/pg73nrpflkIzkuIDkuKrnq5kKICAgIGZvciBzIGluIChob3N0LCBfcmVnaXN0cmFibGUoaG9zdCkpOgogICAgICAgIGlmIHMgYW5kIHMgbm90IGluIHNpdGVzOgogICAgICAgICAgICBzaXRlcy5hcHBlbmQocykKICAgIHBhdHRlcm5zID0gbGlzdChvbGQuZ2V0KCdwYXR0ZXJucycpIG9yIFtdKQoKICAgIGhvc3RzID0gW3N0cihoKSBmb3IgaCBpbiAob2xkLmdldCgnaG9zdHMnKSBvciBbXSldCiAgICBmb3IgaCBpbiBfbWVkaWFfaG9zdHMoW21lZGlhX3VybF0gKyBsaXN0KGhpdHMgb3IgW10pKToKICAgICAgICBpZiBoIG5vdCBpbiBob3N0czoKICAgICAgICAgICAgaG9zdHMuYXBwZW5kKGgpCiAgICBob3N0cyA9IGhvc3RzWzoxNl0KCiAgICBzZWVkID0gZGljdChvbGQuZ2V0KCdzZWVkJykgb3Ige30pCiAgICBtZWRpYV91cmwgPSAobWVkaWFfdXJsIG9yICcnKS5zdHJpcCgpCiAgICBpZiBtZWRpYV91cmw6CiAgICAgICAgc2VlZFtzdHIodXJsKV0gPSBtZWRpYV91cmwKICAgIHdoaWxlIGxlbihzZWVkKSA+IF9TRUVEX0xJTUlUOiAgICAgICAgICAgICAgICAgICAgICAjIOWPqueVmeacgOi/keeahAogICAgICAgIHNlZWQucG9wKG5leHQoaXRlcihzZWVkKSkpCgogICAgbmFtZSA9IChvbGQuZ2V0KCduYW1lJykgb3IgJycpLnN0cmlwKCkgb3IgKHRpdGxlIG9yIGhvc3QpLnN0cmlwKClbOjQwXQogICAgZXh0cyA9ICgnLm0zdTgnLCkgaWYgJy5tM3U4JyBpbiBtZWRpYV91cmwubG93ZXIoKSBlbHNlICgnLm0zdTgnLCAnLm1wNCcsICcuZmx2JykKICAgIG5vdGUgPSAoJ+W9lei/meadoeeahOaXtuWAmeaKk+WIsOeahOaYryBNM1U4IOebtOmTvu+8jOW3sue7j+WFiOWtmOedgO+8jOiDveenkuaSreOAgicKICAgICAgICAgICAgaWYgbWVkaWFfdXJsIGVsc2UKICAgICAgICAgICAgJ+i/measoeayoeaKk+WIsOiDveeUqOeahOebtOmTvu+8jOebtOaOpei1sOWXheaOou+8m+etieS9oOWcqOecn+acuuS4iuaSreS4gOasoeWwseS8muW8gOWni+e8k+WtmOOAgicpCiAgICBfd3JpdGVfcGx1Z2luKHBhdGgsIG5hbWUsIHNpdGVzLCBwYXR0ZXJucywgaG9zdHMsIGV4dHMsIHNlZWQsIHR0bCwgb3JkZXIsIG5vdGUpCiAgICBkaXNjb3Zlcihmb3JjZT1UcnVlKQogICAgcmV0dXJuIHBhdGgsIGhvc3QsIGJvb2woZXhpc3RlZCkKCmRlZiB1cmxsaWJfcGFyc2VfaG9zdCh1cmwpOgogICAgaW1wb3J0IHVybGxpYi5wYXJzZQogICAgcmV0dXJuIHVybGxpYi5wYXJzZS51cmxzcGxpdChzdHIodXJsKSkuaG9zdG5hbWUgb3IgJycKCgpkZWYgdXNlcl9kaXIoKToKICAgIHRyeToKICAgICAgICBvcy5tYWtlZGlycyhVU0VSX0RJUiwgZXhpc3Rfb2s9VHJ1ZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcGFzcwogICAgcmV0dXJuIFVTRVJfRElSCgoKZGVmIG1pZ3JhdGVfbGVnYWN5KCk6CiAgICAiIiLmiorlvZXliLbmj5Lku7bmlLbmlZvmiJDjgIzkuIDlrrbnq5nngrnkuIDkuKrmlofku7bjgI3jgIIKCiAgICDlpITnkIbkuKTnp43ljoblj7LpgZfnlZnvvJoKICAgICAgMS4gdjEuMy4wIOeahOaXp+aooeadv+KAlOKAlOS4gOadoeinhumikeS4gOS4quaPkuS7tuOAgeebtOmTvuWGmeatu+OAgeaMieWujOaVtCBob3N0IOWRveWQjQogICAgICAyLiDmlrDmqKHmnb/kvYbmlofku7blkI3kuI3mmK/lk4HniYzlkI3vvIhyZWNvcmRlZF9zaW5hLmNuLnB5IOWSjCByZWNvcmRlZF9zaW5hLmNvbS5jbi5weSDlubblrZjnmoTvvIkKICAgIOaWh+S7tuS4jeWIoO+8jOaMquWIsCBwbHVnaW5zL19sZWdhY3kvIOeVmeW6le+8jOehruiupOayoemXrumimOWPr+S7peiHquW3sea4heeQhuOAggogICAgIiIiCiAgICBpZiBub3Qgb3MucGF0aC5pc2RpcihVU0VSX0RJUik6CiAgICAgICAgcmV0dXJuIFtdCiAgICBwbGFucyA9IHt9CiAgICBmb3IgZW50IGluIHNvcnRlZChvcy5saXN0ZGlyKFVTRVJfRElSKSk6CiAgICAgICAgaWYgbm90IGVudC5sb3dlcigpLmVuZHN3aXRoKCcucHknKSBvciBlbnQuc3RhcnRzd2l0aCgnXycpOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIHBhdGggPSBvcy5wYXRoLmpvaW4oVVNFUl9ESVIsIGVudCkKICAgICAgICB0cnk6CiAgICAgICAgICAgIHdpdGggb3BlbihwYXRoLCAncicsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgICAgICAgICBzcmMgPSBmLnJlYWQoKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgaXNfbmV3ID0gJ1NOSUZGX0hPU1RTJyBpbiBzcmMKICAgICAgICBpZiBub3QgaXNfbmV3IGFuZCAnX01FRElBX0tJTkQnIG5vdCBpbiBzcmM6CiAgICAgICAgICAgIGNvbnRpbnVlICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg55So5oi36Ieq5bex5YaZ55qE5o+S5Lu277yM5LiN56KwCiAgICAgICAgbWV0YSA9IF9yZWFkX3JlY29yZGVkKHBhdGgpCiAgICAgICAgc2l0ZXMgPSBbc3RyKHMpIGZvciBzIGluIChtZXRhLmdldCgnc2l0ZXMnKSBvciBbXSkgaWYgc10KICAgICAgICBpZiBub3Qgc2l0ZXM6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgdGFyZ2V0ID0gcmVjb3JkZWRfcGF0aChzaXRlc1swXSkKICAgICAgICBpZiBvcy5wYXRoLmFic3BhdGgodGFyZ2V0KSA9PSBvcy5wYXRoLmFic3BhdGgocGF0aCk6CiAgICAgICAgICAgIGNvbnRpbnVlICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5ZCN5a2X5bey57uP6KeE6IyDCiAgICAgICAgcGxhbnMuc2V0ZGVmYXVsdCh0YXJnZXQsIFtdKS5hcHBlbmQoKHBhdGgsIG1ldGEpKQoKICAgIG1vdmVkID0gW10KICAgIGZvciB0YXJnZXQsIGl0ZW1zIGluIHBsYW5zLml0ZW1zKCk6CiAgICAgICAgYmFzZSA9IF9yZWFkX3JlY29yZGVkKHRhcmdldCkgaWYgb3MucGF0aC5pc2ZpbGUodGFyZ2V0KSBlbHNlIHt9CiAgICAgICAgbmFtZSA9IChiYXNlLmdldCgnbmFtZScpIG9yICcnKS5zdHJpcCgpCiAgICAgICAgc2l0ZXMgPSBbc3RyKHMpIGZvciBzIGluIChiYXNlLmdldCgnc2l0ZXMnKSBvciBbXSldCiAgICAgICAgaG9zdHMgPSBbc3RyKGgpIGZvciBoIGluIChiYXNlLmdldCgnaG9zdHMnKSBvciBbXSldCiAgICAgICAgcGF0dGVybnMgPSBsaXN0KGJhc2UuZ2V0KCdwYXR0ZXJucycpIG9yIFtdKQogICAgICAgIHNlZWQgPSBkaWN0KGJhc2UuZ2V0KCdzZWVkJykgb3Ige30pCiAgICAgICAgZm9yIHBhdGgsIG0gaW4gaXRlbXM6CiAgICAgICAgICAgIGlmIG5vdCBuYW1lIGFuZCBtLmdldCgnbmFtZScpOgogICAgICAgICAgICAgICAgbmFtZSA9IHN0cihtWyduYW1lJ10pLnN0cmlwKCkKICAgICAgICAgICAgZm9yIHMgaW4gKG0uZ2V0KCdzaXRlcycpIG9yIFtdKToKICAgICAgICAgICAgICAgIGlmIHMgYW5kIHMgbm90IGluIHNpdGVzOgogICAgICAgICAgICAgICAgICAgIHNpdGVzLmFwcGVuZChzKQogICAgICAgICAgICBmb3IgaCBpbiAobS5nZXQoJ2hvc3RzJykgb3IgW10pOgogICAgICAgICAgICAgICAgaWYgaCBhbmQgaCBub3QgaW4gaG9zdHM6CiAgICAgICAgICAgICAgICAgICAgaG9zdHMuYXBwZW5kKGgpCiAgICAgICAgICAgIGZvciBrLCB2IGluIChtLmdldCgnc2VlZCcpIG9yIHt9KS5pdGVtcygpOgogICAgICAgICAgICAgICAgaWYgayBhbmQgdjoKICAgICAgICAgICAgICAgICAgICBzZWVkLnNldGRlZmF1bHQoaywgdikKICAgICAgICBpZiBub3Qgc2l0ZXM6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgdHJ5OgogICAgICAgICAgICBfd3JpdGVfcGx1Z2luKHRhcmdldCwgbmFtZSBvciBzaXRlc1swXSwgc2l0ZXMsIHBhdHRlcm5zLCBob3N0c1s6MTZdLAogICAgICAgICAgICAgICAgICAgICAgICAgIFsnLm0zdTgnLCAnLm1wNCcsICcuZmx2J10sIHNlZWQsIDE4MDAwLCAyMDAsCiAgICAgICAgICAgICAgICAgICAgICAgICAgJ+i/meaYr+iHquWKqOWQiOW5tuWHuuadpeeahOermeeCueaPkuS7tu+8muWQjOS4gOWTgeeJjOS4i+eahOWkmuS4quWfn+WQjeW9kuWIsOS6huS4gOi1t++8jCcKICAgICAgICAgICAgICAgICAgICAgICAgICAn5Lul5ZCO6L+Z5Liq56uZ55qE5paw6KeG6aKR5LiN55So5YaN5b2V44CCJykKICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGJkaXIgPSBvcy5wYXRoLmpvaW4oVVNFUl9ESVIsICdfbGVnYWN5JykKICAgICAgICB0cnk6CiAgICAgICAgICAgIG9zLm1ha2VkaXJzKGJkaXIsIGV4aXN0X29rPVRydWUpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgcGFzcwogICAgICAgIGZvciBwYXRoLCBfIGluIGl0ZW1zOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBpbXBvcnQgc2h1dGlsCiAgICAgICAgICAgICAgICBzaHV0aWwubW92ZShwYXRoLCBvcy5wYXRoLmpvaW4oYmRpciwgb3MucGF0aC5iYXNlbmFtZShwYXRoKSkpCiAgICAgICAgICAgICAgICBtb3ZlZC5hcHBlbmQob3MucGF0aC5iYXNlbmFtZShwYXRoKSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHBhc3MKICAgIGlmIG1vdmVkOgogICAgICAgIGRpc2NvdmVyKGZvcmNlPVRydWUpCiAgICByZXR1cm4gbW92ZWQKCmRlZiBzaXRlX2xhYmVscygpOgogICAgIiIi57uZIGNsYXNzaWZ5X3VybCAvIHNpdGVfb2Yg55So55qEICjmraPliJksIOaYvuekuuWQjSkg5YiX6KGo77yM55Sx5o+S5Lu25rGH5oC744CCIiIiCiAgICBvdXQgPSBbXQogICAgZm9yIHAgaW4gZGlzY292ZXIoKToKICAgICAgICBpZiBub3QgcC5zaXRlczoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBwYXRzID0gW10KICAgICAgICBmb3IgcyBpbiBwLnNpdGVzOgogICAgICAgICAgICBlc2MgPSByZS5lc2NhcGUocykucmVwbGFjZShyJ1wuJywgcidcLicpCiAgICAgICAgICAgIHBhdHMuYXBwZW5kKGVzYykKICAgICAgICBvdXQuYXBwZW5kKCgnfCcuam9pbihwYXRzKSwgcC5uYW1lKSkKICAgIHJldHVybiBvdXQ=
+"""插件扫描、排序、执行。
+
+插件就是一个 .py 文件（也可以是一个目录带 __init__.py），里面是模块级常量 + 三个函数：
+
+    NAME    = '某某视频'           显示名
+    SITES   = ['example.com']     站点列表（界面展示、地址归类用）
+    API     = 1                   接口版本
+    ORDER   = 50                  越小越先，内置站点 10~30，yt-dlp 100，录制 200
+    EXCLUSIVE = False             True 表示这个站只走本插件，录制器不许再生成
+    PROBE_MODE = 'strict'|'soft'  入库探活：strict 失败即拒，soft 失败也放行
+
+    def match(url) -> bool
+    def resolve(url, ctx) -> dict     （返回简化流 dict，或者直接回 ctx.ytdlp() 的 info）
+    def probe(url, ctx) -> (bool, str)  可选
+
+两个目录：内置（随安装包，只读）+ 用户（%LOCALAPPDATA%\\CatPlayer\\plugins）。
+用户插件同名会覆盖内置插件，方便用户改内置行为。
+"""
+import importlib.util
+import os
+import re
+import sys
+import time
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(_DIR)
+BUILTIN_DIR = os.path.join(_DIR, 'plugins_builtin')
+
+_DATA = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'CatPlayer')
+USER_DIR = os.path.join(_DATA, 'plugins')
+SETTINGS_PATH = os.path.join(_DATA, 'settings.json')
+
+API = 1
+DEFAULT_TIMEOUT = 30
+
+
+class PluginTimeout(RuntimeError):
+    pass
+
+
+class Plugin:
+    def __init__(self, mod, path, builtin):
+        self.mod = mod
+        self.path = path
+        self.builtin = builtin
+        self.name = str(getattr(mod, 'NAME', os.path.splitext(os.path.basename(path))[0]))
+        self.sites = [str(s) for s in (getattr(mod, 'SITES', []) or [])]
+        self.api = int(getattr(mod, 'API', 1) or 1)
+        self.order = int(getattr(mod, 'ORDER', 50) or 50)
+        self.exclusive = bool(getattr(mod, 'EXCLUSIVE', False))
+        self.probe_mode = str(getattr(mod, 'PROBE_MODE', 'strict') or 'strict')
+        self.error = ''
+        self._match = getattr(mod, 'match', None)
+        self._resolve = getattr(mod, 'resolve', None)
+        self._probe = getattr(mod, 'probe', None)
+
+    @property
+    def key(self):
+        return os.path.splitext(os.path.basename(self.path))[0]
+
+    def match(self, url):
+        if not callable(self._match):
+            return False
+        try:
+            return bool(self._match(url))
+        except Exception:
+            return False
+
+    def has(self, func):
+        return callable(getattr(self, '_' + func, None))
+
+    def __repr__(self):
+        return f'<Plugin {self.name} order={self.order} builtin={self.builtin}>'
+
+
+def _settings():
+    try:
+        import json
+        with open(SETTINGS_PATH, 'r', encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def disabled_keys():
+    v = _settings().get('plugins_disabled')
+    return set(str(x) for x in (v or []))
+
+
+def _load_file(path, builtin):
+    name = 'catplayer_plugin_' + re.sub(r'[^0-9A-Za-z_]', '_', os.path.splitext(os.path.basename(path))[0])
+    try:
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+    except Exception as e:                           # noqa: BLE001
+        p = Plugin.__new__(Plugin)
+        p.mod = None
+        p.path = path
+        p.builtin = builtin
+        p.name = os.path.splitext(os.path.basename(path))[0]
+        p.sites, p.api, p.order = [], 0, 999
+        p.exclusive, p.probe_mode = False, 'strict'
+        p._match = p._resolve = p._probe = None
+        p.error = f'{type(e).__name__}: {str(e)[:160]}'
+        return p
+    return Plugin(mod, path, builtin)
+
+
+def _scan_dir(d, builtin, out, seen):
+    if not os.path.isdir(d):
+        return
+    for ent in sorted(os.listdir(d)):
+        if ent.startswith('_') or ent.startswith('.'):
+            continue
+        p = os.path.join(d, ent)
+        if os.path.isdir(p):
+            init = os.path.join(p, '__init__.py')
+            if os.path.isfile(init):
+                key = ent
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append(_load_file(init, builtin))
+            continue
+        if not ent.lower().endswith('.py'):
+            continue
+        key = os.path.splitext(ent)[0]
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(_load_file(p, builtin))
+
+
+_CACHE = {}
+
+
+def discover(force=False):
+    """扫一遍两个目录。用户插件同名覆盖内置（先扫内置，后扫用户并把同名顶掉）。"""
+    if _CACHE.get('list') is not None and not force:
+        return _CACHE['list']
+    try:
+        os.makedirs(USER_DIR, exist_ok=True)
+    except Exception:
+        pass
+    res, seen = [], set()
+    _scan_dir(BUILTIN_DIR, True, res, seen)
+    _scan_dir(USER_DIR, False, res, seen)
+    off = disabled_keys()
+    for p in res:
+        p.enabled = (p.key not in off) and (0 < p.api <= API) and not p.error
+    res.sort(key=lambda p: (p.order, p.name))
+    _CACHE['list'] = res
+    return res
+
+
+def all_plugins():
+    return discover()
+
+
+def matched(url):
+    """按 ORDER 返回所有能处理这个链接、且启用着的插件（generic 一定在最后）。"""
+    return [p for p in discover() if p.enabled and p.match(url)]
+
+
+def call(plugin, func, url, ctx, timeout=DEFAULT_TIMEOUT):
+    """跑插件里的一个函数，带超时。插件写错只影响这一次，不会带崩主程序。"""
+    import concurrent.futures as cf
+    fn = getattr(plugin.mod, func, None)
+    if not callable(fn):
+        raise AttributeError(f'{plugin.name} 没有实现 {func}()')
+    ex = cf.ThreadPoolExecutor(max_workers=1)
+    try:
+        return ex.submit(fn, url, ctx).result(timeout=timeout)
+    except cf.TimeoutError:
+        raise PluginTimeout(f'{plugin.name} {func} 超时（>{timeout}s）') from None
+    finally:
+        ex.shutdown(wait=False)
+
+
+def owner_of(url):
+    """这个域名是不是已经被某个启用着的 EXCLUSIVE 内置插件包了（录制器据此拒绝生成）。
+
+    注意只看启用的：用户在设置里停掉内置插件后，应该允许录制接管这个站。
+    """
+    for p in discover():
+        if p.exclusive and getattr(p, 'enabled', True) and p.match(url):
+            return p
+    return None
+
+
+# ---------------- 录制生成的插件 ----------------
+# 一个站点一个插件。插件本身是「模板」：按域名接管整个站，按每条链接各自缓存直链，
+# 缓存没有/过期就重新用真浏览器嗅探一次。所以录过一次之后，这个站的新视频不用再录。
+
+_TEMPLATE = '''"""{name} —— 由 CatPlayer 录制生成（站点模板，一个站一个插件）。
+
+这份插件不是"只认录制那一条视频"：
+    * match()  按域名接管整个站（PATTERNS 留空就是整站；想收窄就填正则）
+    * resolve() 每条链接分别缓存直链，缓存没有或过期就重新嗅探
+所以同一个站的新视频不用再录，直接加进歌单就能播。
+
+{note}
+"""
+NAME = {name!r}
+SITES = {sites!r}
+PATTERNS = {patterns!r}       # 留空 = 整站接管；填正则 = 只管这些页面
+API = 1
+ORDER = {order}
+PROBE_MODE = 'soft'           # 入库不阻塞，点播放那一刻才真取流
+SNIFF_HOSTS = {hosts!r}       # 媒体流可能来自这些域（录制时见过的）
+SNIFF_EXTS = {exts!r}         # 想截什么后缀
+WARM_HOME = True              # 先开站点首页停 3 秒养 cookie，再去详情页
+CLICK_PLAY = True             # 第 5/9/13 秒替用户点一下播放
+_MEDIA_TTL = {ttl}
+_SEED = {seed!r}              # 录制当时抓到的直链，过期自动作废
+
+import re as _re
+import urllib.parse as _up
+
+# 页面源码里直接写着的播放地址（zanpiancms / maccms 那套模板都是内联 player 配置）
+_MEDIA_RE = _re.compile(r'https?://[!-~]+?[.](?:m3u8|mp4)', _re.I)
+_STOP = (' ', chr(9), chr(10), chr(13), chr(34), chr(39), '<', '>', ')')
+
+
+def _host(u):
+    try:
+        return (_up.urlsplit(u).hostname or '').lower()
+    except Exception:
+        return ''
+
+
+def match(url):
+    h = _host(url)
+    if not any(h == s or h.endswith('.' + s) for s in SITES):
+        return False
+    if not PATTERNS:
+        return True
+    return any(_re.search(p, url) for p in PATTERNS)
+
+
+def _wrap(media, via):
+    return {{'url': media, 'referer': '', 'duration': 0,
+            'protocol': 'm3u8_native' if '.m3u8' in media.lower() else 'https',
+            'format_id': 'recorded-' + via,
+            'label': '录制直链' if via in ('seed', 'cache') else
+                     ('页面直链' if via == 'static' else '浏览器嗅探')}}
+
+
+def _static_media(url, ctx):
+    """先不动浏览器：源码里就写着播放地址的站，直接抠出来，省掉 20 多秒嗅探。"""
+    try:
+        raw = ctx.http_get(url, timeout=12)
+    except Exception:
+        return ''
+    if isinstance(raw, (bytes, bytearray)):
+        raw = raw.decode('utf-8', 'ignore')
+    text = str(raw or '').replace(chr(92) + '/', '/')
+    m = _MEDIA_RE.search(text)
+    if not m:
+        return ''
+    out = m.group(0)
+    rest = text[m.end():]
+    if rest.startswith('?'):                      # 有些站把 token 放在 query 里
+        j = 0
+        while j < len(rest) and j < 160 and rest[j] not in _STOP:
+            j += 1
+        out += rest[:j]
+    return out
+
+
+def resolve(url, ctx):
+    key = 'media|' + url
+    hit = ctx.cache_get(key)
+    if hit:
+        ctx.log('{{}}：命中这条链接的直链缓存'.format(NAME))
+        return _wrap(hit, 'cache')
+    seed = _SEED.get(url) or ''
+    if seed:
+        ctx.cache_set(key, seed, ttl=_MEDIA_TTL)
+        ctx.log('{{}}：用录制时留下的直链'.format(NAME))
+        return _wrap(seed, 'seed')
+    m = _static_media(url, ctx)
+    if m:
+        ctx.cache_set(key, m, ttl=_MEDIA_TTL)
+        ctx.log('{{}}：页面源码里直接拿到直链'.format(NAME))
+        return _wrap(m, 'static')
+    ctx.log('{{}}：没有缓存，开浏览器嗅探（域名族 {{}} 个）'.format(NAME, len(SNIFF_HOSTS)))
+    m = ctx.sniff_media(url, patterns=SNIFF_EXTS, timeout=28,
+                        hosts=SNIFF_HOSTS, warm_home=WARM_HOME, click_play=CLICK_PLAY)
+    ctx.cache_set(key, m, ttl=_MEDIA_TTL)
+    ctx.log('{{}}：嗅探拿到流'.format(NAME))
+    return _wrap(m, 'sniff')
+
+
+def probe(url, ctx):
+    # 录制型站点一律放行入库：真正能不能播，点播放那一刻才知道
+    return True, ''
+'''
+
+_SEED_LIMIT = 40          # 每个插件最多记住多少条录制直链
+_JUNK_HOSTS = ('mmstat.com', 'doubleclick.net', 'google-analytics.com',
+               'googlesyndication.com', 'googleadservices.com')
+_JUNK_URL_BITS = ('/log/', 'beacon', 'mmstat', '.gif', 'analytics', '/track')
+# 这些二级后缀不能当成"注册域"，否则 example.com.cn 会把整个 .com.cn 都吞进来
+_PUBLIC_SUFFIX2 = {'com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn', 'co.uk', 'org.uk',
+                   'com.hk', 'com.tw', 'com.sg', 'com.my', 'co.jp', 'co.kr', 'com.au'}
+
+
+def _registrable(host):
+    """取一个站点的注册域：www.example.com -> example.com。"""
+    parts = (host or '').split('.')
+    if len(parts) < 2:
+        return host or ''
+    tail2 = '.'.join(parts[-2:])
+    if tail2 in _PUBLIC_SUFFIX2 and len(parts) >= 3:
+        return '.'.join(parts[-3:])
+    return tail2
+
+
+_SUB_LABELS = ('www', 'm', 'v', 'k', 'wap', '3g', 'mip', 'music', 'video', 'mqq')
+
+
+def _brand(host):
+    """站点品牌标记，用来决定插件文件名：k.sina.cn 和 k.sina.com.cn 都归到 sina。"""
+    parts = (host or '').lower().split('.')
+    if len(parts) > 2 and parts[0] in _SUB_LABELS:
+        parts = parts[1:]
+    reg = _registrable('.'.join(parts))
+    return (reg.split('.')[0] if reg else '') or re.sub(r'[^0-9A-Za-z_-]', '', host or '')
+
+
+def _media_hosts(urls):
+    """从抓到的媒体地址里提炼域名族：先给注册域（cibntv.net），再给完整 host。"""
+    fam, full = [], []
+    for u in urls or []:
+        low = str(u).lower()
+        if any(b in low for b in _JUNK_URL_BITS):
+            continue
+        h = (urllib_parse_host(u) or '').lower()
+        if not h or any(j in h for j in _JUNK_HOSTS):
+            continue
+        full.append(h)
+        fam.append(_registrable(h))
+    out = []
+    for x in fam + full:
+        if x and x not in out:
+            out.append(x)
+    return out[:12]
+
+
+def _read_recorded(path):
+    """读旧插件的元数据（只做字面量解析，绝不执行文件）。"""
+    try:
+        import ast
+        with open(path, 'r', encoding='utf-8') as f:
+            tree = ast.parse(f.read())
+    except Exception:
+        return {}
+    got = {}
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id in ('NAME', 'SITES', 'PATTERNS',
+                                                    'SNIFF_HOSTS', '_SEED'):
+                try:
+                    got[t.id] = ast.literal_eval(node.value)
+                except Exception:
+                    pass
+    return {'name': got.get('NAME'), 'sites': got.get('SITES'),
+            'patterns': got.get('PATTERNS'), 'hosts': got.get('SNIFF_HOSTS'),
+            'seed': got.get('_SEED') if isinstance(got.get('_SEED'), dict) else {}}
+
+
+def recorded_path(host):
+    """同一个品牌永远只有这一个插件文件（k.sina.cn 和 k.sina.com.cn 都算 sina）。"""
+    brand = _brand(host) or _registrable(host) or host
+    return os.path.join(USER_DIR, 'recorded_' + re.sub(r'[^0-9A-Za-z_.-]', '_', brand) + '.py')
+
+
+def _write_plugin(path, name, sites, patterns, hosts, exts, seed, ttl, order, note):
+    src = _TEMPLATE.format(name=name, sites=list(sites), patterns=list(patterns),
+                           order=int(order), hosts=list(hosts), exts=tuple(exts),
+                           ttl=int(ttl), seed=dict(seed), note=note)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(src)
+    return path
+
+
+def save_recorded(url, media_url='', title='', ttl=18000, order=200, hits=None):
+    """把一次录制落成「站点插件」，返回 (路径, 站点域名, 是否合并了旧的)。
+
+    同一家站点已经录过就合并（补域名族、补直链、更新显示名），不会生成第二个文件。
+    """
+    host = ''
+    try:
+        host = (urllib_parse_host(url) or '').lower()
+    except Exception:
+        host = ''
+    if not host:
+        raise ValueError('这个链接取不到域名，没法生成插件')
+
+    os.makedirs(USER_DIR, exist_ok=True)
+    path = recorded_path(host)
+    existed = os.path.isfile(path)
+    old = _read_recorded(path) if existed else {}
+
+    sites = [str(s) for s in (old.get('sites') or [])] or [host]
+    # 同时记完整 host 和注册域：www./m./v. 这些子域都算同一个站
+    for s in (host, _registrable(host)):
+        if s and s not in sites:
+            sites.append(s)
+    patterns = list(old.get('patterns') or [])
+
+    hosts = [str(h) for h in (old.get('hosts') or [])]
+    for h in _media_hosts([media_url] + list(hits or [])):
+        if h not in hosts:
+            hosts.append(h)
+    hosts = hosts[:16]
+
+    seed = dict(old.get('seed') or {})
+    media_url = (media_url or '').strip()
+    if media_url:
+        seed[str(url)] = media_url
+    while len(seed) > _SEED_LIMIT:                      # 只留最近的
+        seed.pop(next(iter(seed)))
+
+    name = (old.get('name') or '').strip() or (title or host).strip()[:40]
+    exts = ('.m3u8',) if '.m3u8' in media_url.lower() else ('.m3u8', '.mp4', '.flv')
+    note = ('录这条的时候抓到的是 M3U8 直链，已经先存着，能秒播。'
+            if media_url else
+            '这次没抓到能用的直链，直接走嗅探；等你在真机上播一次就会开始缓存。')
+    _write_plugin(path, name, sites, patterns, hosts, exts, seed, ttl, order, note)
+    discover(force=True)
+    return path, host, bool(existed)
+
+def urllib_parse_host(url):
+    import urllib.parse
+    return urllib.parse.urlsplit(str(url)).hostname or ''
+
+
+def user_dir():
+    try:
+        os.makedirs(USER_DIR, exist_ok=True)
+    except Exception:
+        pass
+    return USER_DIR
+
+
+def migrate_legacy():
+    """把录制插件收敛成「一家站点一个文件」。
+
+    处理两种历史遗留：
+      1. v1.3.0 的旧模板——一条视频一个插件、直链写死、按完整 host 命名
+      2. 新模板但文件名不是品牌名（recorded_sina.cn.py 和 recorded_sina.com.cn.py 并存的）
+    文件不删，挪到 plugins/_legacy/ 留底，确认没问题可以自己清理。
+    """
+    if not os.path.isdir(USER_DIR):
+        return []
+    plans = {}
+    for ent in sorted(os.listdir(USER_DIR)):
+        if not ent.lower().endswith('.py') or ent.startswith('_'):
+            continue
+        path = os.path.join(USER_DIR, ent)
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                src = f.read()
+        except Exception:
+            continue
+        is_new = 'SNIFF_HOSTS' in src
+        if not is_new and '_MEDIA_KIND' not in src:
+            continue                                  # 用户自己写的插件，不碰
+        meta = _read_recorded(path)
+        sites = [str(s) for s in (meta.get('sites') or []) if s]
+        if not sites:
+            continue
+        target = recorded_path(sites[0])
+        if os.path.abspath(target) == os.path.abspath(path):
+            continue                                  # 名字已经规范
+        plans.setdefault(target, []).append((path, meta))
+
+    moved = []
+    for target, items in plans.items():
+        base = _read_recorded(target) if os.path.isfile(target) else {}
+        name = (base.get('name') or '').strip()
+        sites = [str(s) for s in (base.get('sites') or [])]
+        hosts = [str(h) for h in (base.get('hosts') or [])]
+        patterns = list(base.get('patterns') or [])
+        seed = dict(base.get('seed') or {})
+        for path, m in items:
+            if not name and m.get('name'):
+                name = str(m['name']).strip()
+            for s in (m.get('sites') or []):
+                if s and s not in sites:
+                    sites.append(s)
+            for h in (m.get('hosts') or []):
+                if h and h not in hosts:
+                    hosts.append(h)
+            for k, v in (m.get('seed') or {}).items():
+                if k and v:
+                    seed.setdefault(k, v)
+        if not sites:
+            continue
+        try:
+            _write_plugin(target, name or sites[0], sites, patterns, hosts[:16],
+                          ['.m3u8', '.mp4', '.flv'], seed, 18000, 200,
+                          '这是自动合并出来的站点插件：同一品牌下的多个域名归到了一起，'
+                          '以后这个站的新视频不用再录。')
+        except Exception:
+            continue
+        bdir = os.path.join(USER_DIR, '_legacy')
+        try:
+            os.makedirs(bdir, exist_ok=True)
+        except Exception:
+            pass
+        for path, _ in items:
+            try:
+                import shutil
+                shutil.move(path, os.path.join(bdir, os.path.basename(path)))
+                moved.append(os.path.basename(path))
+            except Exception:
+                pass
+    if moved:
+        discover(force=True)
+    return moved
+
+def site_labels():
+    """给 classify_url / site_of 用的 (正则, 显示名) 列表，由插件汇总。"""
+    out = []
+    for p in discover():
+        if not p.sites:
+            continue
+        pats = []
+        for s in p.sites:
+            esc = re.escape(s).replace(r'\.', r'\.')
+            pats.append(esc)
+        out.append(('|'.join(pats), p.name))
+    return out

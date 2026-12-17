@@ -1,1 +1,24 @@
-IiIi5ZOU5ZOp5ZOU5ZOp77ya5rK/55SoIHl0LWRscCDop6PmnpDvvIjlkozmlLnpgKDliY3lrozlhajkuIDmoLfvvInvvIzlj6rmmK/lpZfmiJDmj5Lku7blvaLlvI/jgIIiIiIKCk5BTUUgPSAn5ZOU5ZOp5ZOU5ZOpJwpTSVRFUyA9IFsnYmlsaWJpbGkuY29tJywgJ2IyMy50diddCkFQSSA9IDEKT1JERVIgPSA0MApFWENMVVNJVkUgPSBUcnVlCgoKZGVmIG1hdGNoKHVybCk6CiAgICBsb3cgPSBzdHIodXJsIG9yICcnKS5sb3dlcigpCiAgICByZXR1cm4gJ2JpbGliaWxpLmNvbScgaW4gbG93IG9yICdiMjMudHYnIGluIGxvdwoKCmRlZiByZXNvbHZlKHVybCwgY3R4KToKICAgIGluZm8gPSBjdHgueXRkbHAodXJsKQogICAgaWYgaXNpbnN0YW5jZShpbmZvLCBkaWN0KToKICAgICAgICBpbmZvLnNldGRlZmF1bHQoJ19jYXRfbGFiZWwnLCAnQuermSB5dC1kbHAnKQogICAgcmV0dXJuIGluZm8KCgpkZWYgcHJvYmUodXJsLCBjdHgpOgogICAgaW5mbyA9IHJlc29sdmUodXJsLCBjdHgpCiAgICByZXR1cm4gVHJ1ZSwgc3RyKChpbmZvIG9yIHt9KS5nZXQoJ3RpdGxlJykgb3IgJycpLnN0cmlwKCk=
+"""哔哩哔哩：沿用 yt-dlp 解析（和改造前完全一样），只是套成插件形式。"""
+
+NAME = '哔哩哔哩'
+SITES = ['bilibili.com', 'b23.tv']
+API = 1
+ORDER = 40
+EXCLUSIVE = True
+
+
+def match(url):
+    low = str(url or '').lower()
+    return 'bilibili.com' in low or 'b23.tv' in low
+
+
+def resolve(url, ctx):
+    info = ctx.ytdlp(url)
+    if isinstance(info, dict):
+        info.setdefault('_cat_label', 'B站 yt-dlp')
+    return info
+
+
+def probe(url, ctx):
+    info = resolve(url, ctx)
+    return True, str((info or {}).get('title') or '').strip()

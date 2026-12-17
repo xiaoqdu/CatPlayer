@@ -1,1 +1,47 @@
-IyAtLS0tIOS+nei1luS4juWkp+S9k+enr+S6jOi/m+WItu+8iOeUqOiEmuacrOmHjeaWsOaLieWPliAvIOaJk+WMhe+8jOS4jei/m+S7k+W6k++8iS0tLS0KLnB5bGlicy8KeXQtZGxwLwpidWlsZC8KZGlzdC8KZG93bmxvYWRzLwpwYWNrYWdpbmcvcGF5bG9hZC56aXAKcGFja2FnaW5nL2luaXRpYWwvCiouZXhlCgojIC0tLS0g5Liq5Lq65pWw5o2u5LiO55m75b2V5oCB77yI57ud5a+55LiN6IO95o+Q5Lqk77yJLS0tLQpjYXRwbGF5ZXIvY29va2llcy8KY2F0cGxheWVyL3BsYXlsaXN0Lmpzb24KY2F0cGxheWVyL3BsYXlsaXN0LmJhay5qc29uCmNhdHBsYXllci9oaXN0b3J5Lmpzb24KY2F0cGxheWVyL3NldHRpbmdzLmpzb24KY2F0cGxheWVyL19mcmFtZS5wbmcKY2F0cGxheWVyL3ByZXZpZXcvCmNhdHBsYXllci/lkK/liqjnjKvlpLTmkq3mlL7lmaguYmF0CioubG9nCiouZXJyCgojIC0tLS0gUHl0aG9uIC8g57yW6L6R5ZmoIC0tLS0KX19weWNhY2hlX18vCioucHlbY29kXQoudmVudi8KLnZzY29kZS8KLmlkZWEvCi5EU19TdG9yZQpwYWNrYWdpbmcvLnB5dGhvbl9wYXRoCnYyNV8qLnBuZwp2MjZfKi5wbmcKX3BsLnBuZwpfKi5wbmcKY2F0cGxheWVyL190XyoucHkKCiMg5p6E5bu65pel5b+XCmJ1aWxkX2xvZy50eHQKCmNhdHBsYXllci9kaW5nLndhdgoKIyDkuKrkurrno4HluKYv5q2M5Y2V5pWw5o2u5LiO6KeG6aKR5Yi25L2c5Lit6Ze05Lqn54mpCmNhdHBsYXllci90YXBlcy5qc29uCnZpZGVvLwo=
+# ---- 依赖与大体积二进制（用脚本重新拉取 / 打包，不进仓库）----
+.pylibs/
+yt-dlp/
+build/
+dist/
+downloads/
+packaging/payload.zip
+packaging/initial/
+*.exe
+
+# ---- 个人数据与登录态（绝对不能提交）----
+catplayer/cookies/
+catplayer/playlist.json
+catplayer/playlist.bak.json
+catplayer/history.json
+catplayer/settings.json
+catplayer/_frame.png
+catplayer/preview/
+catplayer/启动猫头播放器.bat
+*.log
+*.err
+
+# ---- Python / 编辑器 ----
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+packaging/.python_path
+v25_*.png
+v26_*.png
+_pl.png
+_*.png
+catplayer/_t_*.py
+
+# 构建日志
+build_log.txt
+
+catplayer/ding.wav
+
+# 个人磁带/歌单数据与视频制作中间产物
+catplayer/tapes.json
+catplayer/progress.json
+catplayer/last_play.json
+catplayer/run_new.*
+video/

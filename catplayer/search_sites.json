@@ -1,1 +1,38 @@
-ewogInd3dy5sZS5jb20iOiB7CiAgInZpYSI6ICJydWxlIiwKICAicGF0dGVybiI6ICJteS5sZS5jb20vIiwKICAicGFnZSI6ICJodHRwczovL3d3dy5sZS5jb20vdHYvNzM4NjguaHRtbCIsCiAgImNvdW50IjogMiwKICAiYXQiOiAxNzk3MTU2MDA4CiB9LAogInR2LmxlLmNvbSI6IHsKICAidmlhIjogImxsbSIsCiAgInBhdHRlcm4iOiAiIiwKICAicGFnZSI6ICJodHRwczovL3R2LmxlLmNvbS9penQvbGFuZ3lhYmFuZy8iLAogICJjb3VudCI6IDUzLAogICJtb2RlbCI6ICJxd2VuMi41dmw6N2IiLAogICJhdCI6IDE3OTcxNTg0OTYKIH0sCiAid3d3Lmp1bWVpYmFuZy5jb20iOiB7CiAgInZpYSI6ICJydWxlIiwKICAicGF0dGVybiI6ICJ3d3cuanVtZWliYW5nLmNvbS9wbGF5LyovKi5odG1sIiwKICAicGFnZSI6ICJodHRwczovL3d3dy5qdW1laWJhbmcuY29tL2ZsaW0vNzQwNjg2MDkuaHRtbCIsCiAgImNvdW50IjogMTgsCiAgImF0IjogMTc5NzIxMDM3NQogfSwKICJ3d3cueXVueS5hcHAiOiB7CiAgInZpYSI6ICJydWxlIiwKICAicGF0dGVybiI6ICJ3d3cueXVueS5hcHAvdmlkZW9QbGF5ZXIvKj9kZXRhaWxJZD0qIiwKICAicGFnZSI6ICJodHRwczovL3d3dy55dW55LmFwcC92aWRlb0RldGFpbC80MTM4NDgiLAogICJjb3VudCI6IDEyLAogICJhdCI6IDE3OTcyMTczMzQKIH0KfQ==
+{
+ "www.le.com": {
+  "via": "rule",
+  "pattern": "my.le.com/",
+  "page": "https://www.le.com/tv/73868.html",
+  "count": 2,
+  "at": 1797156008
+ },
+ "tv.le.com": {
+  "via": "llm",
+  "pattern": "",
+  "page": "https://tv.le.com/izt/langyabang/",
+  "count": 53,
+  "model": "qwen2.5vl:7b",
+  "at": 1797158496
+ },
+ "www.jumeibang.com": {
+  "via": "rule",
+  "pattern": "www.jumeibang.com/play/*/*.html",
+  "page": "https://www.jumeibang.com/flim/74068609.html",
+  "count": 18,
+  "at": 1797210375
+ },
+ "www.yuny.app": {
+  "via": "rule",
+  "pattern": "www.yuny.app/videoPlayer/*?detailId=*",
+  "page": "https://www.yuny.app/videoDetail/413848",
+  "count": 12,
+  "at": 1797217334
+ },
+ "hanju-vod.com": {
+  "via": "rule",
+  "pattern": "hanju-1.com/nf-play/*-*-*.html",
+  "page": "https://hanju-1.com/nf-detail/17598.html",
+  "count": 5,
+  "at": 1797499164
+ }
+}

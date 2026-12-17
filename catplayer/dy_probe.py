@@ -1,1 +1,195 @@
-IiIi5oqW6Z+z5Y+W5rWB5YWc5bqV77ya55SoIENocm9tZSArIENEUCDmiKogYXdlbWUvZGV0YWlsIOWTjeW6lOaLvyBwbGF5X2FkZHLjgIIKCuS4uuS7gOS5iOS4jeeUqCB5dC1kbHDvvJrmipbpn7Mgd2ViIOivpuaDheaOpeWPo+imgSBzX3Zfd2ViX2lkIC8gYV9ib2d1cyDov5nnsbvmtY/op4jlmajph4znlJ/miJDnmoQK562+5ZCN77yM5Yy/5ZCN5ZKM5Lyq6YCgIGNvb2tpZSDpg73kvJrooqvmi5LvvIjlrp7mtYvkuInnp40gY29va2llIOe7hOWQiOWFqOWksei0pe+8ieOAguiuqeecn+a1j+iniOWZqOi3keS4gOmBjQpKU++8jOaIkeS7rOWcqOe9kee7nOWxguaKiiBKU09OIOaIquS4i+adpe+8jOi/meaYr+ebruWJjeWUr+S4gOeos+WumueahOi3r+OAggoK5Y+q5YGa44CM5Y+W5Zyw5Z2A44CN77yM5LiN5LiL6L2944CC6LCD55So77yaZG91eWluX3BsYXlfdXJsKCc3Njk2NDY5OTM1MDM1MzIxNjM4JykK6L+U5ZueIHsndGl0bGUnLCdkdXJhdGlvbicsJ3VybCcsJ3JlZmVyZXInLCd1YSd977yb5aSx6LSl5oqbIFJ1bnRpbWVFcnJvcuOAggoiIiIKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCByZQppbXBvcnQgc3VicHJvY2VzcwppbXBvcnQgc3lzCmltcG9ydCB0ZW1wZmlsZQppbXBvcnQgdGltZQppbXBvcnQgdXJsbGliLnJlcXVlc3QKCkJBU0UgPSBvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpKQpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5qb2luKEJBU0UsICcucHlsaWJzJykpCmltcG9ydCB3ZWJzb2NrZXQgICMgbm9xYTogRTQwMgoKQ0hST01FX1BBVEhTID0gWwogICAgcidDOlxQcm9ncmFtIEZpbGVzXEdvb2dsZVxDaHJvbWVcQXBwbGljYXRpb25cY2hyb21lLmV4ZScsCiAgICBvcy5wYXRoLmV4cGFuZHZhcnMociclTE9DQUxBUFBEQVRBJVxHb29nbGVcQ2hyb21lXEFwcGxpY2F0aW9uXGNocm9tZS5leGUnKSwKICAgIHInQzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxNaWNyb3NvZnRcRWRnZVxBcHBsaWNhdGlvblxtc2VkZ2UuZXhlJywKXQpVQSA9ICgnTW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2ICcKICAgICAgJyhLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzE1Ni4wLjAuMCBTYWZhcmkvNTM3LjM2JykKCgpkZWYgZmluZF9icm93c2VyKCk6CiAgICBmb3IgcCBpbiBDSFJPTUVfUEFUSFM6CiAgICAgICAgaWYgb3MucGF0aC5pc2ZpbGUocCk6CiAgICAgICAgICAgIHJldHVybiBwCiAgICByYWlzZSBSdW50aW1lRXJyb3IoJ+aJvuS4jeWIsCBDaHJvbWUvRWRnZScpCgoKZGVmIGF3ZW1lX2lkKHMpOgogICAgIiIi5LuO5ZCE56eN5oqW6Z+z6ZO+5o6l6YeM5oqg5Ye6IGF3ZW1lX2lk77yIbW9kYWxfaWQgLyB2aWQgLyAvdmlkZW8vIC8gL25vdGUvIOmDveiupO+8ieOAgiIiIgogICAgcyA9IHN0cihzIG9yICcnKS5zdHJpcCgpCiAgICBmb3IgcGF0IGluIChyJ21vZGFsX2lkPShcZHsxNSwyNX0pJywgcicvdmlkZW8vKFxkezE1LDI1fSknLCByJy9ub3RlLyhcZHsxNSwyNX0pJywKICAgICAgICAgICAgICAgIHInWz8mXXZpZD0oXGR7MTUsMjV9KScsIHInaXRlbV9pZHM9KFxkezE1LDI1fSknKToKICAgICAgICBtID0gcmUuc2VhcmNoKHBhdCwgcykKICAgICAgICBpZiBtOgogICAgICAgICAgICByZXR1cm4gbS5ncm91cCgxKQogICAgaWYgcmUuZnVsbG1hdGNoKHInXGR7MTUsMjV9Jywgcyk6CiAgICAgICAgcmV0dXJuIHMKICAgIHJldHVybiAnJwoKCmRlZiBfZnJlZV9wb3J0KCk6CiAgICBpbXBvcnQgc29ja2V0CiAgICBzID0gc29ja2V0LnNvY2tldCgpCiAgICB0cnk6CiAgICAgICAgcy5iaW5kKCgnMTI3LjAuMC4xJywgMCkpCiAgICAgICAgcmV0dXJuIHMuZ2V0c29ja25hbWUoKVsxXQogICAgZmluYWxseToKICAgICAgICBzLmNsb3NlKCkKCgpkZWYgX3JtdHJlZShwKToKICAgIGltcG9ydCBzaHV0aWwKICAgIHRyeToKICAgICAgICBzaHV0aWwucm10cmVlKHAsIGlnbm9yZV9lcnJvcnM9VHJ1ZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcGFzcwoKCmNsYXNzIF9DRFA6CiAgICBkZWYgX19pbml0X18oc2VsZiwgd3NfdXJsLCB0aW1lb3V0PTgpOgogICAgICAgIHNlbGYud3MgPSB3ZWJzb2NrZXQuY3JlYXRlX2Nvbm5lY3Rpb24od3NfdXJsLCB0aW1lb3V0PXRpbWVvdXQpCiAgICAgICAgc2VsZi53cy5zZXR0aW1lb3V0KDIpCiAgICAgICAgc2VsZi5pZCA9IDAKCiAgICBkZWYgc2VuZChzZWxmLCBtZXRob2QsIHBhcmFtcz1Ob25lLCBzZXNzaW9uPU5vbmUpOgogICAgICAgIHNlbGYuaWQgKz0gMQogICAgICAgIG1zZyA9IHsnaWQnOiBzZWxmLmlkLCAnbWV0aG9kJzogbWV0aG9kLCAncGFyYW1zJzogcGFyYW1zIG9yIHt9fQogICAgICAgIGlmIHNlc3Npb246CiAgICAgICAgICAgIG1zZ1snc2Vzc2lvbklkJ10gPSBzZXNzaW9uCiAgICAgICAgc2VsZi53cy5zZW5kKGpzb24uZHVtcHMobXNnKSkKICAgICAgICByZXR1cm4gc2VsZi5pZAoKICAgIGRlZiByZWN2X3VudGlsKHNlbGYsIHJlcV9pZCwgYnVkZ2V0PTEwKToKICAgICAgICAiIiLnrYnliLDmjIflrpogaWQg55qE5ZON5bqU77yb5pyA5aSa562JIGJ1ZGdldCDnp5LvvIznrYnkuI3liLDlsLHmipvplJnvvIznu53kuI3ml6DpmZDovazlnIjjgIIiIiIKICAgICAgICBlbmQgPSB0aW1lLnRpbWUoKSArIGJ1ZGdldAogICAgICAgIHdoaWxlIHRpbWUudGltZSgpIDwgZW5kOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICByYXcgPSBzZWxmLndzLnJlY3YoKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaWYgbm90IHJhdzoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIG1zZyA9IGpzb24ubG9hZHMocmF3KQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaWYgbXNnLmdldCgnaWQnKSA9PSByZXFfaWQ6CiAgICAgICAgICAgICAgICByZXR1cm4gbXNnCiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCdDRFAg562J5ZON5bqU6LaF5pe2JykKCgpkZWYgZG91eWluX3BsYXlfdXJsKHZpZCwgdGltZW91dD00MCwgaGVhZGVkPUZhbHNlKToKICAgIHZpZCA9IGF3ZW1lX2lkKHZpZCkgb3Igc3RyKHZpZCkKICAgIHVybCA9IGYnaHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby97dmlkfScKICAgIGV4ZSA9IGZpbmRfYnJvd3NlcigpCiAgICBwb3J0ID0gX2ZyZWVfcG9ydCgpICAgICAgICAgICMg5q+P5Zue5o2i56uv5Y+j77ya5Zu65a6aIDkzMzMg5Lya5pKe5LiK5LiK5qyh5rKh6YCA5bmy5YeA55qE5rWP6KeI5ZmoCiAgICBwcm9maWxlID0gb3MucGF0aC5qb2luKHRlbXBmaWxlLmdldHRlbXBkaXIoKSwgJ2NhdHBsYXllcl9keV9wcm9mXyVkJyAlIHBvcnQpCiAgICBjbWQgPSBbZXhlLCBmJy0tcmVtb3RlLWRlYnVnZ2luZy1wb3J0PXtwb3J0fScsIGYnLS11c2VyLWRhdGEtZGlyPXtwcm9maWxlfScsCiAgICAgICAgICAgJy0tbm8tZmlyc3QtcnVuJywgJy0tbm8tZGVmYXVsdC1icm93c2VyLWNoZWNrJywKICAgICAgICAgICAnLS1kaXNhYmxlLWJsaW5rLWZlYXR1cmVzPUF1dG9tYXRpb25Db250cm9sbGVkJywgJ2Fib3V0OmJsYW5rJ10KICAgIGlmIG5vdCBoZWFkZWQ6CiAgICAgICAgY21kLmluc2VydCgxLCAnLS1oZWFkbGVzcz1uZXcnKQogICAgcHJvYyA9IHN1YnByb2Nlc3MuUG9wZW4oY21kLCBzdGRvdXQ9c3VicHJvY2Vzcy5ERVZOVUxMLCBzdGRlcnI9c3VicHJvY2Vzcy5ERVZOVUxMLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgY3JlYXRpb25mbGFncz0oMHgwODAwMDAwMCBpZiBvcy5uYW1lID09ICdudCcgZWxzZSAwKSkKICAgIGRldGFpbCA9IE5vbmUKICAgIHRyeToKICAgICAgICBlbmQgPSB0aW1lLnRpbWUoKSArIDE1CiAgICAgICAgdmVyID0gTm9uZQogICAgICAgIHdoaWxlIHRpbWUudGltZSgpIDwgZW5kOgogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4oZidodHRwOi8vMTI3LjAuMC4xOntwb3J0fS9qc29uL3ZlcnNpb24nLCB0aW1lb3V0PTEuNSkgYXMgcjoKICAgICAgICAgICAgICAgICAgICB2ZXIgPSBqc29uLmxvYWRzKHIucmVhZCgpKQogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMC4zKQogICAgICAgIGlmIG5vdCB2ZXI6CiAgICAgICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcign5rWP6KeI5ZmoIENEUCDmsqHotbfmnaUnKQogICAgICAgIGNkcCA9IF9DRFAodmVyWyd3ZWJTb2NrZXREZWJ1Z2dlclVybCddKQogICAgICAgIHRpZCA9IGNkcC5yZWN2X3VudGlsKGNkcC5zZW5kKCdUYXJnZXQuY3JlYXRlVGFyZ2V0Jywgeyd1cmwnOiAnYWJvdXQ6YmxhbmsnfSkpWydyZXN1bHQnXVsndGFyZ2V0SWQnXQogICAgICAgIHNpZCA9IGNkcC5yZWN2X3VudGlsKGNkcC5zZW5kKCdUYXJnZXQuYXR0YWNoVG9UYXJnZXQnLCB7J3RhcmdldElkJzogdGlkLCAnZmxhdHRlbic6IFRydWV9KSlbJ3Jlc3VsdCddWydzZXNzaW9uSWQnXQogICAgICAgIGNkcC5zZW5kKCdOZXR3b3JrLmVuYWJsZScsIHt9LCBzaWQpCiAgICAgICAgY2RwLnNlbmQoJ1BhZ2UuZW5hYmxlJywge30sIHNpZCkKICAgICAgICBjZHAuc2VuZCgnUGFnZS5uYXZpZ2F0ZScsIHsndXJsJzogdXJsfSwgc2lkKQogICAgICAgIGRlYWRsaW5lID0gdGltZS50aW1lKCkgKyB0aW1lb3V0CiAgICAgICAgd2hpbGUgdGltZS50aW1lKCkgPCBkZWFkbGluZToKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcmF3ID0gY2RwLndzLnJlY3YoKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgY29udGludWUgICAgICAgICAgIyDljZXmrKEgMiDnp5LmsqHmtojmga/kuI3nrpflpLHotKXvvIzmlbTkvZMgZGVhZGxpbmUg5YWc5bqVCiAgICAgICAgICAgIGlmIG5vdCByYXc6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBtc2cgPSBqc29uLmxvYWRzKHJhdykKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGlmIG1zZy5nZXQoJ21ldGhvZCcpICE9ICdOZXR3b3JrLnJlc3BvbnNlUmVjZWl2ZWQnOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgdSA9IG1zZ1sncGFyYW1zJ11bJ3Jlc3BvbnNlJ10uZ2V0KCd1cmwnLCAnJykKICAgICAgICAgICAgaWYgJ2F3ZW1lL3YxL3dlYi9hd2VtZS9kZXRhaWwnIGluIHUgb3IgJ2F3ZW1lL2RldGFpbCcgaW4gdToKICAgICAgICAgICAgICAgIHJpZCA9IGNkcC5zZW5kKCdOZXR3b3JrLmdldFJlc3BvbnNlQm9keScsIHsncmVxdWVzdElkJzogbXNnWydwYXJhbXMnXVsncmVxdWVzdElkJ119LCBzaWQpCiAgICAgICAgICAgICAgICBib2R5ID0gY2RwLnJlY3ZfdW50aWwocmlkLCBidWRnZXQ9bWF4KDIsIGRlYWRsaW5lIC0gdGltZS50aW1lKCkpKQogICAgICAgICAgICAgICAgaWYgJ3Jlc3VsdCcgaW4gYm9keToKICAgICAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgICAgIGRldGFpbCA9IGpzb24ubG9hZHMoYm9keVsncmVzdWx0J11bJ2JvZHknXSkKICAgICAgICAgICAgICAgICAgICAgICAgaWYgZGV0YWlsLmdldCgnYXdlbWVfZGV0YWlsJyk6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgICAgICAgICAgICAgIHBhc3MKICAgIGZpbmFsbHk6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBwcm9jLnRlcm1pbmF0ZSgpCiAgICAgICAgICAgIHByb2Mud2FpdCh0aW1lb3V0PTQpCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcHJvYy5raWxsKCkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICBfcm10cmVlKHByb2ZpbGUpCgogICAgaWYgbm90IGRldGFpbDoKICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ+ayoeaIquWIsOivpuaDheaVsOaNru+8iOaKlumfs+WPr+iDveW8ueS6humqjOivgeegge+8iScpCiAgICBhdyA9IGRldGFpbC5nZXQoJ2F3ZW1lX2RldGFpbCcpIG9yIHt9CiAgICB2aWRlbyA9IGF3LmdldCgndmlkZW8nKSBvciB7fQogICAgdXJscyA9ICh2aWRlby5nZXQoJ3BsYXlfYWRkcicpIG9yIHt9KS5nZXQoJ3VybF9saXN0Jykgb3IgW10KICAgIGJyID0gdmlkZW8uZ2V0KCdiaXRfcmF0ZScpIG9yIFtdCiAgICBpZiBicjoKICAgICAgICBmb3IgYiBpbiBzb3J0ZWQoYnIsIGtleT1sYW1iZGEgeDogLSh4LmdldCgnYml0X3JhdGUnKSBvciAwKSk6CiAgICAgICAgICAgIHUyID0gKGIuZ2V0KCdwbGF5X2FkZHInKSBvciB7fSkuZ2V0KCd1cmxfbGlzdCcpIG9yIFtdCiAgICAgICAgICAgIGlmIHUyOgogICAgICAgICAgICAgICAgdXJscyA9IHUyCiAgICAgICAgICAgICAgICBicmVhawogICAgaWYgbm90IHVybHM6CiAgICAgICAgcmFpc2UgUnVudGltZUVycm9yKCfor6bmg4Xph4zmsqHmnIkgcGxheV9hZGRyJykKICAgIHJldHVybiB7J3RpdGxlJzogKGF3LmdldCgnZGVzYycpIG9yICcnKS5zdHJpcCgpIG9yIHZpZCwKICAgICAgICAgICAgJ2R1cmF0aW9uJzogcm91bmQoKHZpZGVvLmdldCgnZHVyYXRpb24nKSBvciAwKSAvIDEwMDAsIDEpLAogICAgICAgICAgICAndXJsJzogdXJsc1swXSwgJ3JlZmVyZXInOiAnaHR0cHM6Ly93d3cuZG91eWluLmNvbS8nLCAndWEnOiBVQSwKICAgICAgICAgICAgJ2lkJzogYXcuZ2V0KCdhd2VtZV9pZCcpIG9yIHZpZH0KCgppZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgogICAgciA9IGRvdXlpbl9wbGF5X3VybChzeXMuYXJndlsxXSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlICc3Njk2NDY5OTM1MDM1MzIxNjM4JywKICAgICAgICAgICAgICAgICAgICAgICAgaGVhZGVkPSctLWhlYWRlZCcgaW4gc3lzLmFyZ3YpCiAgICBmb3IgaywgdiBpbiByLml0ZW1zKCk6CiAgICAgICAgcHJpbnQoZid7a306IHtzdHIodilbOjEyMF19Jyk=
+"""抖音取流兜底：用 Chrome + CDP 截 aweme/detail 响应拿 play_addr。
+
+为什么不用 yt-dlp：抖音 web 详情接口要 s_v_web_id / a_bogus 这类浏览器里生成的
+签名，匿名和伪造 cookie 都会被拒（实测三种 cookie 组合全失败）。让真浏览器跑一遍
+JS，我们在网络层把 JSON 截下来，这是目前唯一稳定的路。
+
+只做「取地址」，不下载。调用：douyin_play_url('7696469935035321638')
+返回 {'title','duration','url','referer','ua'}；失败抛 RuntimeError。
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, '.pylibs'))
+import websocket  # noqa: E402
+
+CHROME_PATHS = [
+    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+    os.path.expandvars(r'%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe'),
+    r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+]
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36')
+
+
+def find_browser():
+    for p in CHROME_PATHS:
+        if os.path.isfile(p):
+            return p
+    raise RuntimeError('找不到 Chrome/Edge')
+
+
+def aweme_id(s):
+    """从各种抖音链接里抠出 aweme_id（modal_id / vid / /video/ / /note/ 都认）。"""
+    s = str(s or '').strip()
+    for pat in (r'modal_id=(\d{15,25})', r'/video/(\d{15,25})', r'/note/(\d{15,25})',
+                r'[?&]vid=(\d{15,25})', r'item_ids=(\d{15,25})'):
+        m = re.search(pat, s)
+        if m:
+            return m.group(1)
+    if re.fullmatch(r'\d{15,25}', s):
+        return s
+    return ''
+
+
+def _free_port():
+    import socket
+    s = socket.socket()
+    try:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
+    finally:
+        s.close()
+
+
+def _rmtree(p):
+    import shutil
+    try:
+        shutil.rmtree(p, ignore_errors=True)
+    except Exception:
+        pass
+
+
+class _CDP:
+    def __init__(self, ws_url, timeout=8):
+        self.ws = websocket.create_connection(ws_url, timeout=timeout)
+        self.ws.settimeout(2)
+        self.id = 0
+
+    def send(self, method, params=None, session=None):
+        self.id += 1
+        msg = {'id': self.id, 'method': method, 'params': params or {}}
+        if session:
+            msg['sessionId'] = session
+        self.ws.send(json.dumps(msg))
+        return self.id
+
+    def recv_until(self, req_id, budget=10):
+        """等到指定 id 的响应；最多等 budget 秒，等不到就抛错，绝不无限转圈。"""
+        end = time.time() + budget
+        while time.time() < end:
+            try:
+                raw = self.ws.recv()
+            except Exception:
+                continue
+            if not raw:
+                continue
+            try:
+                msg = json.loads(raw)
+            except Exception:
+                continue
+            if msg.get('id') == req_id:
+                return msg
+        raise RuntimeError('CDP 等响应超时')
+
+
+def douyin_play_url(vid, timeout=40, headed=False):
+    vid = aweme_id(vid) or str(vid)
+    url = f'https://www.douyin.com/video/{vid}'
+    exe = find_browser()
+    port = _free_port()          # 每回换端口：固定 9333 会撞上上次没退干净的浏览器
+    profile = os.path.join(tempfile.gettempdir(), 'catplayer_dy_prof_%d' % port)
+    cmd = [exe, f'--remote-debugging-port={port}', f'--user-data-dir={profile}',
+           '--no-first-run', '--no-default-browser-check',
+           '--disable-blink-features=AutomationControlled', 'about:blank']
+    if not headed:
+        cmd.insert(1, '--headless=new')
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            creationflags=(0x08000000 if os.name == 'nt' else 0))
+    detail = None
+    try:
+        end = time.time() + 15
+        ver = None
+        while time.time() < end:
+            try:
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/json/version', timeout=1.5) as r:
+                    ver = json.loads(r.read())
+                break
+            except Exception:
+                time.sleep(0.3)
+        if not ver:
+            raise RuntimeError('浏览器 CDP 没起来')
+        cdp = _CDP(ver['webSocketDebuggerUrl'])
+        tid = cdp.recv_until(cdp.send('Target.createTarget', {'url': 'about:blank'}))['result']['targetId']
+        sid = cdp.recv_until(cdp.send('Target.attachToTarget', {'targetId': tid, 'flatten': True}))['result']['sessionId']
+        cdp.send('Network.enable', {}, sid)
+        cdp.send('Page.enable', {}, sid)
+        cdp.send('Page.navigate', {'url': url}, sid)
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            try:
+                raw = cdp.ws.recv()
+            except Exception:
+                continue          # 单次 2 秒没消息不算失败，整体 deadline 兜底
+            if not raw:
+                continue
+            try:
+                msg = json.loads(raw)
+            except Exception:
+                continue
+            if msg.get('method') != 'Network.responseReceived':
+                continue
+            u = msg['params']['response'].get('url', '')
+            if 'aweme/v1/web/aweme/detail' in u or 'aweme/detail' in u:
+                rid = cdp.send('Network.getResponseBody', {'requestId': msg['params']['requestId']}, sid)
+                body = cdp.recv_until(rid, budget=max(2, deadline - time.time()))
+                if 'result' in body:
+                    try:
+                        detail = json.loads(body['result']['body'])
+                        if detail.get('aweme_detail'):
+                            break
+                    except Exception:
+                        pass
+    finally:
+        try:
+            proc.terminate()
+            proc.wait(timeout=4)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        _rmtree(profile)
+
+    if not detail:
+        raise RuntimeError('没截到详情数据（抖音可能弹了验证码）')
+    aw = detail.get('aweme_detail') or {}
+    video = aw.get('video') or {}
+    urls = (video.get('play_addr') or {}).get('url_list') or []
+    br = video.get('bit_rate') or []
+    if br:
+        for b in sorted(br, key=lambda x: -(x.get('bit_rate') or 0)):
+            u2 = (b.get('play_addr') or {}).get('url_list') or []
+            if u2:
+                urls = u2
+                break
+    if not urls:
+        raise RuntimeError('详情里没有 play_addr')
+    return {'title': (aw.get('desc') or '').strip() or vid,
+            'duration': round((video.get('duration') or 0) / 1000, 1),
+            'url': urls[0], 'referer': 'https://www.douyin.com/', 'ua': UA,
+            'id': aw.get('aweme_id') or vid}
+
+
+if __name__ == '__main__':
+    r = douyin_play_url(sys.argv[1] if len(sys.argv) > 1 else '7696469935035321638',
+                        headed='--headed' in sys.argv)
+    for k, v in r.items():
+        print(f'{k}: {str(v)[:120]}')

@@ -1,1 +1,76 @@
-IiIi5b+r5omL77yaeXQtZGxwIOayoeacieW/q+aJi+ino+aekOWZqO+8jOaUueivu+WIhuS6q+mhteiHquW4pueahCBwaG90b1VybO+8iG1wNCDnm7Tpk77vvInjgIIiIiIKaW1wb3J0IGpzb24KaW1wb3J0IHJlCgpOQU1FID0gJ+W/q+aJiycKU0lURVMgPSBbJ2t1YWlzaG91LmNvbScsICdjaGVuemhvbmd0ZWNoLmNvbSddCkFQSSA9IDEKT1JERVIgPSAyMApFWENMVVNJVkUgPSBUcnVlCgpfVUEgPSAoJ01vemlsbGEvNS4wIChXaW5kb3dzIE5UIDEwLjA7IFdpbjY0OyB4NjQpIEFwcGxlV2ViS2l0LzUzNy4zNiAnCiAgICAgICAnKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTI2LjAuMC4wIFNhZmFyaS81MzcuMzYnKQoKCmRlZiBfcGhvdG9faWQodSk6CiAgICBzID0gc3RyKHUgb3IgJycpCiAgICBmb3IgcGF0IGluIChyJy9zaG9ydC12aWRlby8oW0EtWmEtejAtOV8tXXs4LDMyfSknLCByJy9mdy9waG90by8oW0EtWmEtejAtOV8tXXs4LDMyfSknLAogICAgICAgICAgICAgICAgcicvcGhvdG8vKFtBLVphLXowLTlfLV17OCwzMn0pJywgcidbPyZdcGhvdG9JZD0oW0EtWmEtejAtOV8tXXs4LDMyfSknKToKICAgICAgICBtID0gcmUuc2VhcmNoKHBhdCwgcykKICAgICAgICBpZiBtOgogICAgICAgICAgICByZXR1cm4gbS5ncm91cCgxKQogICAgaWYgcmUuZnVsbG1hdGNoKHInW0EtWmEtejAtOV8tXXsxMCwzMn0nLCBzLnN0cmlwKCkpOgogICAgICAgIHJldHVybiBzLnN0cmlwKCkKICAgIHJldHVybiAnJwoKCmRlZiBtYXRjaCh1cmwpOgogICAgbG93ID0gc3RyKHVybCBvciAnJykubG93ZXIoKQogICAgcmV0dXJuICdrdWFpc2hvdS5jb20nIGluIGxvdyBvciAnY2hlbnpob25ndGVjaC5jb20nIGluIGxvdwoKCmRlZiByZXNvbHZlKHVybCwgY3R4KToKICAgIHBpZCA9IF9waG90b19pZCh1cmwpCiAgICBpZiBub3QgcGlkOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcign6L+Z5p2h5b+r5omL6ZO+5o6l6YeM5rKh5pyJ5L2c5ZOBIElEJykKICAgIGN0eC5sb2coZiflv6vmiYvkuJPnlKjpgJrpgZPvvJrkvZzlk4Ege3BpZH3vvIjor7vliIbkuqvpobXph4znmoQgcGhvdG9VcmzvvIknKQogICAgbGFzdCA9ICcnCiAgICBmb3IgcGFnZSBpbiAoZidodHRwczovL3YubS5jaGVuemhvbmd0ZWNoLmNvbS9mdy9waG90by97cGlkfScsCiAgICAgICAgICAgICAgICAgZidodHRwczovL3d3dy5rdWFpc2hvdS5jb20vc2hvcnQtdmlkZW8ve3BpZH0nKToKICAgICAgICB0cnk6CiAgICAgICAgICAgIHJhdyA9IGN0eC5odHRwX2dldChwYWdlLCBoZWFkZXJzPXsKICAgICAgICAgICAgICAgICdVc2VyLUFnZW50JzogX1VBLCAnUmVmZXJlcic6ICdodHRwczovL3d3dy5rdWFpc2hvdS5jb20vJywKICAgICAgICAgICAgICAgICdBY2NlcHQtTGFuZ3VhZ2UnOiAnemgtQ04semg7cT0wLjknfSkuZGVjb2RlKCd1dGYtOCcsICdpZ25vcmUnKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogICAgICAgICAgICAgICAgICAgICAgICAjIG5vcWE6IEJMRTAwMQogICAgICAgICAgICBsYXN0ID0gZid7dHlwZShlKS5fX25hbWVfX306IHtlfSdbOjkwXQogICAgICAgICAgICBjdHgubG9nKGYn6aG16Z2i5omT5LiN5byA77yIe3BhZ2Uuc3BsaXQoIi8iKVsyXX3vvInvvJp7bGFzdH0nKQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIHBsYWluID0gcmF3LnJlcGxhY2UoJ1xcdTAwMkYnLCAnLycpLnJlcGxhY2UoJ1xcLycsICcvJykKICAgICAgICBtID0gcmUuc2VhcmNoKHInInBob3RvVXJsIjoiKGh0dHBzPzovL1teIl0rP1wubXA0W14iXSopIicsIHBsYWluKQogICAgICAgIGlmIG5vdCBtOgogICAgICAgICAgICBsYXN0ID0gJ+mhtemdoumHjOayoeaciSBwaG90b1VybCcKICAgICAgICAgICAgY3R4LmxvZyhmJ3tsYXN0fe+8iHtsZW4ocmF3KX0g5a2X6IqC77yJJykKICAgICAgICAgICAgY29udGludWUKICAgICAgICBwdXJsID0gbS5ncm91cCgxKS5yZXBsYWNlKCdcXHUwMDI2JywgJyYnKQogICAgICAgIHRpdGxlID0gJycKICAgICAgICB0ID0gcmUuc2VhcmNoKHInImNhcHRpb24iOiIoW14iXXswLDMwMH0pIicsIHBsYWluKQogICAgICAgIGlmIHQ6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHRpdGxlID0ganNvbi5sb2FkcygnIicgKyB0Lmdyb3VwKDEpICsgJyInKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgICAgICAgICAgdGl0bGUgPSB0Lmdyb3VwKDEpCiAgICAgICAgZHVyID0gMAogICAgICAgIGQgPSByZS5zZWFyY2gociciZHVyYXRpb24iOihcZCspJywgcGxhaW4pCiAgICAgICAgaWYgZCBhbmQgaW50KGQuZ3JvdXAoMSkpID4gMTAwMDoKICAgICAgICAgICAgZHVyID0gcm91bmQoaW50KGQuZ3JvdXAoMSkpIC8gMTAwMC4wLCAxKQogICAgICAgIGN0eC5sb2coZiflj5bliLDnm7Tpk77vvJp7cHVybC5zcGxpdCgiPyIpWzBdWzo3OF19JykKICAgICAgICByZXR1cm4geyd1cmwnOiBwdXJsLCAncmVmZXJlcic6ICdodHRwczovL3d3dy5rdWFpc2hvdS5jb20vJywgJ3VhJzogX1VBLAogICAgICAgICAgICAgICAgJ3RpdGxlJzogKHRpdGxlIG9yICcnKS5zdHJpcCgpIG9yIGYn5b+r5omLIHtwaWR9JywgJ2R1cmF0aW9uJzogZHVyLAogICAgICAgICAgICAgICAgJ2lkJzogcGlkLCAncHJvdG9jb2wnOiAnaHR0cHMnLCAnZm9ybWF0X2lkJzogJ2t1YWlzaG91LXdlYicsCiAgICAgICAgICAgICAgICAnbGFiZWwnOiAn5b+r5omL55u06ZO+J30KICAgIHJhaXNlIFJ1bnRpbWVFcnJvcihsYXN0IG9yICflv6vmiYvpobXpnaLph4zmsqHmib7liLDmkq3mlL7lnLDlnYAnKQoKCmRlZiBwcm9iZSh1cmwsIGN0eCk6CiAgICByID0gcmVzb2x2ZSh1cmwsIGN0eCkKICAgIHJldHVybiBUcnVlLCAoci5nZXQoJ3RpdGxlJykgb3IgJycpLnN0cmlwKCk=
+"""快手：yt-dlp 没有快手解析器，改读分享页自带的 photoUrl（mp4 直链）。"""
+import json
+import re
+
+NAME = '快手'
+SITES = ['kuaishou.com', 'chenzhongtech.com']
+API = 1
+ORDER = 20
+EXCLUSIVE = True
+
+_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+       '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36')
+
+
+def _photo_id(u):
+    s = str(u or '')
+    for pat in (r'/short-video/([A-Za-z0-9_-]{8,32})', r'/fw/photo/([A-Za-z0-9_-]{8,32})',
+                r'/photo/([A-Za-z0-9_-]{8,32})', r'[?&]photoId=([A-Za-z0-9_-]{8,32})'):
+        m = re.search(pat, s)
+        if m:
+            return m.group(1)
+    if re.fullmatch(r'[A-Za-z0-9_-]{10,32}', s.strip()):
+        return s.strip()
+    return ''
+
+
+def match(url):
+    low = str(url or '').lower()
+    return 'kuaishou.com' in low or 'chenzhongtech.com' in low
+
+
+def resolve(url, ctx):
+    pid = _photo_id(url)
+    if not pid:
+        raise RuntimeError('这条快手链接里没有作品 ID')
+    ctx.log(f'快手专用通道：作品 {pid}（读分享页里的 photoUrl）')
+    last = ''
+    for page in (f'https://v.m.chenzhongtech.com/fw/photo/{pid}',
+                 f'https://www.kuaishou.com/short-video/{pid}'):
+        try:
+            raw = ctx.http_get(page, headers={
+                'User-Agent': _UA, 'Referer': 'https://www.kuaishou.com/',
+                'Accept-Language': 'zh-CN,zh;q=0.9'}).decode('utf-8', 'ignore')
+        except Exception as e:                        # noqa: BLE001
+            last = f'{type(e).__name__}: {e}'[:90]
+            ctx.log(f'页面打不开（{page.split("/")[2]}）：{last}')
+            continue
+        plain = raw.replace('\\u002F', '/').replace('\\/', '/')
+        m = re.search(r'"photoUrl":"(https?://[^"]+?\.mp4[^"]*)"', plain)
+        if not m:
+            last = '页面里没有 photoUrl'
+            ctx.log(f'{last}（{len(raw)} 字节）')
+            continue
+        purl = m.group(1).replace('\\u0026', '&')
+        title = ''
+        t = re.search(r'"caption":"([^"]{0,300})"', plain)
+        if t:
+            try:
+                title = json.loads('"' + t.group(1) + '"')
+            except Exception:
+                title = t.group(1)
+        dur = 0
+        d = re.search(r'"duration":(\d+)', plain)
+        if d and int(d.group(1)) > 1000:
+            dur = round(int(d.group(1)) / 1000.0, 1)
+        ctx.log(f'取到直链：{purl.split("?")[0][:78]}')
+        return {'url': purl, 'referer': 'https://www.kuaishou.com/', 'ua': _UA,
+                'title': (title or '').strip() or f'快手 {pid}', 'duration': dur,
+                'id': pid, 'protocol': 'https', 'format_id': 'kuaishou-web',
+                'label': '快手直链'}
+    raise RuntimeError(last or '快手页面里没找到播放地址')
+
+
+def probe(url, ctx):
+    r = resolve(url, ctx)
+    return True, (r.get('title') or '').strip()

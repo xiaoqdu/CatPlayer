@@ -1,1 +1,147 @@
-IiIi5o+S5Lu26IO955So55qE5Lic6KW/6YO95pS25Zyo6L+Z6YeM77ya5o+S5Lu25ou/5Yiw55qEIGN0eCDlsLHmmK/ov5nkuKrlr7nosaHjgIIKCuWOn+WIme+8muaPkuS7tuS4jemcgOimgSBpbXBvcnQg5Li756iL5bqP6YeM55qE5Lu75L2V5Lic6KW/77yM6IO95YGa55qE5LqL5YWo55SxIGN0eCDmmrTpnLLjgILov5nmoLfkuLvnqIvluo8K5YaF6YOo6ZqP5L6/6YeN5p6E77yM5Y+q6KaBIGN0eCDnmoTmlrnms5Xnrb7lkI3kuI3lj5jvvIznlKjmiLflhpnnmoTmj5Lku7blsLHkuI3kvJrlnY/jgIIKCiAgICBjdHgudWEgICAgICAgICAgICAgICAgICAgICDlvZPliY3mtY/op4jlmajnmoQgVUEg5a2X56ym5LiyCiAgICBjdHguaHR0cF9nZXQodXJsLCAuLi4pICAgICAtPiBieXRlcwogICAgY3R4Lmh0dHBfanNvbih1cmwsIC4uLikgICAgLT4gZGljdC9saXN0CiAgICBjdHguc25pZmZfbWVkaWEodXJsLCAuLi4pICAtPiDlqpLkvZPlnLDlnYDvvIjnnJ/mtY/op4jlmajot5HpobXpnaLvvIznvZHnu5zlsYLmiKrvvIkKICAgIGN0eC5jb29raWUodXJsPU5vbmUpICAgICAgIC0+ICdrPXY7IGsyPXYyJwogICAgY3R4LmhlYWRlcnModXJsPU5vbmUpICAgICAgLT4geydDb29raWUnLCdSZWZlcmVyJywnVXNlci1BZ2VudCd9CiAgICBjdHgueXRkbHAodXJsLCAqKm9wdHMpICAgICAtPiB5dC1kbHAg55qEIGluZm8gZGljdO+8iOW3suaMieatjOWNleeZu+W9leaAgeivlei/h+WHoOi9ru+8iQogICAgY3R4LmNhY2hlX2dldChrZXkpIC8gY3R4LmNhY2hlX3NldChrZXksIHZhbHVlLCB0dGw9Li4uKQogICAgY3R4LmxvZyh0ZXh0KSAgICAgICAgICAgICAg5YaZ6L+b44CM5pKt5pS+5o6i5rWL5pel5b+X44CN56qXCiIiIgppbXBvcnQganNvbgppbXBvcnQgb3MKaW1wb3J0IHJlCmltcG9ydCB0aW1lCmltcG9ydCB1cmxsaWIucGFyc2UKaW1wb3J0IHVybGxpYi5yZXF1ZXN0Cgp0cnk6CiAgICBmcm9tIC4gaW1wb3J0IHNuaWZmIGFzIF9zbmlmZgpleGNlcHQgRXhjZXB0aW9uOiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5o+S5Lu25Lul54us56uL5paH5Lu25b2i5byP6KKr5Yqg6L295pe2CiAgICBpbXBvcnQgc25pZmYgYXMgX3NuaWZmCgoKZGVmIF9kYXRhX2RpcigpOgogICAgYmFzZSA9IG9zLmVudmlyb24uZ2V0KCdMT0NBTEFQUERBVEEnKSBvciBvcy5wYXRoLmV4cGFuZHVzZXIoJ34nKQogICAgZCA9IG9zLnBhdGguam9pbihiYXNlLCAnQ2F0UGxheWVyJywgJ3BsdWdpbl9jYWNoZScpCiAgICB0cnk6CiAgICAgICAgb3MubWFrZWRpcnMoZCwgZXhpc3Rfb2s9VHJ1ZSkKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgcGFzcwogICAgcmV0dXJuIGQKCgpjbGFzcyBQbHVnaW5DdHg6CiAgICAiIiLkuIDmrKHlj5bmtYEv5o6i5rS76L+H56iL5Lit55qE5LiK5LiL5paH44CCdGhyZWFkLXNhZmUg6Z2g44CM5LiA5Liq5o+S5Lu25LiA5Liq5a6e5L6L44CN5L+d6K+B44CCIiIiCgogICAgZGVmIF9faW5pdF9fKHNlbGYsIHVybD0nJywgcmF3PU5vbmUsIHBsdWdpbj0nJywgeXRkbHA9Tm9uZSwgbG9nZ2VyPU5vbmUpOgogICAgICAgIHNlbGYudXJsID0gdXJsIG9yICcnCiAgICAgICAgc2VsZi5yYXcgPSByYXcgaWYgaXNpbnN0YW5jZShyYXcsIGRpY3QpIGVsc2Uge30KICAgICAgICBzZWxmLnBsdWdpbiA9IHBsdWdpbiBvciAnJwogICAgICAgIHNlbGYudWEgPSAoc2VsZi5yYXcuZ2V0KCd1YScpIG9yICcnKS5zdHJpcCgpIG9yIF9zbmlmZi5VQQogICAgICAgIHNlbGYuX3l0ZGxwID0geXRkbHAKICAgICAgICBzZWxmLl9sb2dnZXIgPSBsb2dnZXIKICAgICAgICBzZWxmLl9jYWNoZSA9IE5vbmUKCiAgICAjIC0tLS0g5pel5b+XIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgIGRlZiBsb2coc2VsZiwgdGV4dCk6CiAgICAgICAgdCA9IHN0cih0ZXh0KVs6MzAwXQogICAgICAgIGlmIHNlbGYuX2xvZ2dlcjoKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgc2VsZi5fbG9nZ2VyKHQpCiAgICAgICAgICAgICAgICByZXR1cm4KICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHBhc3MKICAgICAgICBwcmludChmJ1t7c2VsZi5wbHVnaW4gb3IgInBsdWdpbiJ9XSB7dH0nLCBmbHVzaD1UcnVlKQoKICAgICMgLS0tLSDnmbvlvZXmgIEgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgIGRlZiBjb29raWUoc2VsZiwgdXJsPU5vbmUpOgogICAgICAgICIiIuaPkuS7tuWFpeW6k+aXtuS7jua1j+iniOWZqOaKk+S4i+adpeeahCBjb29raWXvvJvmsqHmnInlsLHov5Tlm57nqbrkuLLjgIIiIiIKICAgICAgICByZXR1cm4gKHNlbGYucmF3LmdldCgnY29va2llJykgb3IgJycpLnN0cmlwKCkKCiAgICBkZWYgaGVhZGVycyhzZWxmLCB1cmw9Tm9uZSwgd2l0aF9jb29raWU9VHJ1ZSk6CiAgICAgICAgaCA9IHsnVXNlci1BZ2VudCc6IHNlbGYudWF9CiAgICAgICAgcmVmID0gKHNlbGYucmF3LmdldCgncmVmZXJlcicpIG9yICcnKS5zdHJpcCgpCiAgICAgICAgaWYgcmVmOgogICAgICAgICAgICBoWydSZWZlcmVyJ10gPSByZWYKICAgICAgICBpZiB3aXRoX2Nvb2tpZToKICAgICAgICAgICAgYyA9IHNlbGYuY29va2llKHVybCkKICAgICAgICAgICAgaWYgYzoKICAgICAgICAgICAgICAgIGhbJ0Nvb2tpZSddID0gYwogICAgICAgIHJldHVybiBoCgogICAgIyAtLS0tIOe9kee7nCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICBkZWYgaHR0cF9nZXQoc2VsZiwgdXJsLCBoZWFkZXJzPU5vbmUsIHRpbWVvdXQ9MTApOgogICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QodXJsLCBoZWFkZXJzPWhlYWRlcnMgb3Igc2VsZi5oZWFkZXJzKHVybCkpCiAgICAgICAgcmV0dXJuIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLCB0aW1lb3V0PXRpbWVvdXQpLnJlYWQoKQoKICAgIGRlZiBodHRwX2pzb24oc2VsZiwgdXJsLCBoZWFkZXJzPU5vbmUsIGRhdGE9Tm9uZSwgdGltZW91dD0xMCk6CiAgICAgICAgaCA9IGRpY3QoaGVhZGVycyBvciBzZWxmLmhlYWRlcnModXJsKSkKICAgICAgICBib2R5ID0gTm9uZQogICAgICAgIGlmIGRhdGEgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIGJvZHkgPSBqc29uLmR1bXBzKGRhdGEpLmVuY29kZSgpCiAgICAgICAgICAgIGguc2V0ZGVmYXVsdCgnQ29udGVudC1UeXBlJywgJ2FwcGxpY2F0aW9uL2pzb24nKQogICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QodXJsLCBkYXRhPWJvZHksIGhlYWRlcnM9aCkKICAgICAgICByYXcgPSB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD10aW1lb3V0KS5yZWFkKCkuZGVjb2RlKCd1dGYtOCcsICdpZ25vcmUnKQogICAgICAgICMg5pyJ5Lqb5o6l5Y+j5Lya5YyF5LiA5bGCIEpTT05Q77yabXRvcGpzb25wMSh7Li4ufSkKICAgICAgICBtID0gcmUubWF0Y2gocideXHMqW1x3JC5dK1woKC4qKVwpXHMqOz9ccyokJywgcmF3LCByZS5TKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHJhdyA9IG0uZ3JvdXAoMSkKICAgICAgICByZXR1cm4ganNvbi5sb2FkcyhyYXcpCgogICAgZGVmIHNuaWZmX21lZGlhKHNlbGYsIHVybCwgcGF0dGVybnM9Tm9uZSwgdGltZW91dD0yNSwgaG9zdHM9Tm9uZSwKICAgICAgICAgICAgICAgICAgICB3YXJtX2hvbWU9VHJ1ZSwgY2xpY2tfcGxheT1UcnVlLCB3aW5kb3c9KDEyODAsIDgwMCkpOgogICAgICAgICIiIuW8gOecn+a1j+iniOWZqOi3kemhtemdou+8jOS7jue9kee7nOWxguaIquWqkuS9k+WcsOWdgOOAggoKICAgICAgICBob3N0cyAgICAgICDlj6rkvJjlhYjorqTov5nkupvln5/lj5Hlh7rnmoTmtYHvvIjlvZXliLbnlJ/miJDnmoTmj5Lku7bkvJrluKbkuIrvvIkKICAgICAgICB3YXJtX2hvbWUgICDlhYjlvIDnq5nngrnpppbpobXlgZwgMyDnp5LlhbsgY29va2ll77yM5YaN6L+b6K+m5oOF6aG1CiAgICAgICAgY2xpY2tfcGxheSAgRmFsc2Ug6KGo56S66aG16Z2i6Ieq5bex5Lya5pKt77yM5LiN5pu/55So5oi354K5CiAgICAgICAgIiIiCiAgICAgICAgcGF0cyA9IHR1cGxlKHBhdHRlcm5zIG9yIF9zbmlmZi5ERUZBVUxUX1BBVFRFUk5TKQogICAgICAgIHJldHVybiBfc25pZmYuc25pZmZfbWVkaWEodXJsLCBwYXR0ZXJucz1wYXRzLCB0aW1lb3V0PXRpbWVvdXQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGhvc3RzPWhvc3RzLCB3YXJtX2hvbWU9d2FybV9ob21lLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbGlja19wbGF5PWNsaWNrX3BsYXksIHdpbmRvdz13aW5kb3cpCgogICAgZGVmIHl0ZGxwKHNlbGYsIHVybCwgKipvcHRzKToKICAgICAgICBpZiBub3Qgc2VsZi5feXRkbHA6CiAgICAgICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcign5b2T5YmN546v5aKD5rKh5pyJIHl0LWRscCDog73lipsnKQogICAgICAgIHJldHVybiBzZWxmLl95dGRscCh1cmwsICoqb3B0cykKCiAgICAjIC0tLS0g57yT5a2YIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgIGRlZiBfY2FjaGVfcGF0aChzZWxmKToKICAgICAgICBuYW1lID0gcmUuc3ViKHInW14wLTlBLVphLXpfLi1dJywgJ18nLCBzZWxmLnBsdWdpbiBvciAnZGVmYXVsdCcpCiAgICAgICAgcmV0dXJuIG9zLnBhdGguam9pbihfZGF0YV9kaXIoKSwgZid7bmFtZX0uanNvbicpCgogICAgZGVmIF9sb2FkKHNlbGYpOgogICAgICAgIGlmIHNlbGYuX2NhY2hlIGlzIE5vbmU6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHdpdGggb3BlbihzZWxmLl9jYWNoZV9wYXRoKCksICdyJywgZW5jb2Rpbmc9J3V0Zi04JykgYXMgZjoKICAgICAgICAgICAgICAgICAgICBkID0ganNvbi5sb2FkKGYpCiAgICAgICAgICAgICAgICBzZWxmLl9jYWNoZSA9IGQgaWYgaXNpbnN0YW5jZShkLCBkaWN0KSBlbHNlIHt9CiAgICAgICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgICAgICBzZWxmLl9jYWNoZSA9IHt9CiAgICAgICAgcmV0dXJuIHNlbGYuX2NhY2hlCgogICAgZGVmIGNhY2hlX2dldChzZWxmLCBrZXkpOgogICAgICAgIHJlYyA9IHNlbGYuX2xvYWQoKS5nZXQoa2V5KQogICAgICAgIGlmIGlzaW5zdGFuY2UocmVjLCBkaWN0KSBhbmQgcmVjLmdldCgnZXhwaXJlJywgMCkgPiB0aW1lLnRpbWUoKToKICAgICAgICAgICAgcmV0dXJuIHJlYy5nZXQoJ3ZhbHVlJykKICAgICAgICByZXR1cm4gTm9uZQoKICAgIGRlZiBjYWNoZV9zZXQoc2VsZiwga2V5LCB2YWx1ZSwgdHRsPTE4MDAwKToKICAgICAgICBkID0gc2VsZi5fbG9hZCgpCiAgICAgICAgZFtrZXldID0geyd2YWx1ZSc6IHZhbHVlLCAnZXhwaXJlJzogdGltZS50aW1lKCkgKyBtYXgoNjAsIGludCh0dGwpKX0KICAgICAgICBpZiBsZW4oZCkgPiAyMDA6CiAgICAgICAgICAgIGtlZXAgPSBzb3J0ZWQoZC5pdGVtcygpLCBrZXk9bGFtYmRhIGt2OiBrdlsxXS5nZXQoJ2V4cGlyZScsIDApLCByZXZlcnNlPVRydWUpWzoyMDBdCiAgICAgICAgICAgIGQgPSBkaWN0KGtlZXApCiAgICAgICAgc2VsZi5fY2FjaGUgPSBkCiAgICAgICAgdHJ5OgogICAgICAgICAgICB3aXRoIG9wZW4oc2VsZi5fY2FjaGVfcGF0aCgpLCAndycsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CiAgICAgICAgICAgICAgICBqc29uLmR1bXAoZCwgZiwgZW5zdXJlX2FzY2lpPUZhbHNlKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIHBhc3M=
+"""插件能用的东西都收在这里：插件拿到的 ctx 就是这个对象。
+
+原则：插件不需要 import 主程序里的任何东西，能做的事全由 ctx 暴露。这样主程序
+内部随便重构，只要 ctx 的方法签名不变，用户写的插件就不会坏。
+
+    ctx.ua                     当前浏览器的 UA 字符串
+    ctx.http_get(url, ...)     -> bytes
+    ctx.http_json(url, ...)    -> dict/list
+    ctx.sniff_media(url, ...)  -> 媒体地址（真浏览器跑页面，网络层截）
+    ctx.cookie(url=None)       -> 'k=v; k2=v2'
+    ctx.headers(url=None)      -> {'Cookie','Referer','User-Agent'}
+    ctx.ytdlp(url, **opts)     -> yt-dlp 的 info dict（已按歌单登录态试过几轮）
+    ctx.cache_get(key) / ctx.cache_set(key, value, ttl=...)
+    ctx.log(text)              写进「播放探测日志」窗
+"""
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+
+try:
+    from . import sniff as _sniff
+except Exception:                                    # 插件以独立文件形式被加载时
+    import sniff as _sniff
+
+
+def _data_dir():
+    base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
+    d = os.path.join(base, 'CatPlayer', 'plugin_cache')
+    try:
+        os.makedirs(d, exist_ok=True)
+    except Exception:
+        pass
+    return d
+
+
+class PluginCtx:
+    """一次取流/探活过程中的上下文。thread-safe 靠「一个插件一个实例」保证。"""
+
+    def __init__(self, url='', raw=None, plugin='', ytdlp=None, logger=None):
+        self.url = url or ''
+        self.raw = raw if isinstance(raw, dict) else {}
+        self.plugin = plugin or ''
+        self.ua = (self.raw.get('ua') or '').strip() or _sniff.UA
+        self._ytdlp = ytdlp
+        self._logger = logger
+        self._cache = None
+
+    # ---- 日志 -------------------------------------------------------------
+    def log(self, text):
+        t = str(text)[:300]
+        if self._logger:
+            try:
+                self._logger(t)
+                return
+            except Exception:
+                pass
+        print(f'[{self.plugin or "plugin"}] {t}', flush=True)
+
+    # ---- 登录态 -----------------------------------------------------------
+    def cookie(self, url=None):
+        """插件入库时从浏览器抓下来的 cookie；没有就返回空串。"""
+        return (self.raw.get('cookie') or '').strip()
+
+    def headers(self, url=None, with_cookie=True):
+        h = {'User-Agent': self.ua}
+        ref = (self.raw.get('referer') or '').strip()
+        if ref:
+            h['Referer'] = ref
+        if with_cookie:
+            c = self.cookie(url)
+            if c:
+                h['Cookie'] = c
+        return h
+
+    # ---- 网络 -------------------------------------------------------------
+    def http_get(self, url, headers=None, timeout=10):
+        req = urllib.request.Request(url, headers=headers or self.headers(url))
+        return urllib.request.urlopen(req, timeout=timeout).read()
+
+    def http_json(self, url, headers=None, data=None, timeout=10):
+        h = dict(headers or self.headers(url))
+        body = None
+        if data is not None:
+            body = json.dumps(data).encode()
+            h.setdefault('Content-Type', 'application/json')
+        req = urllib.request.Request(url, data=body, headers=h)
+        raw = urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8', 'ignore')
+        # 有些接口会包一层 JSONP：mtopjsonp1({...})
+        m = re.match(r'^\s*[\w$.]+\((.*)\)\s*;?\s*$', raw, re.S)
+        if m:
+            raw = m.group(1)
+        return json.loads(raw)
+
+    def sniff_media(self, url, patterns=None, timeout=25, hosts=None,
+                    warm_home=True, click_play=True, window=(1280, 800)):
+        """开真浏览器跑页面，从网络层截媒体地址。
+
+        hosts       只优先认这些域发出的流（录制生成的插件会带上）
+        warm_home   先开站点首页停 3 秒养 cookie，再进详情页
+        click_play  False 表示页面自己会播，不替用户点
+        """
+        pats = tuple(patterns or _sniff.DEFAULT_PATTERNS)
+        return _sniff.sniff_media(url, patterns=pats, timeout=timeout,
+                                 hosts=hosts, warm_home=warm_home,
+                                 click_play=click_play, window=window)
+
+    def ytdlp(self, url, **opts):
+        if not self._ytdlp:
+            raise RuntimeError('当前环境没有 yt-dlp 能力')
+        return self._ytdlp(url, **opts)
+
+    # ---- 缓存 -------------------------------------------------------------
+    def _cache_path(self):
+        name = re.sub(r'[^0-9A-Za-z_.-]', '_', self.plugin or 'default')
+        return os.path.join(_data_dir(), f'{name}.json')
+
+    def _load(self):
+        if self._cache is None:
+            try:
+                with open(self._cache_path(), 'r', encoding='utf-8') as f:
+                    d = json.load(f)
+                self._cache = d if isinstance(d, dict) else {}
+            except Exception:
+                self._cache = {}
+        return self._cache
+
+    def cache_get(self, key):
+        rec = self._load().get(key)
+        if isinstance(rec, dict) and rec.get('expire', 0) > time.time():
+            return rec.get('value')
+        return None
+
+    def cache_set(self, key, value, ttl=18000):
+        d = self._load()
+        d[key] = {'value': value, 'expire': time.time() + max(60, int(ttl))}
+        if len(d) > 200:
+            keep = sorted(d.items(), key=lambda kv: kv[1].get('expire', 0), reverse=True)[:200]
+            d = dict(keep)
+        self._cache = d
+        try:
+            with open(self._cache_path(), 'w', encoding='utf-8') as f:
+                json.dump(d, f, ensure_ascii=False)
+        except Exception:
+            pass

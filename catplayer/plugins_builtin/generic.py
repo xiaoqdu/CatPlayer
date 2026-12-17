@@ -1,1 +1,23 @@
-IiIi5YWc5bqV77ya5Lu75L2V6ZO+5o6l5pyA5ZCO6YO95Lqk57uZIHl0LWRscCDor5XkuIDova7vvIjnvZHmmJPkupHjgIFZb3VUdWJl44CBVmltZW8g6L+Z5Lqb5YWo6Z2g5a6D77yJ44CCCgpPUkRFUiDnu5nliLAgMTAw77yM5o6S5Zyo5oqW6Z+zL+W/q+aJiy/kvJjphbcvQuermeS5i+WQjuOAgeeUqOaIt+W9leWItueahOaPkuS7tuS5i+WJjeKAlOKAlOiDveenkuW8gOeahOWwseS4jQrorqnnlKjmiLfljrvnrYnljYHlh6Dnp5LnmoTmtY/op4jlmajll4XmjqLjgIIKIiIiCgpOQU1FID0gJ+mAmueUqO+8iHl0LWRscO+8iScKU0lURVMgPSBbXQpBUEkgPSAxCk9SREVSID0gMTAwCgoKZGVmIG1hdGNoKHVybCk6CiAgICByZXR1cm4gc3RyKHVybCBvciAnJykubG93ZXIoKS5zdGFydHN3aXRoKCdodHRwJykKCgpkZWYgcmVzb2x2ZSh1cmwsIGN0eCk6CiAgICByZXR1cm4gY3R4Lnl0ZGxwKHVybCkKCgpkZWYgcHJvYmUodXJsLCBjdHgpOgogICAgaW5mbyA9IHJlc29sdmUodXJsLCBjdHgpCiAgICByZXR1cm4gVHJ1ZSwgc3RyKChpbmZvIG9yIHt9KS5nZXQoJ3RpdGxlJykgb3IgJycpLnN0cmlwKCk=
+"""兜底：任何链接最后都交给 yt-dlp 试一轮（网易云、YouTube、Vimeo 这些全靠它）。
+
+ORDER 给到 100，排在抖音/快手/优酷/B站之后、用户录制的插件之前——能秒开的就不
+让用户去等十几秒的浏览器嗅探。
+"""
+
+NAME = '通用（yt-dlp）'
+SITES = []
+API = 1
+ORDER = 100
+
+
+def match(url):
+    return str(url or '').lower().startswith('http')
+
+
+def resolve(url, ctx):
+    return ctx.ytdlp(url)
+
+
+def probe(url, ctx):
+    info = resolve(url, ctx)
+    return True, str((info or {}).get('title') or '').strip()
