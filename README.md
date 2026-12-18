@@ -200,6 +200,12 @@ pwsh -File packaging\build.ps1
 - 需要登录才能看的视频，靠插件入库时抓下来的 cookie / referer；登录态过期后需要在浏览器里重新加一次
 - 播放器不下载视频，只取流播放
 
+## 打赏
+
+如果这只小猫帮到了你，欢迎请作者喝杯咖啡 ☕，你的支持会让它继续长大。
+
+<img src="docs/weixinpay.jpg" width="180" alt="微信支付打赏" />
+
 ## 许可
 
 MIT，见 `LICENSE`。
