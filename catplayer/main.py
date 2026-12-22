@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-__version__ = '1.6.0'
+__version__ = '1.6.1'
 APP_NAME = 'CatPlayer'
 
 FROZEN = bool(getattr(sys, 'frozen', False))
@@ -1124,10 +1124,15 @@ class SeekBar(QFrame):
             self.setStyleSheet("QFrame { background: transparent; border: none; }")
             self.layout().setContentsMargins(2, 0, 2, 0)
         else:
-            self.set_k(self.k)   # 恢复时间文字、底板与滑块样式
+            self.set_k(self.k, force=True)   # 恢复时间文字、底板与滑块样式
 
-    def set_k(self, k):
-        self.k = max(0.7, min(2.2, float(k)))
+    def set_k(self, k, force=False):
+        k = max(0.7, min(2.2, float(k)))
+        # 幂等：拖动整窗时每一帧都会调这里，重复重建样式表会让浮层跟不上手
+        if not force and abs(k - self.k) < 1e-3 and getattr(self, '_k_applied', False):
+            return
+        self.k = k
+        self._k_applied = True
         fs = max(10, round(13 * self.k))
         for lab in (self.cur, self.dur):
             f = QFont('Microsoft YaHei UI')
@@ -6290,7 +6295,7 @@ class CatPlayer(QWidget):
     def _toggle_title_tag(self, checked):
         self.settings['title_tag'] = bool(checked)
         save_settings(self.settings)
-        if checked and self.tag.text:
+        if checked and self.tag.text and self._overlays_allowed():
             self.place_tag()
             self.tag.show()
             self.tag.raise_()
@@ -6517,6 +6522,9 @@ class CatPlayer(QWidget):
         sb = getattr(self, 'seekbar', None)
         if sb is None or self._loading or not self.ipc:
             return
+        if not self._overlays_allowed():
+            self.hide_seekbar()
+            return
         dur = getattr(self.ipc, 'duration', None)
         if not isinstance(dur, float) or dur <= 0:
             return
@@ -6532,6 +6540,66 @@ class CatPlayer(QWidget):
             sb.hide()
             if getattr(sb, 'tip', None) is not None:
                 sb.tip.hide()
+
+    # ---- 浮层（歌名条 / 微笑进度条 / 中央按钮）跟主体一起显隐 ----
+    def _overlays_allowed(self):
+        """主体不可见、被最小化或合上嘴时，浮层一律不准露头。
+
+        这几个浮层是独立顶层窗（mpv 原生子窗会盖住同窗子控件），主体藏起来后
+        它们不会被带着藏，播放轮询/换集还会把它们重新 show 出来，桌面就会残留
+        一条进条和一条歌名条。
+        """
+        try:
+            if not self.isVisible() or self.isMinimized():
+                return False
+        except Exception:
+            return False
+        return not getattr(self, 'mouth_shut', False)
+
+    def hide_overlays(self):
+        self.hide_seekbar()
+        self.hide_center_btn()
+        tag = getattr(self, 'tag', None)
+        if tag is not None:
+            tag.hide()
+
+    def restore_overlays(self):
+        """主体重新露头：把这场播放该有的浮层按当前状态放回去。"""
+        if not self._overlays_allowed():
+            return
+        tag = getattr(self, 'tag', None)
+        if tag is not None and tag.text and self.settings.get('title_tag', True):
+            self.place_tag()
+            tag.show()
+            tag.raise_()
+        self.show_seekbar()
+        ipc = getattr(self, 'ipc', None)
+        if ipc is not None and getattr(ipc, 'paused', False) and self._has_video:
+            self.sync_center_btn(True)
+
+    def hideEvent(self, ev):
+        self.hide_overlays()
+        super().hideEvent(ev)
+
+    def showEvent(self, ev):
+        super().showEvent(ev)
+        QTimer.singleShot(0, self.restore_overlays)
+
+    def changeEvent(self, ev):
+        super().changeEvent(ev)
+        if ev.type() == QEvent.WindowStateChange:
+            if self.isMinimized():
+                self.hide_overlays()
+            else:
+                QTimer.singleShot(0, self.restore_overlays)
+
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        if not hasattr(self, 'mouth'):
+            return
+        self.place_tag()
+        self.place_seekbar()
+        self.place_center_btn()
 
     def place_center_btn(self):
         """中央按钮始终居中于嘴窗；缩放/全屏/换肤/移动后调用。"""
@@ -6607,7 +6675,7 @@ class CatPlayer(QWidget):
         tag = getattr(self, 'tag', None)
         if tag is None:
             return
-        if not self.settings.get('title_tag', True):
+        if not self.settings.get('title_tag', True) or not self._overlays_allowed():
             tag.hide()
             return
         tag.set_scale(max(0.8, self.scale if self.shell == 'cat' else 1.0))
@@ -7119,8 +7187,14 @@ class CatPlayer(QWidget):
         if self.mouth_shut:
             self.mouth.hide()
             self.hide_center_btn()
+            # 嘴合上了，画面区整个消失：歌名条和微笑进度条也得跟着收，不然
+            # 会孤零零悬在猫脸上/桌面上
+            self.hide_seekbar()
+            if getattr(self, 'tag', None):
+                self.tag.hide()
         else:
             self.mouth.show()
+            QTimer.singleShot(40, self.restore_overlays)
         # 嘴洞是画在皮肤上的镂空，状态变了要重算一次窗口掩码
         QTimer.singleShot(30, self.skin._apply_mask)
         self.flash('合上嘴' if self.mouth_shut else '张开嘴')

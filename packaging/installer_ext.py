@@ -17,7 +17,7 @@ import sys
 CREATE_NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 
 DISPLAY = '猫猫播放器浏览器插件'
-VERSION = '1.6.0'
+VERSION = '1.6.1'
 EXT_NAME_HINT = '猫猫播放器'
 
 ARGS = list(sys.argv[1:])
